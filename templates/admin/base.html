@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Quản lý cửa hàng{% endblock %} - Tạp Hóa TSA</title>
+
+    <link rel="stylesheet" href="/static/admin.css">
+</head>
+
+<body>
+<div class="admin-layout">
+
+    <!-- SIDEBAR DÙNG CHUNG -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            Tạp Hóa <span>TSA</span>
+            <small>HỆ THỐNG QUẢN LÝ</small>
+        </div>
+
+        <nav class="sidebar-menu">
+            <div class="menu-heading">QUẢN LÝ CỬA HÀNG</div>
+
+            <a href="/admin/dashboard" class="menu-item active">
+                Tổng quan
+            </a>
+
+            <!-- Các phân hệ sẽ được lập trình sau -->
+            <span class="menu-item menu-disabled">Sản phẩm và danh mục</span>
+            <span class="menu-item menu-disabled">Nhà cung cấp</span>
+            <span class="menu-item menu-disabled">Nhập hàng</span>
+            <span class="menu-item menu-disabled">Tồn kho</span>
+            <span class="menu-item menu-disabled">Bán hàng tại quầy</span>
+            <span class="menu-item menu-disabled">Đơn hàng</span>
+            <span class="menu-item menu-disabled">Khách hàng</span>
+            <span class="menu-item menu-disabled">Khuyến mãi</span>
+            <span class="menu-item menu-disabled">Báo cáo thống kê</span>
+        </nav>
+
+        <div class="sidebar-footer">
+            TrafficJam - Đồ án cuối kỳ
+        </div>
+    </aside>
+
+    <!-- KHU VỰC CHÍNH -->
+    <div class="admin-main">
+
+        <!-- HEADER DÙNG CHUNG -->
+        <header class="admin-header">
+            <div class="header-left">
+                <span>Hệ thống quản lý cửa hàng tạp hóa</span>
+            </div>
+
+            <div class="header-right">
+                <span class="user-avatar">Q</span>
+                <div class="user-info">
+                    <strong>Quản trị viên</strong>
+                    <small>Chế độ demo</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- NỘI DUNG RIÊNG CỦA TỪNG TRANG -->
+        <main class="admin-content">
+            {% block content %}
+            {% endblock %}
+        </main>
+
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,151 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Tổng quan{% endblock %}
+
+{% block content %}
+
+<!-- TIÊU ĐỀ TRANG -->
+<div class="page-heading">
+    <div>
+        <h1>Tổng quan cửa hàng</h1>
+        <p>Theo dõi hoạt động kinh doanh của Tạp Hóa TSA</p>
+    </div>
+    <span class="demo-label">Dữ liệu minh họa</span>
+</div>
+
+<!-- CÁC THẺ THỐNG KÊ -->
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <span>Doanh thu hôm nay</span>
+        <h2>2.450.000 đ</h2>
+        <small>Tổng doanh thu bán hàng</small>
+    </div>
+
+    <div class="stat-card">
+        <span>Đơn hàng hôm nay</span>
+        <h2>35</h2>
+        <small>Số đơn được ghi nhận</small>
+    </div>
+
+    <div class="stat-card">
+        <span>Tổng sản phẩm</span>
+        <h2>120</h2>
+        <small>Sản phẩm đang quản lý</small>
+    </div>
+
+    <div class="stat-card">
+        <span>Sản phẩm sắp hết</span>
+        <h2 class="warning-number">6</h2>
+        <small>Cần kiểm tra tồn kho</small>
+    </div>
+
+</section>
+
+<!-- BIỂU ĐỒ VÀ THÔNG BÁO -->
+<div class="dashboard-grid">
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h2>Doanh thu 7 ngày gần đây</h2>
+            <span>Đơn vị: VNĐ</span>
+        </div>
+
+        <div class="revenue-chart">
+            <div class="chart-column">
+                <div class="chart-bar" style="height:45%"></div>
+                <span>T2</span>
+            </div>
+            <div class="chart-column">
+                <div class="chart-bar" style="height:65%"></div>
+                <span>T3</span>
+            </div>
+            <div class="chart-column">
+                <div class="chart-bar" style="height:38%"></div>
+                <span>T4</span>
+            </div>
+            <div class="chart-column">
+                <div class="chart-bar" style="height:80%"></div>
+                <span>T5</span>
+            </div>
+            <div class="chart-column">
+                <div class="chart-bar" style="height:55%"></div>
+                <span>T6</span>
+            </div>
+            <div class="chart-column">
+                <div class="chart-bar" style="height:70%"></div>
+                <span>T7</span>
+            </div>
+            <div class="chart-column">
+                <div class="chart-bar highlighted" style="height:95%"></div>
+                <span>CN</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h2>Thông báo</h2>
+        </div>
+
+        <div class="notice-item">
+            <span class="notice-dot warning"></span>
+            <div>
+                <strong>6 sản phẩm sắp hết hàng</strong>
+                <p>Cần kiểm tra và nhập bổ sung.</p>
+            </div>
+        </div>
+
+        <div class="notice-item">
+            <span class="notice-dot success"></span>
+            <div>
+                <strong>35 đơn hàng hôm nay</strong>
+                <p>Dữ liệu đơn hàng minh họa.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- BẢNG HOẠT ĐỘNG -->
+<section class="panel activity-panel">
+    <div class="panel-heading">
+        <h2>Hoạt động gần đây</h2>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Mã giao dịch</th>
+                    <th>Loại giao dịch</th>
+                    <th>Số tiền</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>HD001</td>
+                    <td>Bán hàng tại quầy</td>
+                    <td>150.000 đ</td>
+                    <td><span class="status success">Hoàn thành</span></td>
+                </tr>
+                <tr>
+                    <td>PN001</td>
+                    <td>Nhập hàng</td>
+                    <td>850.000 đ</td>
+                    <td><span class="status success">Đã nhập</span></td>
+                </tr>
+                <tr>
+                    <td>DH001</td>
+                    <td>Đơn hàng online</td>
+                    <td>230.000 đ</td>
+                    <td><span class="status pending">Chờ xử lý</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}
