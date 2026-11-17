@@ -1,0 +1,189 @@
+-- ============================================================
+-- CSDL QUAN LY CUA HANG TAP HOA - 17 BANG THEO PDM
+-- He quan tri: SQLite
+-- Luu y: SQLite can bat PRAGMA foreign_keys tren moi ket noi.
+-- ============================================================
+
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS VAI_TRO (
+    ma_vai_tro INTEGER PRIMARY KEY AUTOINCREMENT,
+    ten_vai_tro VARCHAR(40) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS TAI_KHOAN (
+    ma_tai_khoan INTEGER PRIMARY KEY AUTOINCREMENT,
+    ma_vai_tro INTEGER NOT NULL,
+    ten_dang_nhap VARCHAR(60) NOT NULL UNIQUE,
+    mat_khau_hash VARCHAR(255) NOT NULL,
+    trang_thai VARCHAR(20) NOT NULL DEFAULT 'hoat_dong',
+    FOREIGN KEY (ma_vai_tro) REFERENCES VAI_TRO(ma_vai_tro)
+        ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS NHAN_VIEN (
+    ma_nv INTEGER PRIMARY KEY AUTOINCREMENT,
+    ma_tai_khoan INTEGER NOT NULL UNIQUE,
+    ho_ten VARCHAR(100) NOT NULL,
+    so_dien_thoai VARCHAR(15),
+    chuc_vu VARCHAR(50),
+    FOREIGN KEY (ma_tai_khoan) REFERENCES TAI_KHOAN(ma_tai_khoan)
+        ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS KHACH_HANG (
+    ma_kh INTEGER PRIMARY KEY AUTOINCREMENT,
+    ma_tai_khoan INTEGER UNIQUE,
+    ho_ten VARCHAR(100) NOT NULL,
+    so_dien_thoai VARCHAR(15),
+    dia_chi VARCHAR(255),
+    FOREIGN KEY (ma_tai_khoan) REFERENCES TAI_KHOAN(ma_tai_khoan)
+        ON UPDATE CASCADE ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS NHA_CUNG_CAP (
+    ma_ncc INTEGER PRIMARY KEY AUTOINCREMENT,
+    ten_ncc VARCHAR(150) NOT NULL,
+    so_dien_thoai VARCHAR(15),
+    dia_chi VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS DANH_MUC (
+    ma_danh_muc INTEGER PRIMARY KEY AUTOINCREMENT,
+    ten_danh_muc VARCHAR(100) NOT NULL,
+    mo_ta TEXT
+);
+
+CREATE TABLE IF NOT EXISTS SAN_PHAM (
+    ma_sp INTEGER PRIMARY KEY AUTOINCREMENT,
+    ma_danh_muc INTEGER NOT NULL,
+    ten_sp VARCHAR(150) NOT NULL,
+    ma_vach VARCHAR(50) UNIQUE,
+    don_vi_tinh VARCHAR(30),
+    gia_ban DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (gia_ban >= 0),
+    trang_thai VARCHAR(20) NOT NULL DEFAULT 'dang_ban',
+    FOREIGN KEY (ma_danh_muc) REFERENCES DANH_MUC(ma_danh_muc)
+        ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS TON_KHO (
+    ma_sp INTEGER PRIMARY KEY,
+    so_luong_ton INTEGER NOT NULL DEFAULT 0 CHECK (so_luong_ton >= 0),
+    muc_canh_bao INTEGER NOT NULL DEFAULT 5 CHECK (muc_canh_bao >= 0),
+    cap_nhat_luc DATETIME,
+    FOREIGN KEY (ma_sp) REFERENCES SAN_PHAM(ma_sp)
+        ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS PHIEU_NHAP (
+    ma_phieu_nhap INTEGER PRIMARY KEY AUTOINCREMENT,
+    ma_ncc INTEGER NOT NULL,
+    ma_nv INTEGER NOT NULL,
+    ngay_nhap DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    tong_tien DECIMAL(14,2) NOT NULL DEFAULT 0 CHECK (tong_tien >= 0),
+    ghi_chu TEXT,
+    FOREIGN KEY (ma_ncc) REFERENCES NHA_CUNG_CAP(ma_ncc)
+        ON UPDATE CASCADE ON DELETE RESTRICT,
+    FOREIGN KEY (ma_nv) REFERENCES NHAN_VIEN(ma_nv)
+        ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS CT_PHIEU_NHAP (
+    ma_phieu_nhap INTEGER NOT NULL,
+    ma_sp INTEGER NOT NULL,
+    so_luong INTEGER NOT NULL CHECK (so_luong > 0),
+    don_gia_nhap DECIMAL(12,2) NOT NULL CHECK (don_gia_nhap >= 0),
+    PRIMARY KEY (ma_phieu_nhap, ma_sp),
+    FOREIGN KEY (ma_phieu_nhap) REFERENCES PHIEU_NHAP(ma_phieu_nhap)
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (ma_sp) REFERENCES SAN_PHAM(ma_sp)
+        ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS PHIEU_KIEM_KHO (
+    ma_phieu_kiem INTEGER PRIMARY KEY AUTOINCREMENT,
+    ma_nv INTEGER NOT NULL,
+    ngay_kiem DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    ghi_chu TEXT,
+    FOREIGN KEY (ma_nv) REFERENCES NHAN_VIEN(ma_nv)
+        ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS CT_KIEM_KHO (
+    ma_phieu_kiem INTEGER NOT NULL,
+    ma_sp INTEGER NOT NULL,
+    sl_he_thong INTEGER NOT NULL CHECK (sl_he_thong >= 0),
+    sl_thuc_te INTEGER NOT NULL CHECK (sl_thuc_te >= 0),
+    ly_do VARCHAR(255),
+    PRIMARY KEY (ma_phieu_kiem, ma_sp),
+    FOREIGN KEY (ma_phieu_kiem) REFERENCES PHIEU_KIEM_KHO(ma_phieu_kiem)
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (ma_sp) REFERENCES SAN_PHAM(ma_sp)
+        ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS KHUYEN_MAI (
+    ma_km INTEGER PRIMARY KEY AUTOINCREMENT,
+    ten_km VARCHAR(120) NOT NULL,
+    loai_giam VARCHAR(20) NOT NULL,
+    gia_tri_giam DECIMAL(12,2) NOT NULL CHECK (gia_tri_giam >= 0),
+    ngay_bat_dau DATETIME NOT NULL,
+    ngay_ket_thuc DATETIME NOT NULL,
+    CHECK (ngay_ket_thuc >= ngay_bat_dau)
+);
+
+CREATE TABLE IF NOT EXISTS SP_KHUYEN_MAI (
+    ma_sp INTEGER NOT NULL,
+    ma_km INTEGER NOT NULL,
+    PRIMARY KEY (ma_sp, ma_km),
+    FOREIGN KEY (ma_sp) REFERENCES SAN_PHAM(ma_sp)
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (ma_km) REFERENCES KHUYEN_MAI(ma_km)
+        ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS DON_HANG (
+    ma_don_hang INTEGER PRIMARY KEY AUTOINCREMENT,
+    ma_kh INTEGER,
+    ma_nv INTEGER,
+    loai_don VARCHAR(20) NOT NULL DEFAULT 'tai_quay',
+    ngay_dat DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    dia_chi_giao VARCHAR(255),
+    trang_thai VARCHAR(30) NOT NULL DEFAULT 'cho_thanh_toan',
+    tong_tien DECIMAL(14,2) NOT NULL DEFAULT 0 CHECK (tong_tien >= 0),
+    FOREIGN KEY (ma_kh) REFERENCES KHACH_HANG(ma_kh)
+        ON UPDATE CASCADE ON DELETE SET NULL,
+    FOREIGN KEY (ma_nv) REFERENCES NHAN_VIEN(ma_nv)
+        ON UPDATE CASCADE ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS CT_DON_HANG (
+    ma_don_hang INTEGER NOT NULL,
+    ma_sp INTEGER NOT NULL,
+    so_luong INTEGER NOT NULL CHECK (so_luong > 0),
+    don_gia_ban DECIMAL(12,2) NOT NULL CHECK (don_gia_ban >= 0),
+    giam_gia DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (giam_gia >= 0),
+    PRIMARY KEY (ma_don_hang, ma_sp),
+    FOREIGN KEY (ma_don_hang) REFERENCES DON_HANG(ma_don_hang)
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (ma_sp) REFERENCES SAN_PHAM(ma_sp)
+        ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS THANH_TOAN (
+    ma_thanh_toan INTEGER PRIMARY KEY AUTOINCREMENT,
+    ma_don_hang INTEGER NOT NULL,
+    phuong_thuc VARCHAR(30) NOT NULL,
+    so_tien DECIMAL(14,2) NOT NULL CHECK (so_tien >= 0),
+    thoi_diem DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    trang_thai VARCHAR(20) NOT NULL DEFAULT 'thanh_cong',
+    FOREIGN KEY (ma_don_hang) REFERENCES DON_HANG(ma_don_hang)
+        ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+-- Chi muc ho tro tim kiem va loc du lieu.
+CREATE INDEX IF NOT EXISTS idx_san_pham_ten ON SAN_PHAM(ten_sp);
+CREATE INDEX IF NOT EXISTS idx_san_pham_ma_vach ON SAN_PHAM(ma_vach);
+CREATE INDEX IF NOT EXISTS idx_phieu_nhap_ngay ON PHIEU_NHAP(ngay_nhap);
+CREATE INDEX IF NOT EXISTS idx_don_hang_ngay ON DON_HANG(ngay_dat);
+CREATE INDEX IF NOT EXISTS idx_don_hang_trang_thai ON DON_HANG(trang_thai);
