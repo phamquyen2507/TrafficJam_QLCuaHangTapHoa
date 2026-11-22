@@ -1,37 +1,41 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>{% block title %}Quản lý cửa hàng{% endblock %} - Tạp Hóa TSA</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/admin.css">
+    <link rel="stylesheet" href="/static/admin-refine.css">
+    {% block extra_head %}{% endblock %}
 </head>
-
 <body>
+{% set current_path = request.url.path if request is defined else '' %}
 <div class="admin-layout">
-
-    <!-- SIDEBAR DÙNG CHUNG -->
-    <aside class="sidebar">
+    <aside class="sidebar" aria-label="Điều hướng quản trị">
         <div class="sidebar-logo">
             Tạp Hóa <span>TSA</span>
             <small>HỆ THỐNG QUẢN LÝ</small>
         </div>
 
-        <nav class="sidebar-menu">
+        <nav class="sidebar-menu" aria-label="Menu chức năng">
             <div class="menu-heading">QUẢN LÝ CỬA HÀNG</div>
-
-            <a href="/admin/dashboard" class="menu-item active">
+            <a href="/admin/dashboard"
+               class="menu-item{% if current_path == '/admin/dashboard' %} active{% endif %}"
+               {% if current_path == '/admin/dashboard' %}aria-current="page"{% endif %}>
                 Tổng quan
             </a>
-
-            <!-- Các phân hệ sẽ được lập trình sau -->
             <span class="menu-item menu-disabled">Sản phẩm và danh mục</span>
             <span class="menu-item menu-disabled">Nhà cung cấp</span>
             <span class="menu-item menu-disabled">Nhập hàng</span>
-            <span class="menu-item menu-disabled">Tồn kho</span>
+            <a href="/admin/ton-kho"
+               class="menu-item{% if current_path == '/admin/ton-kho' %} active{% endif %}"
+               {% if current_path == '/admin/ton-kho' %}aria-current="page"{% endif %}>
+                Tồn kho
+            </a>
             <span class="menu-item menu-disabled">Bán hàng tại quầy</span>
             <span class="menu-item menu-disabled">Đơn hàng</span>
             <span class="menu-item menu-disabled">Khách hàng</span>
@@ -39,36 +43,27 @@
             <span class="menu-item menu-disabled">Báo cáo thống kê</span>
         </nav>
 
-        <div class="sidebar-footer">
-            TrafficJam - Đồ án cuối kỳ
-        </div>
+        <div class="sidebar-footer">TrafficJam · Đồ án cuối kỳ</div>
     </aside>
 
-    <!-- KHU VỰC CHÍNH -->
     <div class="admin-main">
-
-        <!-- HEADER DÙNG CHUNG -->
         <header class="admin-header">
             <div class="header-left">
                 <span>Hệ thống quản lý cửa hàng tạp hóa</span>
             </div>
-
             <div class="header-right">
-                <span class="user-avatar">Q</span>
+                <span class="user-avatar" aria-hidden="true">Q</span>
                 <div class="user-info">
                     <strong>Quản trị viên</strong>
                     <small>Chế độ demo</small>
                 </div>
             </div>
         </header>
-
-        <!-- NỘI DUNG RIÊNG CỦA TỪNG TRANG -->
-        <main class="admin-content">
-            {% block content %}
-            {% endblock %}
+        <main class="admin-content" id="main-content">
+            {% block content %}{% endblock %}
         </main>
-
     </div>
 </div>
+{% block scripts %}{% endblock %}
 </body>
 </html>

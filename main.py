@@ -7,6 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse
 
 from database import init_db
+from routers.inventory import router as inventory_router
 
 
 @asynccontextmanager
@@ -16,21 +17,27 @@ async def lifespan(app: FastAPI):
     yield
 
 
+# Chi khoi tao FastAPI mot lan
 app = FastAPI(lifespan=lifespan)
+
+# Dang ky router quan ly ton kho
+app.include_router(inventory_router)
+
+# Chuyen trang chu den Dashboard
 @app.get("/")
 def home():
     return RedirectResponse(url="/admin/dashboard")
 
-app.mount("/static", StaticFiles(directory="static"), name="static")
 
+# Cau hinh static va templates
+app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 
 
-# Trang tổng quan quản trị
+# Trang tong quan quan tri
 @app.get("/admin/dashboard")
 def admin_dashboard(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="admin/dashboard.html"
     )
-
