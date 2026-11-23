@@ -1,0 +1,97 @@
+{% extends "admin/base.html" %}
+{% block title %}Sản phẩm và danh mục{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="/static/products.css">
+{% endblock %}
+{% block content %}
+<div class="products-page">
+  <div class="products-breadcrumb">QUẢN LÝ CỬA HÀNG / SẢN PHẨM VÀ DANH MỤC</div>
+  <header class="products-heading">
+    <div>
+      <h1 id="page-title">Sản phẩm</h1>
+      <p id="count" aria-live="polite">Đang tải dữ liệu...</p>
+    </div>
+    <button class="product-primary" id="add" type="button">+ Thêm sản phẩm</button>
+  </header>
+  <nav class="products-tabs" aria-label="Sản phẩm và danh mục">
+    <a id="nav-products" href="/admin/products">Sản phẩm</a>
+    <a id="nav-categories" href="/admin/categories">Danh mục</a>
+  </nav>
+  <p id="message" class="product-message" role="status" hidden></p>
+  <section class="products-card" aria-labelledby="page-title">
+    <form id="filters" class="products-filters">
+      <label class="products-search">Tìm kiếm
+        <input type="search" name="keyword" placeholder="Mã, tên hoặc mã vạch">
+      </label>
+      <label>Danh mục
+        <select name="ma_danh_muc"><option value="">Tất cả danh mục</option></select>
+      </label>
+      <label>Trạng thái
+        <select name="trang_thai">
+          <option value="">Tất cả trạng thái</option>
+          <option value="dang_ban">Đang kinh doanh</option>
+          <option value="ngung_ban">Ngừng kinh doanh</option>
+        </select>
+      </label>
+      <button class="product-secondary" type="submit">Tìm kiếm</button>
+      <button class="product-link-button" type="reset">Xóa lọc</button>
+    </form>
+    <div class="products-table-scroll">
+      <table class="products-table">
+        <thead id="table-head"></thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <dialog id="product-dialog" class="product-dialog" aria-labelledby="product-dialog-title">
+    <form id="product-form" class="product-editor">
+      <header><h2 id="product-dialog-title">Thêm sản phẩm</h2><button type="button" data-close aria-label="Đóng">×</button></header>
+      <div class="products-grid">
+        <label class="full">Tên sản phẩm <input name="ten_sp" maxlength="150" required></label>
+        <label>Danh mục <select name="ma_danh_muc" required></select></label>
+        <label>Đơn vị tính <input name="don_vi_tinh" maxlength="30" placeholder="Hộp, gói, chai..." required></label>
+        <label>Giá bán (₫) <input type="number" name="gia_ban" min="0" max="9999999999" step="1" required></label>
+        <label>Mã vạch <input name="ma_vach" maxlength="50"></label>
+        <label class="full">Trạng thái
+          <select name="trang_thai"><option value="dang_ban">Đang kinh doanh</option><option value="ngung_ban">Ngừng kinh doanh</option></select>
+        </label>
+      </div>
+      <p class="product-form-error" role="alert" hidden></p>
+      <footer><button class="product-secondary" type="button" data-close>Hủy</button><button class="product-primary" type="submit">Lưu sản phẩm</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="category-dialog" class="product-dialog" aria-labelledby="category-dialog-title">
+    <form id="category-form" class="product-editor">
+      <header><h2 id="category-dialog-title">Thêm danh mục</h2><button type="button" data-close aria-label="Đóng">×</button></header>
+      <div class="products-grid">
+        <label class="full">Tên danh mục <input name="ten_danh_muc" maxlength="100" required></label>
+        <label class="full">Mô tả <textarea name="mo_ta" rows="3"></textarea></label>
+      </div>
+      <p class="product-form-error" role="alert" hidden></p>
+      <footer><button class="product-secondary" type="button" data-close>Hủy</button><button class="product-primary" type="submit">Lưu danh mục</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="detail-dialog" class="product-dialog" aria-labelledby="detail-title">
+    <div class="product-editor">
+      <header><h2 id="detail-title">Chi tiết sản phẩm</h2><button type="button" data-close aria-label="Đóng">×</button></header>
+      <div id="detail-content"></div>
+      <footer><button class="product-secondary" type="button" data-close>Đóng</button></footer>
+    </div>
+  </dialog>
+
+  <dialog id="delete-dialog" class="product-dialog" aria-labelledby="delete-title">
+    <form id="delete-form" class="product-editor">
+      <header><h2 id="delete-title">Xóa dữ liệu</h2><button type="button" data-close aria-label="Đóng">×</button></header>
+      <p id="delete-description"></p>
+      <p class="product-form-error" role="alert" hidden></p>
+      <footer><button class="product-secondary" type="button" data-close>Hủy</button><button class="product-primary" type="submit">Xác nhận</button></footer>
+    </form>
+  </dialog>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/products.js" defer></script>
+{% endblock %}

@@ -24,16 +24,17 @@
         <nav class="sidebar-menu" aria-label="Menu chức năng">
             <div class="menu-heading">QUẢN LÝ CỬA HÀNG</div>
             <a href="/admin/dashboard"
-               class="menu-item{% if current_path == '/admin/dashboard' %} active{% endif %}"
-               {% if current_path == '/admin/dashboard' %}aria-current="page"{% endif %}>
+                class="menu-item {% if request.url.path == '/admin/dashboard' %}active{% endif %}">
                 Tổng quan
             </a>
-            <span class="menu-item menu-disabled">Sản phẩm và danh mục</span>
+            <a href="/admin/products"
+                class="menu-item {% if request.url.path in ['/admin/products', '/admin/categories'] %}active{% endif %}">
+                Sản phẩm và danh mục
+            </a>
             <span class="menu-item menu-disabled">Nhà cung cấp</span>
             <span class="menu-item menu-disabled">Nhập hàng</span>
             <a href="/admin/ton-kho"
-               class="menu-item{% if current_path == '/admin/ton-kho' %} active{% endif %}"
-               {% if current_path == '/admin/ton-kho' %}aria-current="page"{% endif %}>
+                class="menu-item {% if request.url.path == '/admin/ton-kho' %}active{% endif %}">
                 Tồn kho
             </a>
             <span class="menu-item menu-disabled">Bán hàng tại quầy</span>

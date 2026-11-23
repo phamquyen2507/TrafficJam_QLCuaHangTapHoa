@@ -1,0 +1,149 @@
+/* Bo sung de giao dien chung sach va dong bo hon; tai SAU admin.css. */
+:root {
+    --tsa-red: #C63C37;
+    --tsa-red-deep: #A92F2B;
+    --tsa-ink: #343434;
+    --tsa-muted: #929397;
+    --tsa-bg: #F7F8FA;
+    --tsa-border: #ECECEF;
+    --tsa-radius: 16px;
+}
+body {
+    font-family: 'Be Vietnam Pro', Arial, sans-serif;
+    background: var(--tsa-bg);
+}
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    align-items: stretch;
+}
+.admin-layout > .sidebar {
+    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+    z-index: 7;
+    width: 252px;
+    flex: 0 0 252px;
+    height: 100vh;
+    overflow-y: auto;
+    background: #343434;
+    border-right: 1px solid #484848;
+}
+.admin-layout .sidebar-logo {
+    padding: 30px 24px 27px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+    color: #fff;
+}
+.admin-layout .sidebar-logo span { color: #FF9B91; }
+.admin-layout .sidebar-logo small {
+    display: block;
+    margin-top: 7px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    color: #B9BCBF;
+}
+.admin-layout .sidebar-menu { padding: 6px 12px 22px; }
+.admin-layout .sidebar-menu .menu-heading {
+    padding: 11px 12px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #A8A8A8;
+}
+.admin-layout .sidebar-menu .menu-item {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    margin: 2px 0;
+    padding: 11px 13px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    color: #E7E7E7;
+    border: 1px solid transparent;
+    transition: background 150ms ease;
+}
+.admin-layout .sidebar-menu a.menu-item:hover { background: #454545; }
+.admin-layout .sidebar-menu .menu-item.active,
+.admin-layout .sidebar-menu a.menu-item[aria-current="page"] {
+    background: var(--tsa-red);
+    color: white;
+    border-color: var(--tsa-red);
+    font-weight: 700;
+}
+.admin-layout .sidebar-menu .menu-disabled { opacity: .55; cursor: default; }
+.admin-layout .sidebar-footer {
+    padding: 20px 23px 27px;
+    margin-top: auto;
+    color: #AAA;
+    font-size: 11px;
+}
+.admin-layout > .admin-main {
+    width: auto;
+    min-width: 0;
+    margin-left: 0;
+    flex: 1;
+}
+.admin-layout .admin-header {
+    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 34px;
+    background: rgba(255,255,255,.97);
+    border-bottom: 1px solid var(--tsa-border);
+    box-shadow: none;
+}
+.admin-layout .header-left { color: #676A70; font-size: 12px; font-weight: 500; }
+.admin-layout .header-right { display: flex; align-items: center; gap: 11px; }
+.admin-layout .user-avatar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #FCE5E1;
+    color: var(--tsa-red-deep);
+    font-weight: 800;
+    font-size: 14px;
+}
+.admin-layout .user-info strong { display: block; font-size: 12px; color: #333; }
+.admin-layout .user-info small { display: block; font-size: 10px; color: #999; margin-top: 3px; }
+.admin-layout .admin-content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1550px;
+    margin: 0 auto;
+    padding: 32px 34px 48px;
+}
+@media (max-width: 1050px) {
+    .admin-layout > .sidebar { flex-basis: 215px; width: 215px; }
+    .admin-layout .admin-content { padding: 24px; }
+    .admin-layout .admin-header { padding: 0 24px; }
+}
+@media (max-width: 730px) {
+    .admin-layout { display: block; }
+    .admin-layout > .sidebar {
+        width: 100%; height: auto; max-height: 160px;
+        position: relative; overflow-y: auto;
+    }
+    .admin-layout .sidebar-logo { padding: 14px 16px 8px; font-size: 18px; }
+    .admin-layout .sidebar-menu { display: flex; gap: 6px; overflow-x: auto; padding: 5px 12px 12px; }
+    .admin-layout .sidebar-menu .menu-heading,
+    .admin-layout .sidebar-menu .menu-disabled,
+    .admin-layout .sidebar-footer { display: none; }
+    .admin-layout .sidebar-menu .menu-item { flex: 0 0 auto; white-space: nowrap; }
+    .admin-layout .admin-header { height: 62px; }
+    .admin-layout .header-left { display: none; }
+    .admin-layout .admin-header { justify-content: flex-end; }
+    .admin-layout .admin-content { padding: 18px 14px 30px; }
+}

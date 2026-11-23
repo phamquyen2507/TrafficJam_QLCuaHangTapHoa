@@ -8,7 +8,7 @@ from fastapi.responses import RedirectResponse
 
 from database import init_db
 from routers.inventory import router as inventory_router
-
+from routers.products import router as products_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -23,6 +23,7 @@ app = FastAPI(lifespan=lifespan)
 # Dang ky router quan ly ton kho
 app.include_router(inventory_router)
 
+app.include_router(products_router)
 # Chuyen trang chu den Dashboard
 @app.get("/")
 def home():
