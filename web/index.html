@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý sản phẩm | Tạp Hóa TSA</title>
+  <link rel="stylesheet" href="/product-assets/style.css">
+  <script src="/product-assets/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">Tạp Hóa <b>TSA</b></div>
+    <div class="brand-sub">Hệ thống quản lý cửa hàng</div>
+    <nav aria-label="Điều hướng quản lý">
+      <a id="nav-products" href="/admin/products">Sản phẩm</a>
+      <a id="nav-categories" href="/admin/categories">Danh mục</a>
+    </nav>
+  </aside>
+  <main>
+    <div class="topbar">Hệ thống quản lý cửa hàng tạp hóa</div>
+    <div class="content">
+      <header class="page-heading">
+        <div>
+          <h1 id="page-title">Sản phẩm</h1>
+          <p id="count"></p>
+        </div>
+        <button class="primary" id="add" type="button">+ Thêm sản phẩm</button>
+      </header>
+      <div id="message" class="message" role="status" hidden></div>
+      <section class="card" aria-labelledby="page-title">
+        <form id="filters" class="filters">
+          <label class="search">Tìm kiếm
+            <input type="search" name="keyword" placeholder="Nhập mã, tên hoặc mã vạch">
+          </label>
+          <label>Danh mục
+            <select name="ma_danh_muc"><option value="">Tất cả danh mục</option></select>
+          </label>
+          <label>Trạng thái
+            <select name="trang_thai">
+              <option value="">Tất cả trạng thái</option>
+              <option value="1">Đang kinh doanh</option>
+              <option value="0">Ngừng kinh doanh</option>
+            </select>
+          </label>
+          <button class="secondary" type="submit">Tìm kiếm</button>
+          <button class="plain" type="reset">Xóa bộ lọc</button>
+        </form>
+        <div class="table-scroll">
+          <table>
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="product-dialog" aria-labelledby="product-dialog-title">
+    <form id="product-form" class="editor">
+      <header><h2 id="product-dialog-title">Thêm sản phẩm</h2><button type="button" data-close aria-label="Đóng">×</button></header>
+      <div class="grid">
+        <label class="full">Tên sản phẩm <input name="ten_sp" maxlength="150" required></label>
+        <label>Danh mục <select name="ma_danh_muc" required></select></label>
+        <label>Đơn vị tính <input name="don_vi_tinh" maxlength="40" placeholder="Ví dụ: Hộp" required></label>
+        <label>Giá bán (₫) <input type="number" name="gia_ban" min="0" max="999999999999" step="0.01" required></label>
+        <label>Mã vạch <input name="ma_vach" maxlength="64"></label>
+        <label>Trạng thái <select name="trang_thai"><option value="1">Đang kinh doanh</option><option value="0">Ngừng kinh doanh</option></select></label>
+        <label class="full">Mô tả <textarea name="mo_ta" rows="2" maxlength="2000"></textarea></label>
+        <div class="full image-field">
+          <label>Ảnh sản phẩm <input type="file" name="anh" accept="image/jpeg,image/png,image/webp"></label>
+          <small>JPG, PNG hoặc WebP, tối đa 5 MB.</small>
+          <div id="image-preview"></div>
+          <label class="check" id="remove-image"><input type="checkbox" name="xoa_anh" value="true"> Dùng ảnh mặc định</label>
+        </div>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <footer><button class="secondary" type="button" data-close>Hủy</button><button class="primary" type="submit">Lưu sản phẩm</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="category-dialog" aria-labelledby="category-dialog-title">
+    <form id="category-form" class="editor">
+      <header><h2 id="category-dialog-title">Thêm danh mục</h2><button type="button" data-close aria-label="Đóng">×</button></header>
+      <div class="grid">
+        <label class="full">Tên danh mục <input name="ten_danh_muc" maxlength="120" required></label>
+        <label class="full">Mô tả <textarea name="mo_ta" rows="3" maxlength="1000"></textarea></label>
+        <label class="full">Trạng thái <select name="trang_thai"><option value="1">Đang hoạt động</option><option value="0">Ngừng hoạt động</option></select></label>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <footer><button class="secondary" type="button" data-close>Hủy</button><button class="primary" type="submit">Lưu danh mục</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="editor">
+      <header><h2 id="detail-title">Chi tiết sản phẩm</h2><button type="button" data-close aria-label="Đóng">×</button></header>
+      <div id="detail-content"></div>
+      <footer><button class="secondary" type="button" data-close>Đóng</button></footer>
+    </div>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <form id="delete-form" class="editor">
+      <header><h2 id="delete-title">Xóa dữ liệu</h2><button type="button" data-close aria-label="Đóng">×</button></header>
+      <p id="delete-description"></p>
+      <p class="form-error" role="alert" hidden></p>
+      <footer><button class="secondary" type="button" data-close>Hủy</button><button class="primary" type="submit">Xác nhận xóa</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>
