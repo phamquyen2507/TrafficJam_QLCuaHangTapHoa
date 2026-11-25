@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng nhập - Tạp Hóa TSA</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+        * {box-sizing:border-box}
+        body {margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+              font-family:'Be Vietnam Pro', Arial, sans-serif; background:#F7F8FA; color:#343434}
+        .panel {width:min(440px,100%); padding:35px; background:white; border:1px solid #ECECEF;
+                border-radius:20px; box-shadow:0 14px 45px rgba(20,20,20,.06)}
+        h1 {margin:0; font-size:26px; letter-spacing:-.6px}
+        h1 span {color:#C63C37}
+        p {font-size:13px; color:#747983; line-height:1.6; margin:9px 0 24px}
+        label {display:block; font-size:13px; font-weight:600; margin-top:18px; margin-bottom:7px}
+        input {display:block; width:100%; padding:13px 14px; border:1px solid #DADCE0;
+               border-radius:10px; font:inherit; font-size:13px; background:#fff}
+        input:focus {outline:2px solid #EDB9B7; border-color:#C63C37}
+        button {width:100%; padding:14px; margin-top:25px; background:#C63C37; border:0; border-radius:10px;
+                color:white; font:inherit; font-size:13px; font-weight:700; cursor:pointer}
+        button:hover {background:#A92F2B}
+        .error {background:#FFF1F0; color:#A92F2B; padding:12px; border-radius:9px; font-size:12px}
+        .footer {text-align:center; color:#929397; font-size:11px; margin-top:26px}
+    </style>
+</head>
+<body>
+    <main class="panel">
+        <h1>Tạp Hóa <span>TSA</span></h1>
+        <p>Đăng nhập vào hệ thống quản lý cửa hàng</p>
+        {% if loi %}<div class="error" role="alert">{{ loi }}</div>{% endif %}
+        <form action="/admin/login" method="post">
+            <label for="ten_dang_nhap">Tên đăng nhập</label>
+            <input id="ten_dang_nhap" name="ten_dang_nhap" autocomplete="username" required>
+            <label for="mat_khau">Mật khẩu</label>
+            <input id="mat_khau" name="mat_khau" type="password" autocomplete="current-password" required>
+            <button type="submit">Đăng nhập</button>
+        </form>
+        <div class="footer">TrafficJam · Đồ án cuối kỳ</div>
+    </main>
+</body>
+</html>
