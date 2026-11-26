@@ -1,0 +1,29 @@
+{% extends "admin/base.html" %}
+{% block title %}Bán hàng tại quầy{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/sales.css">{% endblock %}
+{% block content %}
+<div class="sales-heading"><div><h1>Bán hàng tại quầy</h1><p>Tìm sản phẩm, tạo giỏ hàng và thanh toán</p></div><a class="sales-secondary" href="/admin/invoices">Lịch sử hóa đơn</a></div>
+<div class="sales-layout">
+  <section class="sales-panel sales-products">
+    <div class="sales-panel-title"><h2>Sản phẩm</h2><span id="product-count">0 sản phẩm</span></div>
+    <div class="sales-search"><input id="product-search" type="search" placeholder="Tìm tên, mã sản phẩm hoặc mã vạch..."><button id="search-btn">Tìm</button></div>
+    <div id="product-results" class="product-results"><div class="sales-empty">Nhập từ khóa để tìm sản phẩm.</div></div>
+  </section>
+  <section class="sales-panel sales-cart-panel">
+    <div class="sales-panel-title"><h2>Giỏ hàng</h2><button class="sales-text-btn" id="clear-cart">Xóa giỏ</button></div>
+    <div class="cart-table-wrap"><table class="sales-cart-table"><thead><tr><th>Sản phẩm</th><th>Đơn giá</th><th>SL</th><th>Thành tiền</th><th></th></tr></thead><tbody id="cart-body"><tr><td colspan="5" class="sales-empty">Chưa có sản phẩm.</td></tr></tbody></table></div>
+    <div class="sales-checkout">
+      <div class="sales-form-row"><label for="customer-search">Khách hàng</label><input id="customer-search" placeholder="Tìm khách hàng hoặc số điện thoại"><select id="customer-select"><option value="">Khách lẻ</option></select></div>
+      <div class="sales-form-row"><label for="promotion-id">Mã khuyến mãi</label><input id="promotion-id" type="number" min="1" placeholder="Nhập mã chương trình"><button class="sales-secondary" id="apply-promotion">Áp dụng</button></div>
+      <div class="sales-totals"><div><span>Tổng tiền hàng</span><strong id="subtotal">0 đ</strong></div><div><span>Tiền giảm</span><strong id="discount">0 đ</strong></div><div class="grand-total"><span>Thanh toán</span><strong id="payable">0 đ</strong></div></div>
+      <div class="sales-form-row"><label for="payment-method">Phương thức</label><select id="payment-method"><option value="tien_mat">Tiền mặt</option><option value="chuyen_khoan">Chuyển khoản</option><option value="the">Thẻ</option></select></div>
+      <div class="sales-form-row"><label for="cash-received">Tiền khách đưa</label><input id="cash-received" type="number" min="0" placeholder="Nhập số tiền"><button class="sales-secondary" id="cash-exact">Đủ tiền</button></div>
+      <div class="change-row"><span>Tiền thừa</span><strong id="change">0 đ</strong></div>
+      <div id="sales-message" class="sales-message" role="status"></div>
+      <button class="sales-pay-btn" id="checkout-btn">Thanh toán</button>
+    </div>
+  </section>
+</div>
+<div id="receipt-modal" class="receipt-modal" hidden><div class="receipt-box"><button id="close-receipt" class="receipt-close">×</button><h2>Thanh toán thành công</h2><p id="receipt-number"></p><div id="receipt-summary"></div><a id="receipt-detail-link" class="sales-secondary" href="#">Xem hóa đơn chi tiết</a><button id="new-sale" class="sales-pay-btn">Tạo đơn mới</button></div></div>
+{% endblock %}
+{% block scripts %}<script src="/static/sales.js"></script>{% endblock %}

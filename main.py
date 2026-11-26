@@ -11,10 +11,13 @@ from fastapi.responses import RedirectResponse
 from database import init_db
 from routers.inventory import router as inventory_router
 from routers.products import router as products_router
+
 from contextlib import closing
 from fastapi.responses import JSONResponse
 from database import get_connection
 from services.dang_nhap import get_current_user
+from routers.sales import router as sales_router
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Tao cac bang SQLite neu chua ton tai
@@ -29,6 +32,8 @@ app = FastAPI(lifespan=lifespan)
 app.include_router(inventory_router)
 
 app.include_router(products_router)
+
+app.include_router(sales_router)
 # Chuyen trang chu den Dashboard
 @app.get("/")
 def home():
@@ -95,3 +100,4 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(sales_router)
