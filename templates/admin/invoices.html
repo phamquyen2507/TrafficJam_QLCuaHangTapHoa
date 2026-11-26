@@ -1,0 +1,10 @@
+{% extends "admin/base.html" %}
+{% block title %}Lịch sử hóa đơn{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/sales.css"><link rel="stylesheet" href="/static/invoices.css">{% endblock %}
+{% block content %}
+<div class="sales-heading"><div><h1>Lịch sử hóa đơn</h1><p>Tra cứu đơn hàng đã ghi nhận trong hệ thống</p></div><a class="sales-secondary" href="/admin/sales">Quay lại bán hàng</a></div>
+<section class="sales-panel invoice-filter"><div class="invoice-filter-row"><input id="invoice-search" placeholder="Nhập mã hóa đơn"><label>Từ ngày <input id="from-date" type="date"></label><label>Đến ngày <input id="to-date" type="date"></label><button id="invoice-filter-btn">Lọc</button></div><div id="invoice-msg" class="sales-message"></div></section>
+<section class="sales-panel"><div class="sales-panel-title"><h2>Danh sách hóa đơn</h2><span id="invoice-count"></span></div><div class="invoice-table-wrap"><table class="data-table invoice-table"><thead><tr><th>Mã đơn</th><th>Ngày bán</th><th>Nhân viên</th><th>Khách hàng</th><th>Thanh toán</th><th>Phương thức</th><th>Trạng thái</th><th></th></tr></thead><tbody id="invoice-rows"></tbody></table></div></section>
+<div id="invoice-modal" class="receipt-modal" hidden><div class="receipt-box invoice-detail-box"><button id="invoice-close" class="receipt-close">×</button><h2>Chi tiết hóa đơn</h2><div id="invoice-detail-content"></div></div></div>
+{% endblock %}
+{% block scripts %}<script src="/static/invoices.js"></script>{% endblock %}

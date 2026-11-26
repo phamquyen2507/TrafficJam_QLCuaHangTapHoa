@@ -37,7 +37,10 @@
                 class="menu-item {% if request.url.path == '/admin/ton-kho' %}active{% endif %}">
                 Tồn kho
             </a>
-            <span class="menu-item menu-disabled">Bán hàng tại quầy</span>
+            <a href="/admin/sales"
+                class="menu-item {% if request.url.path == '/admin/sales' %}active{% endif %}">
+                Bán hàng tại quầy
+            </a>
             <span class="menu-item menu-disabled">Đơn hàng</span>
             <span class="menu-item menu-disabled">Khách hàng</span>
             <span class="menu-item menu-disabled">Khuyến mãi</span>
