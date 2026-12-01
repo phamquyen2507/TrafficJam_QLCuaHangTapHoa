@@ -1,0 +1,32 @@
+{% extends "admin/base.html" %}
+{% block title %}Lịch sử nhập xuất kho{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/bao_cao_nguoi5.css">{% endblock %}
+{% block content %}
+<div class="n5-page">
+  <div class="n5-head">
+    <div><h1>Lịch sử nhập / xuất kho</h1><p>Dữ liệu lấy từ phiếu nhập đã xác nhận và đơn hàng đã thanh toán.</p></div>
+    <a class="n5-link" href="/admin/ton-kho">Về tồn kho</a>
+  </div>
+  <div class="n5-card">
+    <h2>Danh sách giao dịch</h2>
+    <div class="n5-scroll">
+      <table class="n5-table">
+        <thead><tr><th>Thời gian</th><th>Chứng từ</th><th>Sản phẩm</th><th>Loại</th><th>Số lượng</th></tr></thead>
+        <tbody>
+        {% for dong in lich_su %}
+          <tr>
+            <td>{{ dong.thoi_gian }}</td>
+            <td>{{ 'PN' if dong.loai == 'Nhập' else 'DH' }}{{ dong.ma_chung_tu }}</td>
+            <td>{{ dong.ten_sp }}</td>
+            <td>{{ dong.loai }} kho</td>
+            <td class="n5-number">{{ '+' if dong.loai == 'Nhập' else '-' }}{{ dong.so_luong }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5">Chưa có giao dịch nhập/xuất đã hoàn tất.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

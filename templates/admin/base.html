@@ -31,8 +31,15 @@
                 class="menu-item {% if request.url.path in ['/admin/products', '/admin/categories'] %}active{% endif %}">
                 Sản phẩm và danh mục
             </a>
-            <span class="menu-item menu-disabled">Nhà cung cấp</span>
-            <span class="menu-item menu-disabled">Nhập hàng</span>
+            <a href="/admin/suppliers"
+                class="menu-item {% if current_path == '/admin/suppliers' %}active{% endif %}">
+                Nhà cung cấp
+            </a>
+
+            <a href="/admin/imports"
+                class="menu-item {% if current_path == '/admin/imports' %}active{% endif %}">
+                Nhập hàng
+            </a>
             <a href="/admin/ton-kho"
                 class="menu-item {% if request.url.path == '/admin/ton-kho' %}active{% endif %}">
                 Tồn kho
@@ -44,7 +51,10 @@
             <span class="menu-item menu-disabled">Đơn hàng</span>
             <span class="menu-item menu-disabled">Khách hàng</span>
             <span class="menu-item menu-disabled">Khuyến mãi</span>
-            <span class="menu-item menu-disabled">Báo cáo thống kê</span>
+            <a href="/admin/bao-cao-ton-kho"
+                class="menu-item {% if request.url.path == '/admin/bao-cao-ton-kho' %}active{% endif %}">
+                Báo cáo thống kê
+            </a>
             
 <form action="/admin/logout" method="post"
       style="width: 100%; margin-top: 16px;">

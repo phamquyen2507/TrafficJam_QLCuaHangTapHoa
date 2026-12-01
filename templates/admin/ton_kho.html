@@ -1,0 +1,216 @@
+{% extends "admin/base.html" %}
+{% block title %}Quản lý tồn kho{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="/static/ton_kho.css">
+{% endblock %}
+
+{% block content %}
+<div class="inventory-page">
+    <section class="inventory-heading">
+        <div>
+            <div class="inventory-breadcrumb">QUẢN LÝ CỬA HÀNG <span>/</span> TỒN KHO</div>
+            <h1>Quản lý tồn kho</h1>
+
+        </div>
+        <div class="inventory-sync"><span class="inventory-sync-dot"></span>Dữ liệu từ SQLite</div>
+    </section>
+
+    <section class="inventory-stats" aria-label="Thống kê tồn kho">
+        <article class="inventory-stat inventory-stat--primary">
+            <div class="inventory-stat-label">Tổng mặt hàng</div>
+            <div class="inventory-stat-number">{{ tong_sp }}</div>
+            <div class="inventory-stat-caption">Sản phẩm đang được theo dõi</div>
+        </article>
+        <article class="inventory-stat inventory-stat--calm">
+            <div class="inventory-stat-label">Tổng số lượng tồn</div>
+            <div class="inventory-stat-number">{{ san_pham | sum(attribute='so_luong_ton') }}</div>
+            <div class="inventory-stat-caption">Tổng đơn vị hàng trong kho</div>
+        </article>
+        <article class="inventory-stat inventory-stat--warning">
+            <div class="inventory-stat-label">Sắp hết hàng</div>
+            <div class="inventory-stat-number">{{ sap_het }}</div>
+            <div class="inventory-stat-caption">Còn hàng nhưng dưới ngưỡng</div>
+        </article>
+        <article class="inventory-stat inventory-stat--danger">
+            <div class="inventory-stat-label">Đã hết hàng</div>
+            <div class="inventory-stat-number">{{ het_hang }}</div>
+            <div class="inventory-stat-caption">Cần ưu tiên bổ sung</div>
+        </article>
+    </section>
+
+    <section class="inventory-panel" aria-labelledby="inventory-list-title">
+        <div class="inventory-panel-heading">
+            <div>
+                <div class="inventory-section-kicker">DANH SÁCH HÀNG HÓA</div>
+                <h2 id="inventory-list-title">Tình trạng tồn kho</h2>
+            </div>
+            <button class="inventory-export" type="button" id="inventory-export">Xuất CSV</button>
+        </div>
+
+        <div class="inventory-toolbar">
+            <label class="inventory-search">
+                <span class="sr-only-inventory">Tìm kiếm sản phẩm</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input id="inventory-query" type="search" placeholder="Tìm theo mã hoặc tên sản phẩm..." autocomplete="off">
+            </label>
+            <label class="inventory-select-wrap">
+                <span class="sr-only-inventory">Lọc danh mục</span>
+                <select id="inventory-category">
+                    <option value="all">Tất cả danh mục</option>
+                </select>
+            </label>
+            <label class="inventory-select-wrap">
+                <span class="sr-only-inventory">Lọc trạng thái tồn kho</span>
+                <select id="inventory-status">
+                    <option value="all">Tất cả trạng thái</option>
+                    <option value="ok">Còn hàng</option>
+                    <option value="low">Sắp hết</option>
+                    <option value="out">Hết hàng</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="inventory-list-meta">
+            <span id="inventory-result-count" aria-live="polite">Đang hiển thị {{ tong_sp }} mặt hàng</span>
+            <span>Ngưỡng cảnh báo theo từng sản phẩm</span>
+        </div>
+
+        <div class="inventory-table-scroll">
+            <table class="inventory-table" id="inventory-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Mã SP</th>
+                        <th scope="col">Tên sản phẩm</th>
+                        <th scope="col">Danh mục</th>
+                        <th scope="col" class="inventory-num">Số lượng tồn</th>
+                        <th scope="col" class="inventory-num">Mức cảnh báo</th>
+                        <th scope="col">Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sp in san_pham %}
+                    {% if sp.so_luong_ton == 0 %}
+                        {% set stock_status = 'out' %}
+                    {% elif sp.so_luong_ton <= sp.muc_canh_bao %}
+                        {% set stock_status = 'low' %}
+                    {% else %}
+                        {% set stock_status = 'ok' %}
+                    {% endif %}
+                    <tr data-category="{{ sp.ten_danh_muc | e }}"
+                        data-status="{{ stock_status }}"
+                        data-search="{{ (sp.ma_sp | string ~ ' ' ~ sp.ten_sp ~ ' ' ~ sp.ten_danh_muc) | e }}">
+                        <td><span class="inventory-code">SP{{ '%03d' | format(sp.ma_sp) }}</span></td>
+                        <td>
+                            <div class="inventory-product">
+                                <span class="inventory-product-symbol" aria-hidden="true">{{ sp.ten_sp[:1] | upper }}</span>
+                                <div class="inventory-product-copy">
+                                    <strong>{{ sp.ten_sp }}</strong>
+                                    <small>{{ sp.don_vi_tinh or 'Đơn vị' }}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="inventory-category-tag">{{ sp.ten_danh_muc }}</span></td>
+                        <td class="inventory-num"><strong class="inventory-quantity">{{ sp.so_luong_ton }}</strong></td>
+                        <td class="inventory-num">{{ sp.muc_canh_bao }}</td>
+                        <td>
+                            {% if stock_status == 'out' %}
+                            <span class="inventory-status inventory-status--out"><span></span>Hết hàng</span>
+                            {% elif stock_status == 'low' %}
+                            <span class="inventory-status inventory-status--low"><span></span>Sắp hết</span>
+                            {% else %}
+                            <span class="inventory-status inventory-status--ok"><span></span>Còn hàng</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr class="inventory-placeholder"><td colspan="6">Chưa có sản phẩm nào được khởi tạo tồn kho.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="inventory-empty" id="inventory-empty" hidden>
+            <div class="inventory-empty-symbol">⌕</div>
+            <strong>Không tìm thấy sản phẩm phù hợp</strong>
+            <p>Thử đổi từ khóa hoặc chọn lại bộ lọc.</p>
+            <button type="button" id="inventory-clear">Xóa bộ lọc</button>
+        </div>
+        <div class="inventory-footnote">Dữ liệu tồn kho tự thay đổi khi phân hệ nhập hàng hoặc bán hàng cập nhật thành công.</div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    const table = document.getElementById('inventory-table');
+    const rows = Array.from(table.querySelectorAll('tbody tr[data-status]'));
+    const search = document.getElementById('inventory-query');
+    const category = document.getElementById('inventory-category');
+    const status = document.getElementById('inventory-status');
+    const count = document.getElementById('inventory-result-count');
+    const empty = document.getElementById('inventory-empty');
+
+    function normalize(value) {
+        return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('vi');
+    }
+
+    const categories = [...new Set(rows.map(row => row.dataset.category))]
+        .sort((a, b) => a.localeCompare(b, 'vi'));
+    for (const name of categories) {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        category.appendChild(option);
+    }
+
+    function visibleRows() {
+        const query = normalize(search.value.trim());
+        return rows.filter(row => {
+            const matchesText = normalize(row.dataset.search).includes(query);
+            const matchesCategory = category.value === 'all' || row.dataset.category === category.value;
+            const matchesStatus = status.value === 'all' || row.dataset.status === status.value;
+            const visible = matchesText && matchesCategory && matchesStatus;
+            row.hidden = !visible;
+            return visible;
+        });
+    }
+
+    function update() {
+        const visible = visibleRows();
+        count.textContent = `Đang hiển thị ${visible.length} / ${rows.length} mặt hàng`;
+        empty.hidden = visible.length !== 0;
+    }
+
+    [search, category, status].forEach(control => control.addEventListener('input', update));
+    document.getElementById('inventory-clear').addEventListener('click', () => {
+        search.value = '';
+        category.value = 'all';
+        status.value = 'all';
+        update();
+        search.focus();
+    });
+
+    document.getElementById('inventory-export').addEventListener('click', () => {
+        const header = ['Ma san pham', 'Ten san pham', 'Danh muc', 'So luong ton', 'Muc canh bao', 'Trang thai'];
+        const lines = [header];
+        for (const row of visibleRows()) {
+            const cells = Array.from(row.cells).map(cell => cell.innerText.trim().replace(/\s+/g, ' '));
+            lines.push(cells);
+        }
+        const csv = lines.map(line => line.map(value => '"' + String(value).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+        const file = new Blob(['\uFEFF', csv], {type: 'text/csv;charset=utf-8;'});
+        const url = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'ton_kho.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+    });
+
+    update();
+})();
+</script>
+{% endblock %}

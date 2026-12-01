@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+{% block title %}Báo cáo tồn kho{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/reports.css">{% endblock %}
+{% block content %}
+<div class="n5-page">
+  <div class="n5-head"><div><h1>Báo cáo tồn kho</h1><p>Dữ liệu hiện tại từ SQLite, không dùng số liệu cố định.</p></div>
+    <a class="n5-link" href="/admin/ton-kho/lich-su">Lịch sử kho</a>
+  </div>
+  <div class="n5-grid">
+    <div class="n5-card"><span>Tổng mặt hàng</span><strong>{{ thong_ke.tong_mat_hang }}</strong></div>
+    <div class="n5-card"><span>Tổng lượng tồn</span><strong>{{ thong_ke.tong_so_luong }}</strong></div>
+    <div class="n5-card"><span>Sắp hết</span><strong>{{ thong_ke.sap_het }}</strong></div>
+    <div class="n5-card"><span>Hết hàng</span><strong>{{ thong_ke.het_hang }}</strong></div>
+  </div>
+  <div class="n5-card">
+    <h2>Chi tiết theo sản phẩm</h2>
+    <div class="n5-scroll"><table class="n5-table">
+      <thead><tr><th>Mã</th><th>Sản phẩm</th><th>Danh mục</th><th>Tồn kho</th><th>Mức cảnh báo</th><th>Tình trạng</th></tr></thead>
+      <tbody>
+      {% for sp in san_pham %}
+      <tr><td>SP{{ sp.ma_sp }}</td><td>{{ sp.ten_sp }}</td><td>{{ sp.ten_danh_muc }}</td>
+        <td>{{ sp.so_luong_ton }}</td><td>{{ sp.muc_canh_bao }}</td>
+        <td>{% if sp.so_luong_ton == 0 %}<span class="n5-red">Hết hàng</span>
+          {% elif sp.so_luong_ton <= sp.muc_canh_bao %}<span class="n5-orange">Sắp hết</span>
+          {% else %}Còn hàng{% endif %}</td></tr>
+      {% else %}<tr><td colspan="6">Chưa có sản phẩm.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+</div>
+{% endblock %}
