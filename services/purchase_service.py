@@ -58,7 +58,7 @@ def _create_purchase(conn, form, ma_nv):
             price = Decimal(str(line.don_gia_nhap))
         except InvalidOperation:
             raise ValueError("Đơn giá không hợp lệ.")
-        if not price.is_finite() or price < 0 or price > 10**10 or price != price.quantize(Decimal('0.01')):
+        if not price.is_finite() or price < 0 or price > 10**10 or price.as_tuple().exponent < -2:
             raise ValueError("Đơn giá phải không âm, tối đa 2 chữ số thập phân và không vượt 10 tỷ.")
         total += price * line.so_luong
         if total > 10**12:
@@ -84,13 +84,21 @@ def _confirm_purchase(conn, receipt_id, ma_nv):
         return False
     if row[0] != 'nhap':
         raise ValueError("Trạng thái phiếu không hợp lệ.")
-    lines = conn.execute("SELECT ma_sp,so_luong FROM CT_PHIEU_NHAP WHERE ma_phieu_nhap=?", (receipt_id,)).fetchall()
+    lines = conn.execute("SELECT ma_sp,so_luong,don_gia_nhap FROM CT_PHIEU_NHAP WHERE ma_phieu_nhap=?", (receipt_id,)).fetchall()
     if not lines:
         raise ValueError("Phiếu nhập chưa có sản phẩm.")
     # Cập nhật tồn kho; lịch sử được lưu ngay trong PHIEU_NHAP + CT_PHIEU_NHAP.
-    for product_id, quantity in lines:
+    total = Decimal(0)
+    for product_id, quantity, price in lines:
+        product = get_product_by_id(conn, product_id)
+        if product is None or product['trang_thai'] != 'dang_ban':
+            raise ValueError("Sản phẩm trong phiếu không còn kinh doanh.")
+        amount = Decimal(str(price))
+        if not amount.is_finite() or amount < 0 or type(quantity) is not int or quantity <= 0:
+            raise ValueError("Chi tiết phiếu có số lượng hoặc giá không hợp lệ.")
+        total += amount * quantity
         increase_stock(conn, product_id, quantity, receipt_id)
-    conn.execute("UPDATE PHIEU_NHAP SET trang_thai='da_xac_nhan' WHERE ma_phieu_nhap=?", (receipt_id,))
+    conn.execute("UPDATE PHIEU_NHAP SET trang_thai='da_xac_nhan', tong_tien=? WHERE ma_phieu_nhap=?", (str(total), receipt_id))
     return True
 
 
@@ -140,9 +148,15 @@ def _ncc_values(ten_ncc, so_dien_thoai, dia_chi, email, ghi_chu, trang_thai):
     name, phone, address, mail, note = values
     if not name or len(name) > 150:
         raise ValueError("Tên nhà cung cấp cần từ 1 đến 150 ký tự.")
-    if phone and not re.fullmatch(r"\+?[0-9]{9,15}", phone):
-        raise ValueError("Số điện thoại cần từ 9 đến 15 chữ số.")
-    if mail and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", mail):
+    phone = re.sub(r"[\s().-]", "", phone)
+    if not phone:
+        raise ValueError("Vui lòng nhập số điện thoại nhà cung cấp.")
+    if not re.fullmatch(r"(?:0[35789]\d{8}|\+84[35789]\d{8})", phone):
+        raise ValueError("Số điện thoại không hợp lệ. Nhập số di động Việt Nam 10 chữ số hoặc dạng +84.")
+    values[1] = phone
+    if not mail:
+        raise ValueError("Vui lòng nhập email nhà cung cấp.")
+    if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", mail):
         raise ValueError("Email không đúng định dạng.")
     if len(address)>255 or len(mail)>254 or len(note)>1000:
         raise ValueError("Thông tin nhà cung cấp vượt độ dài cho phép.")

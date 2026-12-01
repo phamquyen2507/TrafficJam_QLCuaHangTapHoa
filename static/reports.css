@@ -1,0 +1,28 @@
+
+.n5-page { color: #343434; }
+.n5-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+.n5-head h1 { font-size: 28px; margin: 0 0 6px; }
+.n5-head p { color: #929397; margin: 0; }
+.n5-link { background: #c63c37; color: #fff; text-decoration: none; padding: 12px 16px; border-radius: 10px; white-space: nowrap; }
+.n5-link:hover { background: #a92f2b; }
+.n5-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 22px; }
+.n5-card { background: #fff; border: 1px solid #ececef; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+.n5-card h2 { font-size: 18px; margin: 0 0 18px; }
+.n5-grid .n5-card { display: flex; flex-direction: column; gap: 12px; margin-bottom: 0; }
+.n5-grid .n5-card span { color: #80858d; font-size: 14px; }
+.n5-grid .n5-card strong { font-size: 24px; color: #c63c37; overflow-wrap: anywhere; }
+.n5-scroll { overflow-x: auto; }
+.n5-table { border-collapse: collapse; width: 100%; min-width: 650px; font-size: 14px; }
+.n5-table th, .n5-table td { padding: 14px; text-align: left; border-bottom: 1px solid #ececef; }
+.n5-table th { background: #f7f8fa; color: #717680; }
+.n5-number { font-weight: 700; }
+.n5-red { color: #c63c37; font-weight: 600; }
+.n5-orange { color: #b66c14; font-weight: 600; }
+.n5-chart { display: flex; gap: 14px; align-items: end; min-height: 210px; }
+.n5-chart-item { display: flex; align-items: center; flex-direction: column; flex: 1; min-width: 0; gap: 8px; font-size: 12px; color: #737985; }
+.n5-chart-item small { font-size: 11px; max-width: 100%; overflow-wrap: anywhere; }
+.n5-chart-track { width: 100%; max-width: 75px; height: 145px; background: #f6ecea; border-radius: 8px; display: flex; align-items: end; overflow: hidden; }
+.n5-chart-bar { width: 100%; background: #c63c37; border-radius: 8px 8px 0 0; }
+.n5-note { color: #929397; font-size: 13px; }
+@media (max-width: 900px) { .n5-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 550px) { .n5-head { flex-direction: column; align-items: flex-start; } .n5-grid { grid-template-columns: 1fr; } }

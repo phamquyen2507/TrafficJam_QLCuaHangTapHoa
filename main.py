@@ -7,7 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse
-
+from routers.imports import router as imports_router
 from database import init_db
 from routers.inventory import router as inventory_router
 from routers.products import router as products_router
@@ -17,7 +17,8 @@ from fastapi.responses import JSONResponse
 from database import get_connection
 from services.dang_nhap import get_current_user
 from routers.sales import router as sales_router
-
+from routers.reports import router as reports_router
+from services.reports import lay_dashboard
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Tao cac bang SQLite neu chua ton tai
@@ -30,14 +31,25 @@ app = FastAPI(lifespan=lifespan)
 
 # Dang ky router quan ly ton kho
 app.include_router(inventory_router)
-
 app.include_router(products_router)
-
+app.include_router(imports_router)
+app.include_router(auth_router)
 app.include_router(sales_router)
+app.include_router(reports_router)
 # Chuyen trang chu den Dashboard
-@app.get("/")
-def home():
-    return RedirectResponse(url="/admin/dashboard")
+from contextlib import closing
+from database import get_connection
+
+@app.get("/admin/dashboard")
+def admin_dashboard(request: Request):
+    with closing(get_connection()) as conn:
+        dashboard = lay_dashboard(conn)
+
+    return templates.TemplateResponse(
+        request=request,
+        name="admin/dashboard1.html",
+        context={"dashboard": dashboard}
+    )
 
 
 # Cau hinh static va templates
@@ -99,5 +111,3 @@ app.add_middleware(
     https_only=False
 )
 
-app.include_router(auth_router)
-app.include_router(sales_router)

@@ -1,0 +1,260 @@
+/* CSS chi danh cho trang quan ly ton kho */
+.inventory-page {
+    color: #343434;
+    font-family: 'Be Vietnam Pro', Arial, sans-serif;
+}
+.inventory-page * { box-sizing: border-box; }
+.inventory-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 26px;
+}
+.inventory-breadcrumb {
+    color: #A1A3A8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+.inventory-breadcrumb span { padding: 0 7px; color: #C6C8CD; }
+.inventory-heading h1 {
+    margin: 11px 0 7px;
+    font-size: clamp(23px, 2.3vw, 29px);
+    font-weight: 800;
+    letter-spacing: -.7px;
+    line-height: 1.3;
+}
+.inventory-heading p { margin: 0; color: #8B8E97; font-size: 12px; line-height: 1.8; }
+.inventory-sync {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border-radius: 99px;
+    border: 1px solid #DCECE1;
+    background: #F2FAF5;
+    color: #39734E;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.inventory-sync-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4EA96D;
+    box-shadow: 0 0 0 3px #DCEFE3;
+}
+.inventory-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 23px;
+}
+.inventory-stat {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 156px;
+    padding: 23px 22px 18px;
+    border: 1px solid #EBECEF;
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow: 0 5px 17px rgba(38,39,45,.025);
+}
+.inventory-stat::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; right: 0;
+    height: 3px;
+    background: #D9DDE3;
+}
+.inventory-stat::after {
+    content: '';
+    position: absolute;
+    right: -23px; top: -36px;
+    width: 115px; height: 115px;
+    border-radius: 50%;
+    background: #F6F7F8;
+    z-index: -1;
+}
+.inventory-stat--primary::before { background: #C63C37; }
+.inventory-stat--primary::after { background: #FFF1EF; }
+.inventory-stat--calm::before { background: #6383C8; }
+.inventory-stat--calm::after { background: #F1F5FF; }
+.inventory-stat--warning::before { background: #DB9C3F; }
+.inventory-stat--warning::after { background: #FFF7E8; }
+.inventory-stat--danger::before { background: #C86C68; }
+.inventory-stat--danger::after { background: #FFF1F0; }
+.inventory-stat-label { font-size: 11px; color: #797D85; font-weight: 600; }
+.inventory-stat-number { font-size: 34px; color: #303138; font-weight: 800; margin: 10px 0 4px; line-height: 1.1; letter-spacing: -1px; }
+.inventory-stat-caption { font-size: 10px; color: #A0A3AA; line-height: 1.6; }
+.inventory-panel {
+    overflow: hidden;
+    border: 1px solid #ECECEF;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 7px 24px rgba(33,36,41,.028);
+}
+.inventory-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 27px 28px 21px;
+}
+.inventory-section-kicker { font-weight: 800; font-size: 10px; letter-spacing: 1.4px; color: #C63C37; }
+.inventory-panel-heading h2 { margin: 8px 0 6px; font-size: 19px; font-weight: 750; letter-spacing: -.3px; }
+.inventory-panel-heading p { margin: 0; color: #989AA1; font-size: 11px; }
+.inventory-export {
+    cursor: pointer;
+    background: #C63C37;
+    color: #FFF;
+    border: 1px solid #C63C37;
+    border-radius: 10px;
+    font: 600 11px 'Be Vietnam Pro', Arial, sans-serif;
+    padding: 12px 17px;
+    white-space: nowrap;
+    transition: background 150ms ease, transform 150ms ease;
+}
+.inventory-export:hover { background: #A92F2B; }
+.inventory-export:active { transform: translateY(1px); }
+.inventory-toolbar {
+    display: grid;
+    grid-template-columns: minmax(220px,1fr) minmax(170px, 215px) minmax(175px, 210px);
+    gap: 12px;
+    padding: 2px 28px 21px;
+}
+.inventory-search, .inventory-select-wrap { display: flex; position: relative; align-items: center; }
+.inventory-search svg { width: 17px; height: 17px; flex-shrink: 0; position: absolute; left: 15px; color: #999CA4; }
+.inventory-search input, .inventory-select-wrap select {
+    font: 500 11px 'Be Vietnam Pro', Arial, sans-serif;
+    display: block;
+    width: 100%;
+    height: 43px;
+    outline: none;
+    padding: 0 13px;
+    border: 1px solid #E7E8EC;
+    border-radius: 10px;
+    background: #FAFAFB;
+    color: #50535B;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.inventory-search input { padding-left: 42px; }
+.inventory-search input::placeholder { color: #A9ABB2; }
+.inventory-search input:focus, .inventory-select-wrap select:focus {
+    border-color: #CC706D;
+    box-shadow: 0 0 0 3px rgba(198,60,55,.10);
+}
+.inventory-select-wrap select { cursor: pointer; }
+.inventory-list-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 28px;
+    color: #9599A1;
+    font-size: 10px;
+    font-weight: 500;
+    border-top: 1px solid #F1F1F4;
+    background: #FCFCFD;
+}
+.inventory-list-meta span:first-child { color: #73757C; font-weight: 700; }
+.inventory-table-scroll { width: 100%; overflow-x: auto; }
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: auto;
+    min-width: 730px;
+    font-size: 11px;
+}
+.inventory-table thead { background: #F8F9FA; }
+.inventory-table thead th {
+    padding: 14px 17px;
+    color: #8C9099;
+    font-weight: 700;
+    font-size: 10px;
+    white-space: nowrap;
+    text-align: left;
+    border-bottom: 1px solid #EBECEF;
+}
+.inventory-table thead th:first-child,
+.inventory-table tbody td:first-child { padding-left: 28px; }
+.inventory-table thead th:last-child,
+.inventory-table tbody td:last-child { padding-right: 28px; }
+.inventory-table tbody tr { border-bottom: 1px solid #F0F1F3; transition: background 140ms ease; }
+.inventory-table tbody tr:hover { background: #FFFDFC; }
+.inventory-table tbody tr[hidden] { display: none; }
+.inventory-table tbody td { padding: 15px 17px; color: #676971; vertical-align: middle; }
+.inventory-code { display: inline-block; font-size: 10px; color: #7B7F89; font-weight: 700; letter-spacing: .3px; }
+.inventory-product { display: flex; align-items: center; gap: 11px; min-width: 182px; }
+.inventory-product-symbol {
+    flex: 0 0 36px; height: 36px; width: 36px;
+    border-radius: 10px; display: grid; place-items: center;
+    background: #FDF0EB; color: #BD6B58; font-weight: 800;
+}
+.inventory-product-copy { display: flex; flex-direction: column; gap: 5px; }
+.inventory-product-copy strong { font-size: 11px; font-weight: 700; color: #3F4148; }
+.inventory-product-copy small { color: #A2A5AC; font-size: 10px; }
+.inventory-category-tag {
+    color: #747780;
+    background: #F5F6F8;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+.inventory-table .inventory-num { text-align: right; font-variant-numeric: tabular-nums; }
+.inventory-quantity { font-weight: 800; color: #383B43; font-size: 12px; }
+.inventory-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 99px;
+    white-space: nowrap;
+    font-weight: 700;
+    font-size: 10px;
+}
+.inventory-status span { display: block; width: 6px; height: 6px; border-radius: 50%; }
+.inventory-status--ok { background: #EBF7F0; color: #308B56; }
+.inventory-status--ok span { background: #36A269; }
+.inventory-status--low { background: #FFF4E2; color: #A77124; }
+.inventory-status--low span { background: #DCA147; }
+.inventory-status--out { background: #FDEBEC; color: #BC5051; }
+.inventory-status--out span { background: #D35D60; }
+.inventory-placeholder td { text-align: center; padding: 50px 15px !important; }
+.inventory-empty { text-align: center; padding: 40px 15px; background: #FDFDFD; }
+.inventory-empty[hidden] { display: none; }
+.inventory-empty-symbol { margin: auto; width: 48px; height: 48px; border-radius: 50%; background: #F8ECE9; color: #C63C37; font-size: 35px; }
+.inventory-empty strong { display: block; color: #4A4D55; margin-top: 10px; font-size: 13px; }
+.inventory-empty p { color: #9A9DA6; font-size: 11px; }
+.inventory-empty button { background: white; border: 1px solid #E7D3D1; border-radius: 8px; color: #B53C36; cursor: pointer; padding: 8px 12px; }
+.inventory-footnote { color: #A0A2AA; padding: 17px 28px; font-size: 10px; background: #FDFDFE; }
+.sr-only-inventory { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 1150px) {
+    .inventory-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .inventory-toolbar { grid-template-columns: 1fr 1fr; }
+    .inventory-search { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+    .inventory-heading { display: block; }
+    .inventory-sync { margin-top: 14px; }
+    .inventory-stats { gap: 10px; }
+    .inventory-stat { padding: 16px; min-height: 140px; }
+    .inventory-stat-number { font-size: 28px; }
+    .inventory-panel-heading { padding: 20px 17px; }
+    .inventory-toolbar { padding: 0 17px 19px; gap: 8px; }
+    .inventory-list-meta { padding: 12px 17px; }
+    .inventory-list-meta span:last-child { display: none; }
+    .inventory-footnote { padding: 16px 17px; }
+}
+@media (max-width: 440px) {
+    .inventory-stats { grid-template-columns: 1fr 1fr; }
+    .inventory-stat-caption { display: none; }
+    .inventory-stat { min-height: 112px; }
+    .inventory-toolbar { grid-template-columns: 1fr; }
+    .inventory-search { grid-column: auto; }
+    .inventory-panel-heading { align-items: flex-start; }
+}
