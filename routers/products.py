@@ -14,12 +14,6 @@ ROOT = Path(__file__).resolve().parents[1]
 templates = Jinja2Templates(directory=str(ROOT / "templates"))
 router = APIRouter(prefix="/admin", tags=["Sản phẩm và danh mục"])
 
-@router.get("/products")
-def product_page(request: Request):
-    return templates.TemplateResponse(
-        request=request,
-        name="admin/san_pham.html"
-    )
 @contextmanager
 def db(*, write=False):
     """Mo 1 ket noi; commit neu thanh cong, rollback neu gap loi."""

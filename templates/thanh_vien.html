@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ {'signup':'Đăng ký khách hàng','signin':'Đăng nhập khách hàng','tree':'Vườn cây của tôi','counter':'Trao quà thành viên'}[page] }} · Tạp Hóa TSA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#233a30;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header,main{max-width:620px;margin:auto;padding:16px 22px}header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.brand{font-size:19px;font-weight:750}.brand b{color:#9b362e}
+article{padding:clamp(20px,5vw,36px);background:white;border:1px solid #d6dfd1;border-radius:16px}
+h1{font-size:clamp(28px,5vw,36px);line-height:1.12;margin:0 0 15px;letter-spacing:-.035em}h2{font-size:19px;margin:22px 0 6px}p{margin:8px 0 14px}a{color:#215b42;text-underline-offset:3px}
+label:not(.choice){display:block;margin:14px 0 4px;font-weight:600}input:not([type=checkbox]):not([type=hidden]){padding:10px;border:1px solid #9fa99e;border-radius:8px;width:100%;font:inherit}
+.choice{display:block;margin:14px 0}.choice input{width:18px;height:18px;vertical-align:middle}button{border:0;padding:11px 18px;border-radius:8px;background:#24583d;color:white;font:inherit;font-weight:650;cursor:pointer}small{display:block;color:#475a4c}
+.error{color:#8a2014;background:#fff0ea;padding:10px}.ok,.garden{background:#eff5e9;border-radius:12px;padding:16px}.garden{margin:16px 0;text-align:center}.plant{font-size:58px;line-height:1.3}.garden strong{display:block;font-size:20px}progress{width:100%;height:16px;accent-color:#39774e}.back{margin-top:18px}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #955024;outline-offset:3px}
+code{overflow-wrap:anywhere;font:600 1.1em monospace}.second{background:#fff;border:1px solid #8b9a89;color:#214933}
+</style></head><body><header><span class="brand">Tạp Hóa <b>TSA</b></span><a href="/static/quyen-rieng-tu-khach-hang.html">Quyền riêng tư của khách hàng</a></header>
+<main><article>
+{% macro token() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+{% macro rules() %}<p>Mỗi 10.000 đồng thực trả sau giảm giá trong từng hóa đơn được 1 điểm, làm tròn xuống. Gắn mã khách vào hóa đơn trước khi thanh toán. Từ 5 điểm, mầm thành cây non. Đủ 10 điểm, cây trưởng thành và bạn được đổi {{ gift }} tại quầy. Điểm còn dư chuyển sang cây tiếp theo.</p>{% endmacro %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if message %}<p class="ok" role="status">{{ message }}</p>{% endif %}
+{% if page=='signup' %}
+<h1>Đăng ký khách hàng</h1><p>Tạo tài khoản để có mã khách dùng tại quầy. Bạn cũng có thể mua hàng với lựa chọn Khách lẻ.</p>
+<form action="/khach/dang-ky" method="post">{{ token() }}<input type="hidden" name="phien_ban" value="{{ policy }}">
+<label for="ten">Tên hiển thị tại quầy</label><input id="ten" name="ho_ten" required maxlength="80" autocomplete="nickname">
+<label for="user">Tên đăng nhập</label><input id="user" name="ten_dang_nhap" required minlength="3" maxlength="40" pattern="[A-Za-z0-9_.\-]{3,40}" autocomplete="username"><small>3–40 ký tự, gồm chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang.</small>
+<label for="pw">Mật khẩu</label><input type="password" id="pw" name="mat_khau" autocomplete="new-password" minlength="8" maxlength="128" required><small>Từ 8 đến 128 ký tự.</small>
+<label class="choice"><input type="checkbox" name="chinh_sach" value="dong_y" required> Tôi đã đọc và đồng ý với <a href="/static/quyen-rieng-tu-khach-hang.html" target="_blank" rel="noopener">Chính sách bảo mật và quyền riêng tư</a> ({{ version }}) để cửa hàng tạo và quản lý tài khoản của tôi.</label>
+<h2>Trồng cây đổi quà</h2>{{ rules() }}
+<label class="choice"><input type="checkbox" name="trong_cay" value="tham_gia"> Tôi muốn tham gia tích điểm từ các hóa đơn gắn với mã khách của mình (tùy chọn).</label>
+<button>Đăng ký</button></form><p class="back"><a href="/khach/dang-nhap">Đã có tài khoản? Đăng nhập</a></p>
+{% elif page=='signin' %}
+<h1>Đăng nhập khách hàng</h1><form action="/khach/dang-nhap" method="post">{{ token() }}
+<label for="uid">Tên đăng nhập</label><input id="uid" name="ten_dang_nhap" autocomplete="username" maxlength="40" required>
+<label for="pw">Mật khẩu</label><input type="password" id="pw" name="mat_khau" autocomplete="current-password" maxlength="128" required><p></p>
+<button>Đăng nhập</button></form><p class="back"><a href="/khach/dang-ky">Tạo tài khoản khách hàng</a></p>
+{% elif page=='tree' %}
+<h1>Vườn cây của {{ ten }}</h1><p>Mã khách tại quầy <strong>#{{ ma_kh }}</strong>.</p>
+{% if joined %}
+<div class="garden"><div class="plant" aria-hidden="true">{{ icon }}</div><strong>{{ stage }}</strong><progress value="{{ progress }}" max="10" aria-label="Tiến độ trồng cây"></progress>{{ progress }} / 10 điểm cho cây hiện tại</div>
+<p>Tổng tích lũy <b>{{ total }} điểm</b> · Còn dùng được <b>{{ remaining }} điểm</b> · Đã nhận <b>{{ given }} quà</b>.</p>
+{% if code %}<p class="ok">Đưa mã <code>{{ code }}</code> cho nhân viên để nhận {{ gift }}. Mỗi mã dùng một lần.</p>
+{% elif progress==10 %}<form action="/khach/doi-qua" method="post">{{ token() }}<button>Lấy mã nhận sổ tay</button></form>
+{% else %}<p>Còn {{ 10-progress }} điểm để nhận {{ gift }}.</p>{% endif %}
+<details><summary>Cách tính điểm và đổi quà</summary>{{ rules() }}</details>
+{% else %}<h2>Tham gia trồng cây</h2>{{ rules() }}<form action="/khach/tham-gia" method="post">{{ token() }}<button>Tham gia tích điểm</button></form>{% endif %}
+<form class="back" action="/khach/dang-xuat" method="post">{{ token() }}<button class="second">Đăng xuất</button></form>
+{% elif page=='counter' %}
+<h1>Trao quà thành viên</h1><p>Nhận mã từ khách. Chuẩn bị một cuốn sổ tay và xác nhận khi giao quà.</p><form method="post" action="/admin/qua-thanh-vien">{{ token() }}<label for="code">Mã nhận quà</label><input id="code" name="ma_doi" required maxlength="16" autocomplete="off"><p></p><button>Xác nhận trao sổ tay</button></form><p class="back"><a href="/admin/dashboard">Về trang nhân viên</a></p>
+{% endif %}</article></main></body></html>

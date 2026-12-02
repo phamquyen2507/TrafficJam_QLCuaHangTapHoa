@@ -1,0 +1,12 @@
+{% extends 'admin/base.html' %}
+{% block title %}Quản lý khuyến mãi{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/quanly_tichdiem.css">{% endblock %}
+{% block content %}
+<div class="tsa-page" id="tsa-promotions">
+  <header class="tsa-head"><div><h1>Quản lý khuyến mãi</h1><p>Tạo ưu đãi theo sản phẩm và thời gian áp dụng; chủ cửa hàng quản lý.</p></div><button class="tsa-primary" id="add-promotion">+ Tạo khuyến mãi</button></header>
+  <p class="tsa-message" id="promotion-message" role="status" hidden></p>
+  <section class="tsa-panel"><div class="tsa-table-scroll"><table class="tsa-table"><thead><tr><th>Mã</th><th>Chương trình</th><th>Giảm</th><th>Thời gian</th><th>Sản phẩm</th><th>Thao tác</th></tr></thead><tbody id="promotion-rows"><tr><td colspan="6">Đang tải...</td></tr></tbody></table></div></section>
+</div>
+<dialog id="promotion-dialog" class="tsa-dialog tsa-wide"><form id="promotion-form" novalidate><h2 id="promotion-title">Tạo khuyến mãi</h2><input id="promotion-id" type="hidden"><label>Tên chương trình *<input id="promotion-name" maxlength="150" required></label><div class="tsa-grid"><label>Loại giảm *<select id="promotion-kind"><option value="phan_tram">Phần trăm (%)</option><option value="so_tien">Số tiền (VND)</option></select></label><label>Giá trị giảm *<input id="promotion-value" type="number" min="0.01" max="1000000000" step="0.01" required></label><label>Ngày bắt đầu *<input id="promotion-start" type="date" required></label><label>Ngày kết thúc *<input id="promotion-end" type="date" required></label></div><h3>Sản phẩm áp dụng *</h3><div class="tsa-products" id="promotion-product-list">Đang tải sản phẩm...</div><p class="tsa-error" id="promotion-form-error" role="alert"></p><footer><button type="button" data-close="promotion-dialog">Hủy</button><button class="tsa-primary">Lưu chương trình</button></footer></form></dialog>
+{% endblock %}
+{% block scripts %}<script src="/static/quanly_tichdiem.js" defer></script>{% endblock %}

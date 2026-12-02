@@ -48,9 +48,18 @@
                 class="menu-item {% if request.url.path == '/admin/sales' %}active{% endif %}">
                 Bán hàng tại quầy
             </a>
-            <span class="menu-item menu-disabled">Đơn hàng</span>
-            <span class="menu-item menu-disabled">Khách hàng</span>
-            <span class="menu-item menu-disabled">Khuyến mãi</span>
+            <a href="/admin/invoices"
+                class="menu-item {% if current_path == '/admin/invoices' %}active{% endif %}">
+                Đơn hàng
+            </a>
+            <a href="/admin/customers"
+                class="menu-item {% if current_path == '/admin/customers' %}active{% endif %}">
+                Khách hàng
+            </a>
+            <a href="/admin/promotions"
+                class="menu-item {% if current_path == '/admin/promotions' %}active{% endif %}">
+                Khuyến mãi
+            </a>
             <a href="/admin/bao-cao-ton-kho"
                 class="menu-item {% if request.url.path == '/admin/bao-cao-ton-kho' %}active{% endif %}">
                 Báo cáo thống kê
