@@ -76,7 +76,7 @@ def _create_purchase(conn, form, ma_nv):
 
 
 def _confirm_purchase(conn, receipt_id, ma_nv):
-    # Hàm xac_nhan_phieu_nhap khóa ghi trước khi gọi hàm này.
+   
     row = conn.execute("SELECT trang_thai FROM PHIEU_NHAP WHERE ma_phieu_nhap=?", (receipt_id,)).fetchone()
     if row is None:
         raise ValueError("Không tìm thấy phiếu nhập.")

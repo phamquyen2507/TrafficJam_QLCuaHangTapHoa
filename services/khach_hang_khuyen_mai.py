@@ -29,7 +29,7 @@ def _moc_thoi_gian(gia_tri, cuoi_ngay=False):
 
 
 def validate_promotion(conn, ma_km, gio_hang):
-    """Trả về {'hop_le': bool, 'tien_giam': int, 'ly_do': str}."""
+   
     if not isinstance(gio_hang, list) or not gio_hang:
         return _khong_ap_dung("Giỏ hàng trống hoặc sai định dạng.")
 
