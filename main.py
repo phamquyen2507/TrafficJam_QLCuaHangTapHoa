@@ -22,13 +22,15 @@ from routers.reports import router as reports_router
 from services.reports import lay_dashboard
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Tao cac bang SQLite neu chua ton tai
+    # Khởi tạo các bảng SQLite
     init_db()
-    yield
 
-with closing(get_connection()) as conn:
-    with conn:
-        khoi_tao_tich_diem(conn)
+    # Bổ sung các cột quản lý tích điểm nếu chưa có
+    with closing(get_connection()) as conn:
+        with conn:
+            khoi_tao_tich_diem(conn)
+
+    yield
 # Chi khoi tao FastAPI mot lan
 app = FastAPI(lifespan=lifespan)
 
