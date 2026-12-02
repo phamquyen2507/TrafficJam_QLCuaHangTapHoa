@@ -4,12 +4,14 @@ import sqlite3
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.templating import Jinja2Templates
+from fastapi.responses import JSONResponse
+from services.tra_khach_tai_quay import TuKhoa, tra_khach_tai_quay
 from pydantic import BaseModel, Field
 
 from database import get_connection
 from services.dang_nhap import check_permission, get_current_employee_id
 from services.sales_service import (
-    get_pos_products, get_customer_by_phone_or_name, calculate_cart, checkout,
+    get_pos_products, calculate_cart, checkout,
     list_invoices, get_invoice_detail, get_sales_summary
 )
 
@@ -63,12 +65,14 @@ def api_products(request: Request, keyword: str = ""):
         return get_pos_products(conn, keyword)
 
 
-@router.get("/api/sales/customers")
-def api_customers(request: Request, keyword: str = ""):
+@router.post("/api/sales/customers")
+def api_customers(request: Request, form: TuKhoa):
     with closing(get_connection()) as conn:
         _permission(request, conn, "KHACH_HANG_XEM")
-        return get_customer_by_phone_or_name(conn, keyword)
-
+        return JSONResponse(
+            tra_khach_tai_quay(conn, form.keyword),
+            headers={"Cache-Control": "no-store"}
+        )
 
 @router.post("/api/sales/cart/preview")
 def api_cart_preview(request: Request, form: CartInput):

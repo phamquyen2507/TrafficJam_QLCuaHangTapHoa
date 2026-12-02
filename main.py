@@ -2,7 +2,8 @@ import os
 from starlette.middleware.sessions import SessionMiddleware
 from routers.auth import router as auth_router
 from contextlib import asynccontextmanager
-
+from services.khach_hang_tich_diem import khoi_tao_tich_diem
+from services.dang_nhap import hash_password, _dung_mat_khau, check_permission
 from fastapi import FastAPI, Request
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
@@ -11,7 +12,7 @@ from routers.imports import router as imports_router
 from database import init_db
 from routers.inventory import router as inventory_router
 from routers.products import router as products_router
-
+from routers.khach_hang_khuyen_mai import router as quan_ly_mo_rong_router
 from contextlib import closing
 from fastapi.responses import JSONResponse
 from database import get_connection
@@ -25,7 +26,9 @@ async def lifespan(app: FastAPI):
     init_db()
     yield
 
-
+with closing(get_connection()) as conn:
+    with conn:
+        khoi_tao_tich_diem(conn)
 # Chi khoi tao FastAPI mot lan
 app = FastAPI(lifespan=lifespan)
 
@@ -36,9 +39,17 @@ app.include_router(imports_router)
 app.include_router(auth_router)
 app.include_router(sales_router)
 app.include_router(reports_router)
+app.include_router(quan_ly_mo_rong_router)
 # Chuyen trang chu den Dashboard
 from contextlib import closing
 from database import get_connection
+
+@app.get("/khach/dang-ky", include_in_schema=False)
+def chuyen_huong_dang_ky_cu():
+    return RedirectResponse(
+        url="/admin/login",
+        status_code=303
+    )
 
 @app.get("/admin/dashboard")
 def admin_dashboard(request: Request):
@@ -57,13 +68,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 
 
-# Trang tong quan quan tri
-@app.get("/admin/dashboard")
-def admin_dashboard(request: Request):
-    return templates.TemplateResponse(
-        request=request,
-        name="admin/dashboard.html"
-    )
+
 
 # Kiem tra dang nhap truoc khi vao trang quan tri
 @app.middleware("http")
@@ -110,4 +115,6 @@ app.add_middleware(
     same_site="lax",
     https_only=False
 )
-
+@app.get("/", include_in_schema=False)
+def home():
+    return RedirectResponse(url="/admin/dashboard")

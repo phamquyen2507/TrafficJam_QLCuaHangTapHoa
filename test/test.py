@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from services.dang_nhap import (hash_password, login, get_current_user,
                                get_current_employee_id, check_permission, logout)
-from services.khach_hang_khuyen_mai import get_customer_by_id, validate_promotion
+from routers.khach_hang_khuyen_mai import get_customer_by_id, validate_promotion
 
 
 def test():

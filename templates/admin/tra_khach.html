@@ -1,0 +1,11 @@
+<div class="sales-form-row">
+  <label for="customer-search">Khách hàng</label>
+  <input id="customer-search" type="search" maxlength="100" autocomplete="off"
+         placeholder="Tên, mã #123 hoặc số điện thoại đầy đủ" aria-describedby="customer-notice">
+  <select id="customer-select" aria-label="Chọn hồ sơ cho hóa đơn"><option value="">Khách lẻ</option></select>
+</div>
+<small id="customer-notice">Giữ mục <strong>Khách lẻ</strong> nếu khách muốn mua mà không gắn hồ sơ.
+  Trước khi hỏi tên hoặc số điện thoại, mời khách đọc
+  <a href="/static/quyen-rieng-tu-khach-hang.html" target="_blank" rel="noopener">Quyền riêng tư của khách hàng</a>.
+</small>
+<span id="customer-result" role="status" aria-live="polite"></span>

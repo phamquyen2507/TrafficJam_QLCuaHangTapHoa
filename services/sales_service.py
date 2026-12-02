@@ -12,7 +12,7 @@ def _money(value):
 
 
 def get_pos_products(conn, keyword=""):
-    """Tìm sản phẩm đang bán và kèm tồn kho để dùng tại POS."""
+   
     products = search_products(conn, keyword)
     result = []
     for p in products:

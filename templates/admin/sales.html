@@ -13,7 +13,27 @@
     <div class="sales-panel-title"><h2>Giỏ hàng</h2><button class="sales-text-btn" id="clear-cart">Xóa giỏ</button></div>
     <div class="cart-table-wrap"><table class="sales-cart-table"><thead><tr><th>Sản phẩm</th><th>Đơn giá</th><th>SL</th><th>Thành tiền</th><th></th></tr></thead><tbody id="cart-body"><tr><td colspan="5" class="sales-empty">Chưa có sản phẩm.</td></tr></tbody></table></div>
     <div class="sales-checkout">
-      <div class="sales-form-row"><label for="customer-search">Khách hàng</label><input id="customer-search" placeholder="Tìm khách hàng hoặc số điện thoại"><select id="customer-select"><option value="">Khách lẻ</option></select></div>
+      <div class="sales-form-row">
+    <label for="customer-search">Khách hàng</label>
+
+    <input
+        id="customer-search"
+        type="search"
+        maxlength="100"
+        autocomplete="off"
+        placeholder="Nhập tên, mã #3 hoặc số điện thoại"
+    >
+
+    <select id="customer-select">
+        <option value="">Khách lẻ</option>
+    </select>
+</div>
+
+<span
+    id="customer-result"
+    role="status"
+    aria-live="polite">
+</span>
       <div class="sales-form-row"><label for="promotion-id">Mã khuyến mãi</label><input id="promotion-id" type="number" min="1" placeholder="Nhập mã chương trình"><button class="sales-secondary" id="apply-promotion">Áp dụng</button></div>
       <div class="sales-totals"><div><span>Tổng tiền hàng</span><strong id="subtotal">0 đ</strong></div><div><span>Tiền giảm</span><strong id="discount">0 đ</strong></div><div class="grand-total"><span>Thanh toán</span><strong id="payable">0 đ</strong></div></div>
       <div class="sales-form-row"><label for="payment-method">Phương thức</label><select id="payment-method"><option value="tien_mat">Tiền mặt</option><option value="chuyen_khoan">Chuyển khoản</option><option value="the">Thẻ</option></select></div>
@@ -26,4 +46,7 @@
 </div>
 <div id="receipt-modal" class="receipt-modal" hidden><div class="receipt-box"><button id="close-receipt" class="receipt-close">×</button><h2>Thanh toán thành công</h2><p id="receipt-number"></p><div id="receipt-summary"></div><a id="receipt-detail-link" class="sales-secondary" href="#">Xem hóa đơn chi tiết</a><button id="new-sale" class="sales-pay-btn">Tạo đơn mới</button></div></div>
 {% endblock %}
-{% block scripts %}<script src="/static/sales.js"></script>{% endblock %}
+{% block scripts %}
+<script src="/static/tra_khach.js?v=3"></script>
+<script src="/static/sales.js"></script>
+{% endblock %}
