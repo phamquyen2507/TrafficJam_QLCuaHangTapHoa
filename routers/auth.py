@@ -29,7 +29,7 @@ def xu_ly_dang_nhap(
     with closing(get_connection()) as conn:
         user = login(conn, ten_dang_nhap, mat_khau)
     if user is None:
-        # Không tiết lộ tài khoản có tồn tại hay không.
+        
         return templates.TemplateResponse(
             request=request, name="admin/login.html",
             context={"loi": "Tên đăng nhập hoặc mật khẩu không chính xác."},

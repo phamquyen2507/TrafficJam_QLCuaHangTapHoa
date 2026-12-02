@@ -16,7 +16,7 @@ router = APIRouter(prefix="/admin", tags=["Sản phẩm và danh mục"])
 
 @contextmanager
 def db(*, write=False):
-    """Mo 1 ket noi; commit neu thanh cong, rollback neu gap loi."""
+
     with closing(get_connection()) as conn, conn:
         if write:
             conn.execute("BEGIN IMMEDIATE")
@@ -170,7 +170,7 @@ def create_product(form: ProductInput):
             (name, cat, unit, price, barcode, status),
         )
         ma_sp = cursor.lastrowid
-        # Nguoi 5 can ton kho bat dau bang 0. Muc canh bao mac dinh = 5.
+       
         conn.execute(
             """INSERT INTO TON_KHO(ma_sp, so_luong_ton, muc_canh_bao, cap_nhat_luc)
                VALUES (?, 0, 5, CURRENT_TIMESTAMP)""",

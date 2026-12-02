@@ -41,10 +41,7 @@ def _dung_mat_khau(mat_khau, chuoi_bam):
 
 
 def get_current_user(conn, ma_tai_khoan):
-    """Lấy tài khoản, vai trò và mã nhân viên từ ID trong phiên HTTP.
-
-    Thay cho bản gốc đọc token từ PHIEN_DANG_NHAP.
-    """
+    
     if type(ma_tai_khoan) is not int or ma_tai_khoan <= 0:
         return None
     dong = conn.execute(
@@ -62,7 +59,7 @@ def get_current_user(conn, ma_tai_khoan):
 
 
 def login(conn, ten_dang_nhap, mat_khau):
-    """Kiểm tra tài khoản. Thành công trả user; router tự lưu session."""
+  
     if (not isinstance(ten_dang_nhap, str)
             or not isinstance(mat_khau, str)
             or not ten_dang_nhap.strip() or not mat_khau):
@@ -96,7 +93,7 @@ QUYEN_KHO = frozenset({"PHIEU_NHAP_LAP", "SAN_PHAM_XEM", "TON_KHO_XEM"})
 
 
 def check_permission(conn, ma_tai_khoan, chuc_nang):
-    """Kiểm tra quyền theo vai trò trên 17 bảng, mặc định từ chối."""
+   
     user = get_current_user(conn, ma_tai_khoan)
     if user is None or not isinstance(chuc_nang, str):
         return False

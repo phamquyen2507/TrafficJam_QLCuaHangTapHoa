@@ -88,7 +88,7 @@ def customers_update(request: Request, ma_kh: int, form: KhachInput):
 
 @router.delete('/api/customers/{ma_kh}')
 def customers_delete(request: Request, ma_kh: int):
-    """Không xóa hồ sơ đã có hóa đơn hoặc lịch sử đổi quà."""
+  
     with closing(get_connection()) as conn:
         kiem_tra_quyen(request, conn, chi_chu=True)
         try:
@@ -225,7 +225,7 @@ def _promotion_write(conn, form: KhuyenMaiInput, ma_km=None):
             'ngay_bat_dau': form.ngay_bat_dau.isoformat() + ' 00:00:00',
             'ngay_ket_thuc': form.ngay_ket_thuc.isoformat() + ' 23:59:59'}
     if ma_km is None and 'trang_thai' in cols:
-        # Ưu tiên DEFAULT sẵn có trong schema, để tương thích trạng thái của Người 4.
+      
         state_col = next(r for r in conn.execute('PRAGMA table_info(KHUYEN_MAI)') if r[1] == 'trang_thai')
         if state_col[3] and state_col[4] is None:  # NOT NULL và không có DEFAULT
             row = conn.execute('SELECT trang_thai FROM KHUYEN_MAI WHERE trang_thai IS NOT NULL LIMIT 1').fetchone()
@@ -306,8 +306,7 @@ def promotions_stop(request: Request, ma_km: int):
                 row = conn.execute('SELECT ngay_bat_dau FROM KHUYEN_MAI WHERE ma_km=?', (ma_km,)).fetchone()
                 if not row:
                     raise LookupError('Không tìm thấy chương trình.')
-                # Dùng khoảng ngày đã hết hạn để tránh phụ thuộc mã trạng thái
-                # khác nhau giữa các phiên bản schema; không xóa lịch sử.
+               
                 yesterday = (datetime.now() - timedelta(days=1)).strftime('%Y-%m-%d 23:59:59')
                 old_start = str(row[0])
                 if old_start > yesterday:
