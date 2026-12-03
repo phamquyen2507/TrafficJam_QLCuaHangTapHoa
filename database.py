@@ -2,14 +2,21 @@ from pathlib import Path
 import sqlite3
 
 BASE_DIR = Path(__file__).resolve().parent
+import os
+
 DATABASE_DIR = BASE_DIR / "database"
-DB_PATH = DATABASE_DIR / "cuahang.db"
+
+DB_PATH = Path(
+    os.environ.get(
+        "TRAFFICJAM_DB_PATH",
+        str(DATABASE_DIR / "cuahang.db")
+    )
+)
 SCHEMA_PATH = DATABASE_DIR / "schema.sql"
 SAMPLE_DATA_PATH = DATABASE_DIR / "data_mau.sql"
 
-# Ten thay the de cac module co the dung mot trong hai cach goi.
 DATABASE_PATH = DB_PATH
-
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 def get_connection():
     DATABASE_DIR.mkdir(parents=True, exist_ok=True)
 
