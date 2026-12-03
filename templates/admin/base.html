@@ -14,6 +14,8 @@
 </head>
 <body>
 {% set current_path = request.url.path if request is defined else '' %}
+{% set vai_tro = request.state.current_user['vai_tro'] %}
+{% set la_chu = vai_tro in ['Quản trị viên', 'Chủ cửa hàng', 'admin'] %}
 <div class="admin-layout">
     <aside class="sidebar" aria-label="Điều hướng quản trị">
         <div class="sidebar-logo">
@@ -31,15 +33,19 @@
                 class="menu-item {% if request.url.path in ['/admin/products', '/admin/categories'] %}active{% endif %}">
                 Sản phẩm và danh mục
             </a>
+            {% if la_chu %}
             <a href="/admin/suppliers"
                 class="menu-item {% if current_path == '/admin/suppliers' %}active{% endif %}">
                 Nhà cung cấp
             </a>
+            {% endif %}
 
+            {% if la_chu %}
             <a href="/admin/imports"
                 class="menu-item {% if current_path == '/admin/imports' %}active{% endif %}">
                 Nhập hàng
             </a>
+            {% endif %}
             <a href="/admin/ton-kho"
                 class="menu-item {% if request.url.path == '/admin/ton-kho' %}active{% endif %}">
                 Tồn kho
@@ -56,14 +62,18 @@
                 class="menu-item {% if current_path == '/admin/customers' %}active{% endif %}">
                 Khách hàng
             </a>
+            {% if la_chu %}
             <a href="/admin/promotions"
                 class="menu-item {% if current_path == '/admin/promotions' %}active{% endif %}">
                 Khuyến mãi
             </a>
+            {% endif %}
+            {% if la_chu %}
             <a href="/admin/bao-cao-ton-kho"
                 class="menu-item {% if request.url.path == '/admin/bao-cao-ton-kho' %}active{% endif %}">
                 Báo cáo thống kê
             </a>
+            {% endif %}
             
 <form action="/admin/logout" method="post"
       style="width: 100%; margin-top: 16px;">
@@ -99,8 +109,8 @@
             <div class="header-right">
                 <span class="user-avatar" aria-hidden="true">Q</span>
                 <div class="user-info">
-                    <strong>Quản trị viên</strong>
-                    <small>Chế độ demo</small>
+                    <strong>{{ "Chủ cửa hàng" if la_chu else "Nhân viên" }}</strong>
+                    <small>Hệ thống quản lý nội bộ</small>
                 </div>
             </div>
         </header>

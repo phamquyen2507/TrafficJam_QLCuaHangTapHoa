@@ -2,16 +2,20 @@
 {% block title %}Tổng quan{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="/static/reports.css">{% endblock %}
 {% block content %}
+{% set la_chu = request.state.current_user['vai_tro'] in ['Quản trị viên', 'Chủ cửa hàng', 'admin'] %}
 <div class="n5-page">
   <div class="n5-head"><div><h1>Tổng quan cửa hàng</h1><p>Ngày {{ dashboard.ngay }} · Dữ liệu thực tế từ SQLite</p></div>
-    <a class="n5-link" href="/admin/bao-cao-ton-kho">Xem báo cáo tồn kho</a>
+    {% if la_chu %}<a class="n5-link" href="/admin/bao-cao-ton-kho">Xem báo cáo tồn kho</a>{% else %}<a class="n5-link" href="/admin/sales">Đến trang bán hàng</a>{% endif %}
   </div>
   <div class="n5-grid">
+    {% if la_chu %}
     <div class="n5-card"><span>Doanh thu hôm nay</span><strong>{{ '{:,.0f}'.format(dashboard.doanh_thu).replace(',', '.') }} đ</strong></div>
     <div class="n5-card"><span>Hóa đơn hôm nay</span><strong>{{ dashboard.hoa_don }}</strong></div>
+    {% endif %}
     <div class="n5-card"><span>Tổng mặt hàng</span><strong>{{ dashboard.ton.tong_mat_hang }}</strong></div>
     <div class="n5-card"><span>Sắp hết / hết hàng</span><strong>{{ dashboard.ton.sap_het + dashboard.ton.het_hang }}</strong></div>
   </div>
+  {% if la_chu %}
   <div class="n5-card">
     <h2>Doanh thu 7 ngày gần đây</h2>
     <div class="n5-chart">
@@ -30,5 +34,8 @@
     <p>Số phiếu đã xác nhận: <strong>{{ dashboard.so_phieu_nhap }}</strong></p>
     <p>Tổng tiền nhập: <strong>{{ '{:,.0f}'.format(dashboard.tien_nhap).replace(',', '.') }} đ</strong></p>
   </div>
+  {% else %}
+  <div class="n5-card"><h2>Chức năng nhân viên</h2><p>Bạn có thể xem tồn kho, bán hàng, tra cứu hóa đơn và hỗ trợ khách hàng tích điểm.</p><a class="n5-link" href="/admin/sales">Bán hàng tại quầy</a></div>
+  {% endif %}
 </div>
 {% endblock %}

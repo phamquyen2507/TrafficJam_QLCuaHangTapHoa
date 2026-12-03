@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="/static/products.css">
 {% endblock %}
 {% block content %}
-<div class="products-page">
+<div class="products-page" data-can-edit="{{ '1' if can_edit else '0' }}">
   <div class="products-breadcrumb">QUẢN LÝ CỬA HÀNG / SẢN PHẨM VÀ DANH MỤC</div>
   <header class="products-heading">
     <div>
@@ -93,5 +93,5 @@
 </div>
 {% endblock %}
 {% block scripts %}
-<script src="/static/products.js" defer></script>
+<script src="/static/products.js?v=roles2" defer></script>
 {% endblock %}
