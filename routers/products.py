@@ -3,16 +3,28 @@ from contextlib import closing, contextmanager
 from pathlib import Path
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
 from database import get_connection
 from services.product_service import get_product_by_id, search_products
+from services.dang_nhap import check_permission
 
 ROOT = Path(__file__).resolve().parents[1]
 templates = Jinja2Templates(directory=str(ROOT / "templates"))
 router = APIRouter(prefix="/admin", tags=["Sản phẩm và danh mục"])
+
+def require_read(request: Request):
+    with closing(get_connection()) as conn:
+        if not check_permission(conn, request.session.get("ma_tai_khoan"), "SAN_PHAM_XEM"):
+            raise HTTPException(403, "Bạn không có quyền xem sản phẩm hoặc danh mục.")
+
+def require_write(request: Request):
+    with closing(get_connection()) as conn:
+        if not check_permission(conn, request.session.get("ma_tai_khoan"), "SAN_PHAM_CAP_NHAT"):
+            raise HTTPException(403, "Chỉ chủ cửa hàng được thêm, sửa hoặc xóa sản phẩm và danh mục.")
+
 
 @contextmanager
 def db(*, write=False):
@@ -78,12 +90,15 @@ def product_values(form: ProductInput, conn, current_id=0):
 @router.get("/products", include_in_schema=False)
 @router.get("/categories", include_in_schema=False)
 def product_page(request: Request):
+    require_read(request)
+    with closing(get_connection()) as conn:
+        can_edit = check_permission(conn, request.session.get("ma_tai_khoan"), "SAN_PHAM_CAP_NHAT")
     return templates.TemplateResponse(
-        request=request, name="admin/san_pham.html"
+        request=request, name="admin/san_pham.html", context={"can_edit": can_edit}
     )
 
 
-@router.get("/api/categories")
+@router.get("/api/categories", dependencies=[Depends(require_read)])
 def list_categories():
     with db() as conn:
         return [dict(row) for row in conn.execute(
@@ -91,7 +106,7 @@ def list_categories():
         ).fetchall()]
 
 
-@router.post("/api/categories", status_code=201)
+@router.post("/api/categories", status_code=201, dependencies=[Depends(require_write)])
 def create_category(form: CategoryInput):
     with db(write=True) as conn:
         values = category_values(form, conn)
@@ -101,7 +116,7 @@ def create_category(form: CategoryInput):
         return {"ma_danh_muc": cursor.lastrowid}
 
 
-@router.put("/api/categories/{ma_danh_muc}")
+@router.put("/api/categories/{ma_danh_muc}", dependencies=[Depends(require_write)])
 def edit_category(ma_danh_muc: int, form: CategoryInput):
     with db(write=True) as conn:
         if not conn.execute(
@@ -116,7 +131,7 @@ def edit_category(ma_danh_muc: int, form: CategoryInput):
         return {"ma_danh_muc": ma_danh_muc}
 
 
-@router.delete("/api/categories/{ma_danh_muc}")
+@router.delete("/api/categories/{ma_danh_muc}", dependencies=[Depends(require_write)])
 def delete_category(ma_danh_muc: int):
     with db(write=True) as conn:
         if conn.execute(
@@ -134,7 +149,7 @@ def delete_category(ma_danh_muc: int):
         return {"deleted": True}
 
 
-@router.get("/api/products")
+@router.get("/api/products", dependencies=[Depends(require_read)])
 def list_products(keyword: str = "", ma_danh_muc: int | None = None, trang_thai: str | None = None):
     if trang_thai not in (None, "dang_ban", "ngung_ban"):
         raise HTTPException(422, "Trạng thái sản phẩm không hợp lệ.")
@@ -150,7 +165,7 @@ def list_products(keyword: str = "", ma_danh_muc: int | None = None, trang_thai:
         ]
 
 
-@router.get("/api/products/{ma_sp}")
+@router.get("/api/products/{ma_sp}", dependencies=[Depends(require_read)])
 def get_product(ma_sp: int):
     with db() as conn:
         item = get_product_by_id(conn, ma_sp)
@@ -159,7 +174,7 @@ def get_product(ma_sp: int):
         return item
 
 
-@router.post("/api/products", status_code=201)
+@router.post("/api/products", status_code=201, dependencies=[Depends(require_write)])
 def create_product(form: ProductInput):
     with db(write=True) as conn:
         name, cat, unit, price, barcode, status = product_values(form, conn)
@@ -179,7 +194,7 @@ def create_product(form: ProductInput):
         return get_product_by_id(conn, ma_sp)
 
 
-@router.put("/api/products/{ma_sp}")
+@router.put("/api/products/{ma_sp}", dependencies=[Depends(require_write)])
 def edit_product(ma_sp: int, form: ProductInput):
     with db(write=True) as conn:
         if get_product_by_id(conn, ma_sp) is None:
@@ -195,7 +210,7 @@ def edit_product(ma_sp: int, form: ProductInput):
         return get_product_by_id(conn, ma_sp)
 
 
-@router.delete("/api/products/{ma_sp}")
+@router.delete("/api/products/{ma_sp}", dependencies=[Depends(require_write)])
 def delete_product(ma_sp: int):
     with db(write=True) as conn:
         item = get_product_by_id(conn, ma_sp)

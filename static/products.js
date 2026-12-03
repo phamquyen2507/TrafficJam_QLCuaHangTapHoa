@@ -1,6 +1,7 @@
-// Phan he san pham/danh muc - dung API SQLite chung /admin/api/*.
+
 const byId = (id) => document.getElementById(id);
 const isCategory = location.pathname.endsWith("/categories");
+const canEdit = document.querySelector(".products-page")?.dataset.canEdit === "1";
 const collection = isCategory ? "categories" : "products";
 const subject = isCategory ? "danh mục" : "sản phẩm";
 const money = new Intl.NumberFormat("vi-VN", {maximumFractionDigits: 0});
@@ -55,10 +56,12 @@ function productRow(item) {
       textElement("td", item.ten_danh_muc),
       textElement("td", item.mo_ta || "—"),
     );
-    actions.append(
-      action("Sửa", () => openCategory(item), item.ten_danh_muc),
-      action("Xóa", () => openDelete(item), item.ten_danh_muc),
-    );
+    if (canEdit) {
+      actions.append(
+        action("Sửa", () => openCategory(item), item.ten_danh_muc),
+        action("Xóa", () => openDelete(item), item.ten_danh_muc),
+      );
+    } else actions.append(textElement("span", "Chỉ xem"));
   } else {
     const nameCell = textElement("td");
     const info = textElement("div", undefined, "product-cell-name");
@@ -78,11 +81,13 @@ function productRow(item) {
     stateCell.append(textElement("span", stateText(item),
       item.trang_thai === "dang_ban" ? "product-badge active" : "product-badge"));
     tr.append(stateCell);
-    actions.append(
-      action("Xem", () => openDetail(item), item.ten_sp),
-      action("Sửa", () => openProduct(item), item.ten_sp),
-      action("Xóa", () => openDelete(item), item.ten_sp),
-    );
+    actions.append(action("Xem", () => openDetail(item), item.ten_sp));
+    if (canEdit) {
+      actions.append(
+        action("Sửa", () => openProduct(item), item.ten_sp),
+        action("Xóa", () => openDelete(item), item.ten_sp),
+      );
+    }
   }
   tr.append(actions);
   return tr;
@@ -118,7 +123,7 @@ async function refresh() {
       byId("table-body").append(tr);
     }
     byId("count").textContent = "Đang hiển thị " + items.length + " " + subject;
-    byId("add").disabled = false;
+    byId("add").disabled = !canEdit;
   } catch (error) {
     notify(error.message, true);
   }
@@ -206,7 +211,8 @@ async function submit(event, remove = false) {
 byId("page-title").textContent = isCategory ? "Danh mục" : "Quản lý sản phẩm";
 byId("nav-" + collection).setAttribute("aria-current", "page");
 filters.hidden = isCategory;
-byId("add").disabled = true;
+byId("add").hidden = !canEdit;
+byId("add").disabled = !canEdit;
 byId("add").textContent = "+ Thêm " + subject;
 byId("add").addEventListener("click", () => isCategory ? openCategory() : openProduct());
 const columns = isCategory
