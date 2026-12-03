@@ -20,12 +20,13 @@ from services.dang_nhap import get_current_user
 from routers.sales import router as sales_router
 from routers.reports import router as reports_router
 from services.reports import lay_dashboard
+from khoi_tao_online import init_online_accounts
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Khởi tạo các bảng SQLite
+    
     init_db()
-
-    # Bổ sung các cột quản lý tích điểm nếu chưa có
+    init_online_accounts()
+  
     with closing(get_connection()) as conn:
         with conn:
             khoi_tao_tich_diem(conn)
@@ -115,7 +116,7 @@ app.add_middleware(
     secret_key=os.environ["TRAFFICJAM_SESSION_SECRET"],
     max_age=8 * 60 * 60,
     same_site="lax",
-    https_only=False
+    https_only=os.environ.get("TRAFFICJAM_HTTPS_ONLY") == "1"
 )
 @app.get("/", include_in_schema=False)
 def home():
