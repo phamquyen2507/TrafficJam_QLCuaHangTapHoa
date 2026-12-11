@@ -162,3 +162,22 @@ textarea { resize: vertical; }
   .site-footer { flex-direction: column; align-items: flex-start; }
   .section-head { align-items: flex-start; }
 }
+
+
+/* Bổ sung trang chi tiết sản phẩm - đồng bộ tông đỏ đen */
+.product-name-link{color:var(--ink);text-decoration:none}
+.product-name-link:hover{color:var(--accent-dark);text-decoration:underline}
+.product-more{display:inline-block;margin-top:7px;color:var(--accent-dark);font-size:13px;font-weight:700;text-decoration:none}
+.product-more:hover{text-decoration:underline}
+.stock-available{color:#25784a!important;font-weight:700}
+.stock-unavailable{color:#ae322e!important;font-weight:700}
+.product-detail-panel{max-width:870px;margin:34px auto}
+.product-detail-panel h1{font-size:32px;margin:5px 0 8px}
+.back-to-products{color:var(--accent-dark);text-decoration:none;font-weight:650}
+.product-detail-grid{display:grid;grid-template-columns:minmax(180px,1fr) minmax(230px,1.2fr);gap:26px;margin-top:22px}
+.product-detail-placeholder{min-height:225px;background:#faf5f4;border:1px solid #eddddd;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:58px}
+.product-detail-placeholder span{font-size:13px;color:var(--muted)}
+.product-detail-info{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.product-detail-info p{margin:0}
+.product-detail-price{color:var(--accent-dark);font-size:28px;font-weight:850}
+@media(max-width:590px){.product-detail-grid{grid-template-columns:1fr}}

@@ -18,7 +18,7 @@ async function loadProducts(){
  try{
   products=await req('/khach/api/san-pham?keyword='+encodeURIComponent($('customer-search').value));
   $('product-count').textContent=products.length+' sản phẩm';
-  $('customer-products').innerHTML=products.length?products.map(p=>`<article class="product"><h3>${esc(p.ten_sp)}</h3><p>Đơn vị: ${esc(p.don_vi_tinh||'')}</p><p>Còn: ${p.so_luong_ton}</p><div class="price">${fmt(p.gia_ban)}</div><button type="button" data-add="${p.ma_sp}" ${p.so_luong_ton<1?'disabled':''}>${p.so_luong_ton<1?'Hết hàng':'Thêm vào giỏ'}</button></article>`).join(''):'<p>Không có sản phẩm phù hợp.</p>';
+  $('customer-products').innerHTML=products.length?products.map(p=>`<article class="product"><h3>${esc(p.ten_sp)}</h3><p>Đơn vị: ${esc(p.don_vi_tinh||'')}</p><p class="${p.so_luong_ton>0?'stock-available':'stock-unavailable'}">${p.so_luong_ton>0?'Còn: '+p.so_luong_ton:'Hết hàng'}</p><div class="price">${fmt(p.gia_ban)}</div><button type="button" data-add="${p.ma_sp}" ${p.so_luong_ton<1?'disabled':''}>${p.so_luong_ton<1?'Hết hàng':'Thêm vào giỏ'}</button></article>`).join(''):'<p>Không có sản phẩm phù hợp.</p>';
  }catch(e){$('customer-products').textContent=e.message;}
 }
 function render(){
@@ -43,7 +43,18 @@ $('customer-cart').addEventListener('click',e=>{
  render();
 });
 $('customer-search-btn').addEventListener('click',loadProducts);
-$('customer-search').addEventListener('keydown',e=>{if(e.key==='Enter')loadProducts();});
+// Hiển thị toàn bộ sản phẩm ngay khi mở trang. Khi gõ từ khóa, tự lọc mà không cần bấm Tìm.
+let searchTimer;
+$('customer-search').addEventListener('input', () => {
+ clearTimeout(searchTimer);
+ searchTimer = setTimeout(loadProducts, 220);
+});
+$('customer-search').addEventListener('keydown', e => {
+ if(e.key === 'Enter') { e.preventDefault(); clearTimeout(searchTimer); loadProducts(); }
+});
+// Đọc sản phẩm từ CSDL ngay khi trang tải; không phụ thuộc form thanh toán.
+render();
+loadProducts();
 if($('place-order')){
  function syncFulfillment(){
   const pickup=$('order-fulfillment').value==='nhan_tai_cua_hang';
@@ -55,7 +66,8 @@ if($('place-order')){
   const payOption=$('order-payment').querySelector('option[value="cod"]');
   payOption.textContent=pickup?'Thanh toán khi đến nhận hàng':'Thanh toán khi nhận hàng (COD)';
   const byTransfer=$('order-payment').value==='chuyen_khoan';
-  $('payment-note').textContent=byTransfer
+  const paymentNote = $('payment-note');
+  if(paymentNote) paymentNote.textContent=byTransfer
     ? 'Chuyển khoản thủ công: nhân viên phải xác minh đã nhận tiền; hệ thống không tự kiểm tra ngân hàng.'
     : pickup
     ? 'Chỉ thanh toán khi đến cửa hàng nhận. Nhân viên ghi nhận tiền sau khi giao hàng tại quầy.'
@@ -94,5 +106,4 @@ if($('place-order')){
   }catch(e){error.textContent=e.message;error.hidden=false;}finally{btn.disabled=false;}
  });
 }
-render();loadProducts();
 })();
