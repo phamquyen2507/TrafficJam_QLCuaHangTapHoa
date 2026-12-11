@@ -1,0 +1,27 @@
+{% extends 'customer/base.html' %}
+{% block title %}Đơn hàng của tôi · Tạp Hóa TSA{% endblock %}
+{% block body %}
+<section class="hero slim">
+  <div>
+    <p class="eyebrow">TÀI KHOẢN KHÁCH HÀNG</p>
+    <h1>Đơn hàng của tôi</h1>
+    <p>Chào {{ profile['ho_ten'] if profile else 'bạn' }}. Theo dõi tình trạng đơn hàng đã đặt tại đây.</p>
+  </div>
+  <span class="hero-emoji" aria-hidden="true">📦</span>
+</section>
+<section class="card panel points">
+  <p class="section-kicker">CHƯƠNG TRÌNH THÀNH VIÊN</p>
+  <h2>Trồng cây đổi quà 🌱</h2>
+  {% if points['tham_gia'] %}
+    <p class="points-current"><b>{{ points['diem_con_lai'] }}</b> điểm còn lại <span class="points-stage">{{ points['giai_doan'] }}</span></p>
+    <p class="muted">10.000đ thanh toán hợp lệ = 1 điểm; 10 điểm đổi 1 sổ tay tại quầy.</p>
+  {% else %}
+    <p class="muted">Bạn chưa tham gia chương trình tích điểm. Hãy liên hệ nhân viên tại cửa hàng nếu muốn tham gia.</p>
+  {% endif %}
+</section>
+<section class="card panel order-history">
+  <div class="section-head"><div><p class="section-kicker">TRA CỨU ĐƠN HÀNG</p><h2>Lịch sử đặt hàng</h2></div><button id="refresh-orders" type="button">Tải lại</button></div>
+  <div id="my-orders" aria-live="polite">Đang tải...</div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/customer_orders.js?v=2"></script>{% endblock %}

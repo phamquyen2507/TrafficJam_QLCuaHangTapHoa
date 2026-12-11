@@ -18,7 +18,7 @@ SAMPLE_DATA_PATH = DATABASE_DIR / "data_mau.sql"
 DATABASE_PATH = DB_PATH
 DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 def get_connection():
-    DATABASE_DIR.mkdir(parents=True, exist_ok=True)
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     connection = sqlite3.connect(str(DB_PATH), timeout=10)
     connection.row_factory = sqlite3.Row
@@ -63,7 +63,7 @@ def load_sample_data():
             f"Khong tim thay file data_mau.sql tai: {SAMPLE_DATA_PATH}"
         )
 
-    # Dam bao cac bang da duoc tao truoc khi nap du lieu.
+    
     init_db()
 
     connection = get_connection()

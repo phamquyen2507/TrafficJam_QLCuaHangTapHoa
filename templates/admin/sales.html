@@ -3,7 +3,8 @@
 {% block extra_head %}<link rel="stylesheet" href="/static/sales.css">{% endblock %}
 {% block content %}
 <div class="sales-heading"><div><h1>Bán hàng tại quầy</h1><p>Tìm sản phẩm, tạo giỏ hàng và thanh toán</p></div><a class="sales-secondary" href="/admin/invoices">Lịch sử hóa đơn</a></div>
-<div class="sales-layout">
+<div class="online-tabs"><button type="button" class="sales-secondary pos-tab-active" data-pos-tab="counter">Bán tại quầy</button><button type="button" class="sales-secondary" data-pos-tab="online">Đơn đặt Online</button></div>
+<div class="sales-layout" id="pos-workflow">
   <section class="sales-panel sales-products">
     <div class="sales-panel-title"><h2>Sản phẩm</h2><span id="product-count">0 sản phẩm</span></div>
     <div class="sales-search"><input id="product-search" type="search" placeholder="Tìm tên, mã sản phẩm hoặc mã vạch..."><button id="search-btn">Tìm</button></div>
@@ -44,9 +45,16 @@
     </div>
   </section>
 </div>
+<section id="online-workflow" class="online-workflow" hidden>
+  <div class="sales-heading"><div><h2>Đơn đặt Online — giao tận nơi / đến nhận</h2><p id="online-order-count">Đang tải đơn...</p></div><button type="button" id="online-order-refresh" class="sales-secondary">Làm mới danh sách</button></div>
+  <p class="muted">Xác nhận đơn sẽ trừ kho một lần. Chuyển khoản phải được nhân viên xác minh trước khi hoàn tất. Đơn đến nhận: Sẵn sàng nhận → Đã nhận. Với COD/trả khi nhận, chỉ ghi nhận thanh toán sau khi thực thu tiền.</p>
+  <p id="online-order-message" role="alert" class="sales-message"></p>
+  <div id="online-order-results" class="online-order-results"></div>
+</section>
 <div id="receipt-modal" class="receipt-modal" hidden><div class="receipt-box"><button id="close-receipt" class="receipt-close">×</button><h2>Thanh toán thành công</h2><p id="receipt-number"></p><div id="receipt-summary"></div><a id="receipt-detail-link" class="sales-secondary" href="#">Xem hóa đơn chi tiết</a><button id="new-sale" class="sales-pay-btn">Tạo đơn mới</button></div></div>
 {% endblock %}
 {% block scripts %}
 <script src="/static/tra_khach.js?v=3"></script>
 <script src="/static/sales.js"></script>
+<script src="/static/online_orders_admin.js?v=2"></script>
 {% endblock %}

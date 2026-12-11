@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#292929">
+  <title>{% block title %}Tạp Hóa TSA{% endblock %}</title>
+ 
+  <link rel="stylesheet" href="/static/customer.css?v=4">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar wrap">
+      <a class="logo" href="/khach" aria-label="Tạp Hóa TSA - Trang chủ">Tạp Hóa <b>TSA</b></a>
+      <nav aria-label="Điều hướng khách hàng">
+        <a href="/khach">Sản phẩm</a>
+        {% if customer %}
+          <a href="/khach/don-hang">Đơn hàng của tôi</a>
+          <form class="inline" method="post" action="/khach/dang-xuat">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="link-button" type="submit">Đăng xuất</button>
+          </form>
+        {% else %}
+          <a href="/dang-nhap">Đăng nhập</a>
+          <a class="pill nav-register" href="/khach/dang-ky">Đăng ký</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap customer-main">{% block body %}{% endblock %}</main>
+
+  <footer class="wrap site-footer">
+    <span><strong>Tạp Hóa <b>TSA</b></span>
+    <span>Đồ án nhóm TrafficJam</span>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
