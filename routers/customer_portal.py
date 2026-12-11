@@ -1,0 +1,209 @@
+
+import hmac
+import secrets
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+
+from fastapi import APIRouter, Form, HTTPException, Request
+from fastapi.responses import RedirectResponse
+from fastapi.templating import Jinja2Templates
+from pydantic import BaseModel, Field
+from typing import Literal
+
+from database import get_connection
+from services.dang_nhap import hash_password, get_current_user
+from services.khach_hang_tich_diem import _phone, bat_dau_tham_gia, thong_tin_tich_diem
+from services.sales_service import get_pos_products, calculate_cart
+from services.online_order_service import dat_hang_online, lay_danh_sach_don
+
+router = APIRouter(tags=['Khách hàng'])
+templates = Jinja2Templates(directory=str(Path(__file__).resolve().parents[1] / 'templates'))
+
+
+def _session_token(request):
+    if not request.session.get('khach_csrf'):
+        request.session['khach_csrf'] = secrets.token_urlsafe(24)
+    return request.session['khach_csrf']
+
+
+def _check_token(request, token):
+    expected = request.session.get('khach_csrf', '')
+    if not token or not expected or not hmac.compare_digest(token, expected):
+        raise HTTPException(403, 'Biểu mẫu không hợp lệ. Vui lòng tải lại trang.')
+
+
+def _current_customer(request, conn):
+    user = get_current_user(conn, request.session.get('ma_tai_khoan'))
+    if user is None or user.get('vai_tro') != 'Khách hàng' or not user.get('ma_kh'):
+        raise HTTPException(401, 'Bạn cần đăng nhập bằng tài khoản khách hàng.')
+    return user
+
+
+def _render_auth(request, page, error=None):
+    return templates.TemplateResponse(request=request, name='customer/auth.html',
+        context={'page': page, 'error': error, 'csrf_token': _session_token(request)})
+
+
+@router.get('/khach')
+def customer_home(request: Request):
+    with closing(get_connection()) as conn:
+        user = get_current_user(conn, request.session.get('ma_tai_khoan'))
+        if not user or user['vai_tro'] != 'Khách hàng':
+            user = None
+    return templates.TemplateResponse(request=request, name='customer/shop.html', context={'customer': user, 'csrf_token': _session_token(request)})
+
+
+@router.get('/khach/dang-ky')
+def registration_form(request: Request):
+    return _render_auth(request, 'dang-ky')
+
+
+@router.post('/khach/dang-ky')
+def registration(request: Request,
+    ho_ten: str = Form(...), so_dien_thoai: str = Form(...),
+    dia_chi: str = Form(''), mat_khau: str = Form(...),
+    nhap_lai: str = Form(...), dong_y_tich_diem: bool = Form(False),
+    csrf_token: str = Form(...)):
+    _check_token(request, csrf_token)
+    try:
+        name = ho_ten.strip()
+        phone = _phone(so_dien_thoai)
+        addr = dia_chi.strip()
+        if not 2 <= len(name) <= 100 or not phone or len(addr) > 255:
+            raise ValueError('Họ tên, số điện thoại hoặc địa chỉ chưa hợp lệ.')
+        if len(mat_khau) < 8 or len(mat_khau) > 128:
+            raise ValueError('Mật khẩu phải có từ 8 đến 128 ký tự.')
+        if mat_khau != nhap_lai:
+            raise ValueError('Hai mật khẩu không trùng nhau.')
+        with closing(get_connection()) as conn:
+            conn.execute('BEGIN IMMEDIATE')
+            try:
+              
+                if conn.execute('SELECT 1 FROM KHACH_HANG WHERE so_dien_thoai=?', (phone,)).fetchone():
+                    raise ValueError('Số điện thoại đã có hồ sơ. Vui lòng liên hệ cửa hàng để xác minh liên kết.')
+                if conn.execute('SELECT 1 FROM TAI_KHOAN WHERE ten_dang_nhap=?', (phone,)).fetchone():
+                    raise ValueError('Số điện thoại đã có tài khoản.')
+                role = conn.execute("SELECT ma_vai_tro FROM VAI_TRO WHERE ten_vai_tro='Khách hàng'").fetchone()
+                if not role:
+                    raise ValueError('Hệ thống chưa khởi tạo vai trò Khách hàng.')
+                acct = conn.execute('''INSERT INTO TAI_KHOAN(ma_vai_tro,ten_dang_nhap,mat_khau_hash,trang_thai)
+                    VALUES(?,?,?,'hoat_dong')''', (role[0], phone, hash_password(mat_khau)))
+                row = conn.execute('''INSERT INTO KHACH_HANG(ma_tai_khoan,ho_ten,so_dien_thoai,dia_chi)
+                    VALUES(?,?,?,?)''', (acct.lastrowid, name, phone, addr))
+                if dong_y_tich_diem:
+                    bat_dau_tham_gia(conn, row.lastrowid)
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                raise
+    except (ValueError, sqlite3.IntegrityError) as exc:
+        return templates.TemplateResponse(request=request, name='customer/auth.html',
+            context={'page': 'dang-ky', 'error': str(exc), 'csrf_token': _session_token(request)},
+            status_code=400)
+    return RedirectResponse('/dang-nhap?registered=1', status_code=303)
+
+
+@router.get('/khach/dang-nhap', include_in_schema=False)
+def legacy_customer_login(request: Request, registered: int = 0):
+   
+    dest = '/dang-nhap?registered=1' if registered == 1 else '/dang-nhap'
+    return RedirectResponse(dest, status_code=303)
+
+
+@router.post('/khach/dang-xuat')
+def customer_logout(request: Request, csrf_token: str = Form(...)):
+    _check_token(request, csrf_token)
+    request.session.clear()
+    return RedirectResponse('/khach', status_code=303)
+
+
+@router.get('/khach/don-hang')
+def my_order_page(request: Request):
+    with closing(get_connection()) as conn:
+        user = get_current_user(conn, request.session.get('ma_tai_khoan'))
+        if not user or user['vai_tro'] != 'Khách hàng':
+            return RedirectResponse('/dang-nhap', status_code=303)
+        profile = conn.execute('SELECT ho_ten FROM KHACH_HANG WHERE ma_kh=?', (user['ma_kh'],)).fetchone()
+        points = thong_tin_tich_diem(conn, user['ma_kh'])
+    return templates.TemplateResponse(request=request, name='customer/orders.html',
+        context={'customer': user, 'profile': profile, 'points': points,
+                 'csrf_token': _session_token(request)})
+
+
+@router.get('/khach/api/ho-so')
+def my_profile(request: Request):
+    with closing(get_connection()) as conn:
+        user = _current_customer(request, conn)
+        row = conn.execute('SELECT ho_ten, so_dien_thoai, dia_chi FROM KHACH_HANG WHERE ma_kh=?', (user['ma_kh'],)).fetchone()
+        return dict(row) if row else {}
+
+
+@router.get('/khach/api/san-pham')
+def public_products(keyword: str = ''):
+    with closing(get_connection()) as conn:
+        return get_pos_products(conn, keyword)
+
+
+class CartLine(BaseModel):
+    ma_sp: int = Field(gt=0)
+    so_luong: int = Field(gt=0)
+
+
+class OnlineCart(BaseModel):
+    items: list[CartLine] = Field(min_length=1)
+    ma_km: int | None = Field(default=None, gt=0)
+
+
+class OnlineOrderInput(OnlineCart):
+    ten_nguoi_nhan: str = Field(min_length=2, max_length=100)
+    so_dien_thoai: str = Field(min_length=9, max_length=18)
+    dia_chi: str = Field(default='', max_length=255)
+    phuong_thuc: str
+    hinh_thuc_nhan: Literal['giao_tan_noi', 'nhan_tai_cua_hang'] = 'giao_tan_noi'
+
+
+def _check_ajax(request):
+    if request.headers.get('x-requested-with') != 'XMLHttpRequest':
+        raise HTTPException(403, 'Yêu cầu không hợp lệ.')
+
+
+@router.post('/khach/api/gio-hang/tinh-tien')
+def cart_preview(request: Request, data: OnlineCart):
+    _check_ajax(request)
+    with closing(get_connection()) as conn:
+        try:
+            return calculate_cart(conn, [i.model_dump() for i in data.items], data.ma_km)
+        except (LookupError, ValueError) as exc:
+            raise HTTPException(400, str(exc)) from exc
+
+
+@router.post('/khach/api/dat-hang', status_code=201)
+def place_order(request: Request, data: OnlineOrderInput):
+    _check_ajax(request)
+    with closing(get_connection()) as conn:
+        user = _current_customer(request, conn)
+        try:
+            conn.execute('BEGIN IMMEDIATE')
+            result = dat_hang_online(conn, ma_kh=user['ma_kh'],
+                items=[i.model_dump() for i in data.items],
+                ten_nguoi_nhan=data.ten_nguoi_nhan,
+                so_dien_thoai=data.so_dien_thoai,
+                dia_chi=data.dia_chi, phuong_thuc=data.phuong_thuc,
+                hinh_thuc_nhan=data.hinh_thuc_nhan,
+                ma_km=data.ma_km)
+            conn.commit()
+            return result
+        except (ValueError, LookupError, sqlite3.IntegrityError) as exc:
+            conn.rollback()
+            raise HTTPException(400, str(exc)) from exc
+        except Exception:
+            conn.rollback()
+            raise
+
+
+@router.get('/khach/api/don-hang')
+def my_orders(request: Request):
+    with closing(get_connection()) as conn:
+        user = _current_customer(request, conn)
+        return lay_danh_sach_don(conn, ma_kh=user['ma_kh'])

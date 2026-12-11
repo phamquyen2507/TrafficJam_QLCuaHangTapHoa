@@ -198,7 +198,8 @@ def get_sales_summary(conn, tu_ngay, den_ngay):
     row = conn.execute(
         """SELECT COALESCE(SUM(dh.tong_tien), 0), COUNT(DISTINCT dh.ma_don_hang)
            FROM DON_HANG dh JOIN THANH_TOAN tt ON tt.ma_don_hang = dh.ma_don_hang
-           WHERE dh.trang_thai = 'da_thanh_toan' AND tt.trang_thai = 'thanh_cong'
-             AND date(dh.ngay_dat) BETWEEN date(?) AND date(?)""", (tu_ngay, den_ngay)
+           WHERE dh.trang_thai IN ('da_thanh_toan', 'da_giao', 'da_nhan') AND tt.trang_thai = 'thanh_cong'
+             AND date(CASE WHEN dh.loai_don='online' THEN COALESCE(dh.hoan_tat_luc, dh.da_giao_luc, dh.ngay_dat)
+                  ELSE dh.ngay_dat END) BETWEEN date(?) AND date(?)""", (tu_ngay, den_ngay)
     ).fetchone()
     return {"tong_doanh_thu": int(row[0] or 0), "tong_hoa_don": int(row[1] or 0)}

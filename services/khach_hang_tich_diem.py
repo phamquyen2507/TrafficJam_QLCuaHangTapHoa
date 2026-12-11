@@ -104,7 +104,7 @@ def diem_tich_luy(conn, ma_kh, tu_don):
     row = conn.execute('''SELECT COALESCE(SUM(CAST(d.tong_tien / ? AS INTEGER)),0)
         FROM DON_HANG d
         WHERE d.ma_kh=? AND d.ma_don_hang>?
-          AND d.trang_thai='da_thanh_toan'
+          AND d.trang_thai IN ('da_thanh_toan','da_giao','da_nhan')
           AND EXISTS (SELECT 1 FROM THANH_TOAN tt WHERE tt.ma_don_hang=d.ma_don_hang
                       AND tt.trang_thai='thanh_cong')''',
         (DON_MOT_DIEM, ma_kh, tu_don)).fetchone()

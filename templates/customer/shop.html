@@ -1,0 +1,60 @@
+{% extends 'customer/base.html' %}
+{% block title %}Mua sắm · Tạp Hóa TSA{% endblock %}
+{% block body %}
+
+<section class="shop-grid" aria-label="Mua sắm và đặt hàng">
+  <div class="card panel">
+    <div class="section-head">
+      <div><p class="section-kicker">DANH SÁCH MẶT HÀNG</p><h2>Sản phẩm đang bán</h2></div>
+      <span id="product-count" class="muted"></span>
+    </div>
+    <label class="search-row">
+      <span class="sr-only">Tìm sản phẩm</span>
+      <input id="customer-search" placeholder="Tìm tên sản phẩm..." type="search">
+      <button id="customer-search-btn" type="button">Tìm</button>
+    </label>
+    <div id="customer-products" class="product-grid" aria-live="polite">Đang tải sản phẩm...</div>
+  </div>
+
+  <aside class="card panel checkout-box">
+    <p class="section-kicker">ĐƠN HÀNG CỦA BẠN</p>
+    <h2>Giỏ hàng <span id="cart-count" class="count">0</span></h2>
+    <div id="customer-cart" aria-live="polite"><p class="muted">Chưa có sản phẩm.</p></div>
+    <div class="summary">
+      <div><span>Tạm tính</span><strong id="cart-total">0 đ</strong></div>
+      <div><span>Tiền giảm (kiểm tra)</span><strong id="cart-discount">0 đ</strong></div>
+      <div class="summary-total"><span>Phải trả</span><strong id="cart-payable">0 đ</strong></div>
+    </div>
+    <h3>Thông tin nhận hàng</h3>
+    {% if customer %}
+      <label for="order-fulfillment">Hình thức nhận hàng
+        <select id="order-fulfillment">
+          <option value="giao_tan_noi">Giao tận nơi</option>
+          <option value="nhan_tai_cua_hang">Đặt trước – Đến cửa hàng nhận</option>
+        </select>
+      </label>
+      <p id="pickup-info" class="pickup-info muted small" hidden>Đơn sẽ được nhân viên chuẩn bị. Hãy đợi trạng thái <strong>Sẵn sàng đến nhận</strong> rồi mới đến cửa hàng. Không cần điền địa chỉ giao hàng.</p>
+      <label>Họ tên người nhận <input id="receiver-name" maxlength="100" autocomplete="name" required></label>
+      <label>Số điện thoại <input id="receiver-phone" type="tel" maxlength="18" autocomplete="tel" required></label>
+      <label id="order-address-wrap">Địa chỉ giao hàng <textarea id="receiver-address" rows="2" maxlength="255" required placeholder="Số nhà, đường, phường/xã, tỉnh/thành..."></textarea></label>
+      <label>Mã khuyến mãi (nếu có) <input id="promotion-number" type="number" min="1" placeholder="Nhập mã chương trình"></label>
+      <button type="button" id="preview-order" class="block btn-outline">Kiểm tra tổng tiền và khuyến mãi</button>
+      <label>Phương thức thanh toán
+        <select id="order-payment">
+          <option value="cod">Thanh toán khi nhận hàng (COD)</option>
+          <option value="chuyen_khoan">Chuyển khoản (nhân viên xác minh thủ công)</option>
+        </select>
+      </label>
+      <p class="muted small" id="shipping-note">Tổng tiền chưa bao gồm phí giao hàng</p>
+      <p class="alert" id="order-error" role="alert" hidden></p>
+      <p class="success" id="order-success" role="status" hidden></p>
+      <button id="place-order" type="button">Đặt hàng giao tận nơi</button>
+    {% else %}
+      <p class="muted">Đăng nhập để điền thông tin giao hàng và tạo đơn.</p>
+      <a class="pill block" href="/dang-nhap">Đăng nhập để đặt hàng</a>
+      <a class="block secondary" href="/khach/dang-ky">Chưa có tài khoản? Đăng ký</a>
+    {% endif %}
+  </aside>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/customer_shop.js?v=2"></script>{% endblock %}

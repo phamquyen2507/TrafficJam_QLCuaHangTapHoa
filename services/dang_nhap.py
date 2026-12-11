@@ -13,7 +13,7 @@ def _bam_mat_khau(mat_khau, muoi, so_vong=SO_VONG_BAM):
 
 
 def hash_password(mat_khau):
-    """Giữ cơ chế PBKDF2-SHA256 (600.000 vòng) của Người 4."""
+   
     if not isinstance(mat_khau, str) or len(mat_khau) < 8:
         raise ValueError("Mật khẩu phải có ít nhất 8 ký tự.")
     muoi = secrets.token_hex(16)
@@ -21,7 +21,7 @@ def hash_password(mat_khau):
 
 
 def _dung_mat_khau(mat_khau, chuoi_bam):
-    """Đối chiếu mật khẩu với hash từ SQLite, không dùng mật khẩu thuần."""
+   
     if not isinstance(mat_khau, str) or not isinstance(chuoi_bam, str):
         return False
     try:
@@ -34,7 +34,7 @@ def _dung_mat_khau(mat_khau, chuoi_bam):
             or len(ket_qua) != 64
         ):
             return False
-        # Kể cả khi chuỗi hash lỗi, hàm này cũng chỉ trả False.
+        
         return hmac.compare_digest(_bam_mat_khau(mat_khau, muoi, vong), ket_qua)
     except (TypeError, ValueError):
         return False
@@ -45,17 +45,18 @@ def get_current_user(conn, ma_tai_khoan):
     if type(ma_tai_khoan) is not int or ma_tai_khoan <= 0:
         return None
     dong = conn.execute(
-        """SELECT tk.ma_tai_khoan, vt.ten_vai_tro, nv.ma_nv
+        """SELECT tk.ma_tai_khoan, vt.ten_vai_tro, nv.ma_nv, kh.ma_kh
            FROM TAI_KHOAN AS tk
            JOIN VAI_TRO AS vt ON tk.ma_vai_tro = vt.ma_vai_tro
            LEFT JOIN NHAN_VIEN AS nv ON nv.ma_tai_khoan = tk.ma_tai_khoan
+           LEFT JOIN KHACH_HANG AS kh ON kh.ma_tai_khoan = tk.ma_tai_khoan
            WHERE tk.ma_tai_khoan = ?
              AND lower(tk.trang_thai) = 'hoat_dong'""",
         (ma_tai_khoan,),
     ).fetchone()
     if dong is None:
         return None
-    return {"ma_tai_khoan": dong[0], "vai_tro": dong[1], "ma_nv": dong[2]}
+    return {"ma_tai_khoan": dong[0], "vai_tro": dong[1], "ma_nv": dong[2], "ma_kh": dong[3]}
 
 
 def login(conn, ten_dang_nhap, mat_khau):
@@ -109,7 +110,6 @@ def check_permission(conn, ma_tai_khoan, chuc_nang):
 
 
 def get_current_employee_id(conn, ma_tai_khoan):
-    """Lấy ma_nv theo mã tài khoản """
     user = get_current_user(conn, ma_tai_khoan)
     return user["ma_nv"] if user else None
 

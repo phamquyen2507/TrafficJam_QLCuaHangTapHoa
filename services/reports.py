@@ -9,7 +9,7 @@ def _danh_sach(cursor):
 
 
 def lay_lich_su_kho(conn):
-    # Chỉ những phiếu ĐÃ XÁC NHẬN mới thực sự làm tăng tồn.
+   
     nhap = _danh_sach(conn.execute("""
         SELECT pn.ngay_nhap AS thoi_gian, pn.ma_phieu_nhap AS ma_chung_tu,
                sp.ten_sp, ct.so_luong, 'Nhập' AS loai
@@ -19,19 +19,18 @@ def lay_lich_su_kho(conn):
         WHERE pn.trang_thai = 'da_xac_nhan'
     """))
 
-    # Chỉ những đơn đã thanh toán thành công mới thực sự làm giảm tồn.
+    
     xuat = _danh_sach(conn.execute("""
-        SELECT dh.ngay_dat AS thoi_gian, dh.ma_don_hang AS ma_chung_tu,
+        SELECT CASE WHEN dh.loai_don='online' THEN COALESCE(dh.xac_nhan_luc,dh.ngay_dat)
+                    ELSE dh.ngay_dat END AS thoi_gian,
+               dh.ma_don_hang AS ma_chung_tu,
                sp.ten_sp, ct.so_luong, 'Xuất' AS loai
         FROM DON_HANG AS dh
         JOIN CT_DON_HANG AS ct ON ct.ma_don_hang = dh.ma_don_hang
         JOIN SAN_PHAM AS sp ON sp.ma_sp = ct.ma_sp
-        WHERE dh.trang_thai = 'da_thanh_toan'
-          AND EXISTS (
-            SELECT 1 FROM THANH_TOAN AS tt
-            WHERE tt.ma_don_hang = dh.ma_don_hang
-              AND tt.trang_thai = 'thanh_cong'
-          )
+        WHERE (dh.loai_don='tai_quay' AND dh.trang_thai='da_thanh_toan'
+           AND EXISTS (SELECT 1 FROM THANH_TOAN tt WHERE tt.ma_don_hang=dh.ma_don_hang AND tt.trang_thai='thanh_cong'))
+           OR (dh.loai_don='online' AND dh.trang_thai IN ('da_xac_nhan','dang_giao','da_giao','san_sang_nhan','da_nhan'))
     """))
 
     lich_su = nhap + xuat
