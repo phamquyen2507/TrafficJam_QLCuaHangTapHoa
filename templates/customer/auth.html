@@ -5,7 +5,7 @@
   <div class="auth-intro">
     <p class="eyebrow">TẠP HÓA TSA</p>
     <h1 id="auth-title">{% if page == 'dang-ky' %}Tạo tài khoản khách hàng{% else %}Đăng nhập{% endif %}</h1>
-    <p class="muted">{% if page == 'dang-ky' %}Đăng ký để đặt hàng và theo dõi đơn. Số điện thoại sẽ là tên đăng nhập của khách.{% else %}Dành cho Chủ cửa hàng, Nhân viên và Khách hàng.{% endif %}</p>
+    <p class="muted">{% if page == 'dang-ky' %}Đăng ký để đặt hàng và theo dõi đơn.{% else %}Dành cho Chủ cửa hàng, Nhân viên và Khách hàng.{% endif %}</p>
   </div>
   {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
   {% if registered %}<p class="success" role="status">Đăng ký thành công! Hãy đăng nhập.</p>{% endif %}
@@ -13,7 +13,9 @@
     <form action="/khach/dang-ky" method="post" class="auth-form">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <label>Họ tên <input name="ho_ten" maxlength="100" required autocomplete="name" placeholder="Nhập họ và tên"></label>
-      <label>Số điện thoại <input name="so_dien_thoai" type="tel" maxlength="18" required autocomplete="tel" placeholder="Số điện thoại đăng nhập"></label>
+      <label>Số điện thoại <input name="so_dien_thoai" type="tel" maxlength="18" required autocomplete="tel" placeholder="Số điện thoại liên hệ"></label>
+      <label>Tên đăng nhập <input name="ten_dang_nhap" minlength="4" maxlength="30" required pattern="[A-Za-z][A-Za-z0-9_]{3,29}" autocomplete="username" placeholder="Ví dụ: quyen_2507" title="4–30 ký tự, bắt đầu bằng chữ; chỉ gồm chữ không dấu, số, dấu gạch dưới"></label>
+      <p class="muted small">Dùng tên này để đăng nhập. Không cần lấy số điện thoại làm tên tài khoản.</p>
       <label>Địa chỉ giao hàng (có thể cập nhật khi đặt) <input name="dia_chi" maxlength="255" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã..."></label>
       <label>Mật khẩu (ít nhất 8 ký tự) <input name="mat_khau" type="password" minlength="8" required autocomplete="new-password"></label>
       <label>Nhập lại mật khẩu <input name="nhap_lai" type="password" minlength="8" required autocomplete="new-password"></label>
@@ -25,13 +27,14 @@
     <form action="/dang-nhap" method="post" class="auth-form">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <label for="ten_dang_nhap">Tên đăng nhập hoặc số điện thoại</label>
-      <input id="ten_dang_nhap" name="ten_dang_nhap" autocomplete="username" required placeholder="Tài khoản nhân viên hoặc SĐT khách hàng">
+      <input id="ten_dang_nhap" name="ten_dang_nhap" autocomplete="username" required placeholder="Tên đăng nhập (khách mới) hoặc SĐT (tài khoản cũ)">
       <label for="mat_khau">Mật khẩu</label>
       <input id="mat_khau" name="mat_khau" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu">
       <button type="submit" class="auth-submit">Đăng nhập</button>
     </form>
     <div class="auth-divider"><span>CHƯA CÓ TÀI KHOẢN?</span></div>
     <a class="pill block auth-register" href="/khach/dang-ky">Đăng ký tài khoản khách hàng</a>
+    <p class="muted small auth-help">Chủ cửa hàng và Nhân viên sử dụng tài khoản được cửa hàng cấp.</p>
   {% endif %}
   {% if page == 'dang-ky' %}<p class="muted small auth-help">Nếu số điện thoại đã có hồ sơ thành viên tại quầy, vui lòng liên hệ cửa hàng để xác minh liên kết</p>{% endif %}
 </section>

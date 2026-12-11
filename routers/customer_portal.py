@@ -2,6 +2,7 @@
 import hmac
 import secrets
 import sqlite3
+import re
 from contextlib import closing
 from pathlib import Path
 
@@ -62,6 +63,7 @@ def registration_form(request: Request):
 @router.post('/khach/dang-ky')
 def registration(request: Request,
     ho_ten: str = Form(...), so_dien_thoai: str = Form(...),
+    ten_dang_nhap: str = Form(...),
     dia_chi: str = Form(''), mat_khau: str = Form(...),
     nhap_lai: str = Form(...), dong_y_tich_diem: bool = Form(False),
     csrf_token: str = Form(...)):
@@ -70,6 +72,9 @@ def registration(request: Request,
         name = ho_ten.strip()
         phone = _phone(so_dien_thoai)
         addr = dia_chi.strip()
+        username = ten_dang_nhap.strip()
+        if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{3,29}', username):
+            raise ValueError('Tên đăng nhập phải từ 4 đến 30 ký tự, bắt đầu bằng chữ và chỉ gồm chữ không dấu, số hoặc dấu gạch dưới.')
         if not 2 <= len(name) <= 100 or not phone or len(addr) > 255:
             raise ValueError('Họ tên, số điện thoại hoặc địa chỉ chưa hợp lệ.')
         if len(mat_khau) < 8 or len(mat_khau) > 128:
@@ -79,16 +84,18 @@ def registration(request: Request,
         with closing(get_connection()) as conn:
             conn.execute('BEGIN IMMEDIATE')
             try:
-              
+                
                 if conn.execute('SELECT 1 FROM KHACH_HANG WHERE so_dien_thoai=?', (phone,)).fetchone():
                     raise ValueError('Số điện thoại đã có hồ sơ. Vui lòng liên hệ cửa hàng để xác minh liên kết.')
+                if conn.execute('SELECT 1 FROM TAI_KHOAN WHERE lower(ten_dang_nhap)=lower(?)', (username,)).fetchone():
+                    raise ValueError('Tên đăng nhập đã được sử dụng. Vui lòng chọn tên khác.')
                 if conn.execute('SELECT 1 FROM TAI_KHOAN WHERE ten_dang_nhap=?', (phone,)).fetchone():
-                    raise ValueError('Số điện thoại đã có tài khoản.')
+                    raise ValueError('Số điện thoại đang được dùng làm tên đăng nhập của tài khoản cũ.')
                 role = conn.execute("SELECT ma_vai_tro FROM VAI_TRO WHERE ten_vai_tro='Khách hàng'").fetchone()
                 if not role:
                     raise ValueError('Hệ thống chưa khởi tạo vai trò Khách hàng.')
                 acct = conn.execute('''INSERT INTO TAI_KHOAN(ma_vai_tro,ten_dang_nhap,mat_khau_hash,trang_thai)
-                    VALUES(?,?,?,'hoat_dong')''', (role[0], phone, hash_password(mat_khau)))
+                    VALUES(?,?,?,'hoat_dong')''', (role[0], username, hash_password(mat_khau)))
                 row = conn.execute('''INSERT INTO KHACH_HANG(ma_tai_khoan,ho_ten,so_dien_thoai,dia_chi)
                     VALUES(?,?,?,?)''', (acct.lastrowid, name, phone, addr))
                 if dong_y_tich_diem:
@@ -106,7 +113,7 @@ def registration(request: Request,
 
 @router.get('/khach/dang-nhap', include_in_schema=False)
 def legacy_customer_login(request: Request, registered: int = 0):
-   
+    # Keep old customer links valid while using one shared login page.
     dest = '/dang-nhap?registered=1' if registered == 1 else '/dang-nhap'
     return RedirectResponse(dest, status_code=303)
 
