@@ -1,6 +1,12 @@
 {% extends "admin/base.html" %}
 {% block title %}Bán hàng tại quầy{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="/static/sales.css">{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="/static/sales.css?v=6">
+<style>
+/* Fallback: keep inactive workflows hidden even if a stale CSS file is cached. */
+#pos-workflow[hidden], #online-workflow[hidden] { display: none !important; }
+</style>
+{% endblock %}
 {% block content %}
 <div class="sales-heading"><div><h1>Bán hàng tại quầy</h1><p>Tìm sản phẩm, tạo giỏ hàng và thanh toán</p></div><a class="sales-secondary" href="/admin/invoices">Lịch sử hóa đơn</a></div>
 <div class="online-tabs"><button type="button" class="sales-secondary pos-tab-active" data-pos-tab="counter">Bán tại quầy</button><button type="button" class="sales-secondary" data-pos-tab="online">Đơn đặt Online</button></div>
@@ -56,6 +62,6 @@
 {% block scripts %}
 <script src="/static/tra_khach.js?v=3"></script>
 <script src="/static/sales.js"></script>
-<script src="/static/pos_tabs.js?v=5"></script>
+<script src="/static/pos_tabs.js?v=6"></script>
 <script src="/static/online_orders_admin.js?v=5"></script>
 {% endblock %}
