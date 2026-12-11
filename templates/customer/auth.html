@@ -3,9 +3,9 @@
 {% block body %}
 <section class="auth-panel card" aria-labelledby="auth-title">
   <div class="auth-intro">
-    <p class="eyebrow">TẠP HÓA TSA · THÀNH VIÊN</p>
+    <p class="eyebrow">TẠP HÓA TSA</p>
     <h1 id="auth-title">{% if page == 'dang-ky' %}Tạo tài khoản khách hàng{% else %}Đăng nhập{% endif %}</h1>
-    <p class="muted">{% if page == 'dang-ky' %}Đăng ký để đặt hàng và theo dõi đơn. Số điện thoại sẽ là tên đăng nhập của khách.{% else %}Dành cho Chủ cửa hàng, Nhân viên và Khách hàng. Hệ thống tự nhận diện vai trò sau khi đăng nhập.{% endif %}</p>
+    <p class="muted">{% if page == 'dang-ky' %}Đăng ký để đặt hàng và theo dõi đơn. Số điện thoại sẽ là tên đăng nhập của khách.{% else %}Dành cho Chủ cửa hàng, Nhân viên và Khách hàng.{% endif %}</p>
   </div>
   {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
   {% if registered %}<p class="success" role="status">Đăng ký thành công! Hãy đăng nhập.</p>{% endif %}
