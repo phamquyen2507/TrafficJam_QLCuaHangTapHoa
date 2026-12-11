@@ -10,6 +10,9 @@
       const onlineSelected = name === 'online';
       counter.hidden = onlineSelected;
       online.hidden = !onlineSelected;
+     
+      counter.style.display = onlineSelected ? 'none' : '';
+      online.style.display = onlineSelected ? '' : 'none';
       tabs.forEach(b => {
         const active = b.dataset.posTab === name;
         b.classList.toggle('pos-tab-active', active);
