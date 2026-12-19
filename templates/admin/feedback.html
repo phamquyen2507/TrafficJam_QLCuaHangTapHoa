@@ -1,0 +1,23 @@
+{% extends 'admin/base.html' %}
+{% block title %}Đánh giá và góp ý{% endblock %}
+{% block extra_head %}<style>
+.feedback-admin{max-width:1100px}.feedback-tabs{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.feedback-tabs a{padding:10px 16px;border:1px solid #ddd;border-radius:8px;text-decoration:none;color:#444;background:white}.feedback-tabs a.active{background:#aa2926;color:white}.feedback-row{background:white;border:1px solid #ddd;border-radius:12px;padding:20px;margin:14px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:20px;overflow-wrap:anywhere}.feedback-row h3{margin:0 0 8px}.feedback-row p{white-space:pre-wrap;margin:8px 0}.feedback-row select,.feedback-row textarea{display:block;width:100%;margin:8px 0;padding:10px;border:1px solid #bbb;border-radius:8px;font:inherit}.feedback-row button{background:#aa2926;color:white;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}.feedback-alert{padding:12px;background:#ffe6e6}.feedback-success{padding:12px;background:#e5f5e9}.feedback-nav{display:flex;gap:20px;align-items:center}@media(max-width:800px){.feedback-row{grid-template-columns:1fr}}</style>{% endblock %}
+{% block content %}
+<section class="feedback-admin"><h1>Đánh giá và góp ý</h1>
+<nav class="feedback-tabs"><a href="/admin/feedback?tab=reviews" class="{{ 'active' if tab=='reviews' else '' }}">Đánh giá sản phẩm</a><a href="/admin/feedback?tab=feedback" class="{{ 'active' if tab=='feedback' else '' }}">Góp ý khách hàng</a></nav>
+{% if notice %}<p role="status" class="{{ 'feedback-alert' if notice.error else 'feedback-success' }}">{{ notice.message }}</p>{% endif %}
+<p>{{ total }} kết quả</p>
+{% for row in rows %}
+<article class="feedback-row">
+{% if tab=='reviews' %}
+<div><h3>{{ row.ten_sp }} · {{ row.so_sao }}/5 ★</h3><small>{{ row.ho_ten }} · Đơn #{{ row.ma_don_hang }} · {{ row.ngay_tao }}</small><p>{{ row.binh_luan or 'Không có bình luận' }}</p></div>
+<form action="/admin/feedback/review/{{ row.ma_danh_gia }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label for="review-{{ row.ma_danh_gia }}">Trạng thái</label><select id="review-{{ row.ma_danh_gia }}" name="trang_thai">{% for value,label in [('cho_duyet','Chờ duyệt'),('hien_thi','Công bố'),('an','Ẩn')] %}<option value="{{ value }}" {% if row.trang_thai==value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button type="submit">Lưu thay đổi</button></form>
+{% else %}
+<div><h3>{{ row.chu_de }}</h3><small>{{ row.ho_ten }} · {{ row.ngay_tao }}</small><p>{{ row.noi_dung }}</p></div>
+<form action="/admin/feedback/message/{{ row.ma_gop_y }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label for="msg-{{ row.ma_gop_y }}">Trạng thái</label><select name="trang_thai" id="msg-{{ row.ma_gop_y }}">{% for value,label in [('moi','Mới'),('dang_xu_ly','Đang xử lý'),('da_xu_ly','Đã xử lý')] %}<option value="{{ value }}" {% if row.trang_thai==value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><label for="reply-{{ row.ma_gop_y }}">Phản hồi</label><textarea id="reply-{{ row.ma_gop_y }}" name="phan_hoi" rows="4" maxlength="2000">{{ row.phan_hoi }}</textarea><button type="submit">Lưu phản hồi</button></form>
+{% endif %}
+</article>
+{% else %}<p>Chưa có dữ liệu.</p>{% endfor %}
+<nav class="feedback-nav" aria-label="Phân trang">{% if page>1 %}<a href="?tab={{ tab }}&page={{ page-1 }}">Trang trước</a>{% endif %}<span>Trang {{ page }}/{{ pages }}</span>{% if page<pages %}<a href="?tab={{ tab }}&page={{ page+1 }}">Trang sau</a>{% endif %}</nav>
+</section>
+{% endblock %}

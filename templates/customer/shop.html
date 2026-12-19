@@ -9,17 +9,55 @@
       <div><p class="section-kicker">DANH SÁCH MẶT HÀNG</p><h2>Sản phẩm đang bán</h2></div>
       <span id="product-count" class="muted"></span>
     </div>
-    <label class="search-row">
-      <span class="sr-only">Tìm sản phẩm</span>
-      <input id="customer-search" placeholder="Tìm tên sản phẩm..." type="search">
-      <button id="customer-search-btn" type="button">Tìm</button>
-    </label>
+    <form id="catalog-filters" class="catalog-filters">
+      <div class="catalog-filter-search">
+        <label for="customer-search" class="sr-only">Tìm sản phẩm</label>
+        <input id="customer-search" placeholder="Tìm tên, mã hoặc mã vạch..." type="search" maxlength="150" value="{{ keyword }}">
+        <button id="customer-search-btn" type="submit">Tìm</button>
+      </div>
+      <div class="catalog-filter-grid">
+        <label for="customer-category">Danh mục
+          <select id="customer-category">
+            <option value="">Tất cả danh mục</option>
+            {% for c in categories %}
+              <option value="{{ c.ma_danh_muc }}" {% if selected_category == c.ma_danh_muc %}selected{% endif %}>{{ c.ten_danh_muc }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label for="customer-sort">Sắp xếp
+          <select id="customer-sort">
+            <option value="default">Mặc định</option>
+            <option value="price_asc">Giá tăng dần</option>
+            <option value="price_desc">Giá giảm dần</option>
+            <option value="name_asc">Tên A-Z</option>
+            <option value="name_desc">Tên Z-A</option>
+          </select>
+        </label>
+        <label for="customer-price-min">Giá từ (đ)
+          <input type="number" id="customer-price-min" min="0" max="9999999999" step="1" placeholder="Thấp nhất">
+        </label>
+        <label for="customer-price-max">Giá đến (đ)
+          <input type="number" id="customer-price-max" min="0" max="9999999999" step="1" placeholder="Cao nhất">
+        </label>
+      </div>
+      <div class="catalog-filter-actions">
+        <button type="submit" class="btn-outline">Áp dụng bộ lọc</button>
+        <button id="customer-clear-filters" type="button" class="catalog-clear">Xóa bộ lọc</button>
+      </div>
+    </form>
+    <p id="catalog-error" class="alert" role="alert" hidden></p>
     <div id="customer-products" class="product-grid" aria-live="polite">Đang tải sản phẩm...</div>
+    <div class="catalog-pagination" aria-label="Phân trang">
+      <button id="customer-prev" type="button" class="btn-outline" disabled>Trang trước</button>
+      <span id="customer-page-info" aria-live="polite">Trang 1/1</span>
+      <button id="customer-next" type="button" class="btn-outline" disabled>Trang sau</button>
+    </div>
   </div>
 
-  <aside class="card panel checkout-box">
+  <aside class="card panel checkout-box" id="gio-hang">
     <p class="section-kicker">ĐƠN HÀNG CỦA BẠN</p>
     <h2>Giỏ hàng <span id="cart-count" class="count">0</span></h2>
+    <p id="cart-update-note" class="muted small" role="status" hidden></p>
     <div id="customer-cart" aria-live="polite"><p class="muted">Chưa có sản phẩm.</p></div>
     <div class="summary">
       <div><span>Tạm tính</span><strong id="cart-total">0 đ</strong></div>
@@ -58,4 +96,4 @@
   </aside>
 </section>
 {% endblock %}
-{% block scripts %}<script src="/static/customer_shop.js?v=6"></script>{% endblock %}
+{% block scripts %}<script src="/static/customer_shop.js?v=images1"></script>{% endblock %}

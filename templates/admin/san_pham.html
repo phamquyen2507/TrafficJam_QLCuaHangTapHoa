@@ -1,7 +1,7 @@
 {% extends "admin/base.html" %}
 {% block title %}Sản phẩm và danh mục{% endblock %}
 {% block extra_head %}
-<link rel="stylesheet" href="/static/products.css">
+<link rel="stylesheet" href="/static/products.css?v=images1">
 {% endblock %}
 {% block content %}
 <div class="products-page" data-can-edit="{{ '1' if can_edit else '0' }}">
@@ -16,6 +16,7 @@
   <nav class="products-tabs" aria-label="Sản phẩm và danh mục">
     <a id="nav-products" href="/admin/products">Sản phẩm</a>
     <a id="nav-categories" href="/admin/categories">Danh mục</a>
+    {% if can_edit %}<a href="/admin/catalog-tools">Hoàn thiện dữ liệu &amp; ảnh</a>{% endif %}
   </nav>
   <p id="message" class="product-message" role="status" hidden></p>
   <section class="products-card" aria-labelledby="page-title">
@@ -56,10 +57,32 @@
         <label class="full">Trạng thái
           <select name="trang_thai"><option value="dang_ban">Đang kinh doanh</option><option value="ngung_ban">Ngừng kinh doanh</option></select>
         </label>
+        <label>Thương hiệu <input name="thuong_hieu" maxlength="120"></label>
+        <label>Xuất xứ <input name="xuat_xu" maxlength="120"></label>
+        <label class="full">Quy cách đóng gói <input name="quy_cach_dong_goi" maxlength="200" placeholder="Ví dụ: Hộp 500 ml"></label>
+        <label class="full">Mô tả chi tiết <textarea name="mo_ta_chi_tiet" rows="4" maxlength="3000"></textarea></label>
+        <label class="full">Thành phần <textarea name="thanh_phan" rows="3" maxlength="2000"></textarea></label>
+        <label class="full">Hướng dẫn bảo quản <textarea name="huong_dan_bao_quan" rows="3" maxlength="1000"></textarea></label>
       </div>
       <p class="product-form-error" role="alert" hidden></p>
       <footer><button class="product-secondary" type="button" data-close>Hủy</button><button class="product-primary" type="submit">Lưu sản phẩm</button></footer>
     </form>
+  </dialog>
+
+  <dialog id="images-dialog" class="product-dialog" aria-labelledby="images-dialog-title">
+    <div class="product-editor">
+      <header><h2 id="images-dialog-title">Hình ảnh sản phẩm</h2><button type="button" data-close aria-label="Đóng">×</button></header>
+      <p id="images-product-name"></p>
+      <p id="images-status" class="product-message" role="status" hidden></p>
+      <div id="images-list" class="product-images-grid" aria-live="polite"></div>
+      <form id="image-upload-form">
+        <label for="image-files">Thêm hình ảnh (JPEG, PNG, WebP; tối đa 5 MB/ảnh)</label>
+        <input id="image-files" name="files" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+        <p id="images-limit" class="products-breadcrumb"></p>
+        <button class="product-primary" type="submit">Tải ảnh lên</button>
+      </form>
+      <footer><button class="product-secondary" type="button" data-close>Đóng</button></footer>
+    </div>
   </dialog>
 
   <dialog id="category-dialog" class="product-dialog" aria-labelledby="category-dialog-title">
@@ -93,5 +116,5 @@
 </div>
 {% endblock %}
 {% block scripts %}
-<script src="/static/products.js?v=roles2" defer></script>
+<script src="/static/products.js?v=images1" defer></script>
 {% endblock %}

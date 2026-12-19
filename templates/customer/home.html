@@ -1,0 +1,58 @@
+{% extends 'customer/base.html' %}
+{% block title %}Trang chủ · Tạp Hóa TSA{% endblock %}
+{% block body %}
+<section class="home-hero">
+  <div class="home-hero-copy">
+    <h1>Tạp hóa gần gũi,<br>mua sắm dễ dàng.</h1>
+    <p>Chọn những món đồ cần thiết cho gia đình, đặt hàng trực tuyến hoặc đến cửa hàng nhận.</p>
+    <a class="hero-cta" href="/khach/san-pham">Mua sắm ngay <span aria-hidden="true">→</span></a>
+  </div>
+  <img class="home-hero-photo" src="/static/img/storefront-hero.png" alt="Minh họa các mặt hàng tạp hóa dành cho gia đình" width="1672" height="941">
+</section>
+<section class="home-hero-options" aria-labelledby="delivery-heading">
+    <h2 id="delivery-heading">Chọn cách nhận hàng</h2>
+    <a href="/khach/san-pham"><span><strong>Giao tận nơi</strong><small>Đặt hàng và cung cấp địa chỉ nhận.</small></span><span aria-hidden="true">→</span></a>
+    <a href="/khach/san-pham"><span><strong>Đến cửa hàng nhận</strong><small>Đặt trước, đến nhận khi đơn đã sẵn sàng.</small></span><span aria-hidden="true">→</span></a>
+</section>
+<section class="home-section" id="danh-muc" aria-labelledby="category-heading">
+  <div class="home-section-head"><h2 id="category-heading">Danh mục sản phẩm</h2><a href="/khach/san-pham">Xem tất cả</a></div>
+  {% set icons = {"Thực phẩm":"🍚","Đồ uống":"🥤","Gia dụng":"🍽️","Gia vị và dầu ăn":"🧂","Mì và đồ ăn liền":"🍜","Bánh kẹo":"🍪","Sữa và sản phẩm từ sữa":"🥛","Rau củ":"🥕","Trái cây":"🍎","Đậu, nấm và đồ khô":"🍄","Trà và cà phê":"☕","Đồ hộp":"🥫","Chăm sóc cá nhân":"🧴","Vệ sinh nhà cửa":"🧹","Đồ dùng học tập":"📚","Đồ dùng em bé":"🍼"} %}
+  <div class="home-categories">
+    {% for c in categories %}
+      <a class="home-category" href="/khach/san-pham?ma_danh_muc={{ c.ma_danh_muc }}">
+        <div class="category-icon" aria-hidden="true">{{ icons.get(c.ten_danh_muc, "📦") }}</div>
+        <strong>{{ c.ten_danh_muc }}</strong><span>{{ c.so_san_pham }} sản phẩm <b aria-hidden="true">→</b></span>
+      </a>
+    {% else %}
+      <p class="muted">Cửa hàng đang cập nhật danh mục.</p>
+    {% endfor %}
+  </div>
+</section>
+<section class="home-section" aria-labelledby="featured-heading">
+  <div class="home-section-head"><h2 id="featured-heading">Sản phẩm đang có hàng</h2><a href="/khach/san-pham">Xem tất cả</a></div>
+  <div class="home-products">
+    {% for p in featured %}
+      <article class="home-product">
+        {% if p.anh_dai_dien %}
+          <img src="{{ p.anh_dai_dien }}" alt="{{ p.ten_sp }}" loading="lazy" data-product-image referrerpolicy="no-referrer">
+          {% if p.anh_dai_dien.startswith("https://") %}<small class="image-reference">Ảnh tham khảo / minh họa</small>{% endif %}
+        {% else %}
+          <div class="home-product-placeholder">Chưa có ảnh sản phẩm</div>
+        {% endif %}
+        <div class="home-product-info">
+          <h3><a class="product-title-link" href="/khach/san-pham/{{ p.ma_sp }}">{{ p.ten_sp }}</a></h3>
+          <p>{{ p.don_vi_tinh or '' }}</p>
+          <strong class="home-price">{{ '{:,.0f}'.format(p.gia_ban).replace(',', '.') }} đ</strong>
+          <a class="home-product-link" href="/khach/san-pham/{{ p.ma_sp }}">Xem chi tiết <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    {% else %}
+      <p class="muted">Hiện chưa có sản phẩm còn hàng. Vui lòng quay lại sau.</p>
+    {% endfor %}
+  </div>
+</section>
+<section class="home-section how-to-buy" id="gioi-thieu" aria-labelledby="how-heading">
+  <h2 id="how-heading">Cách mua hàng</h2>
+  <ol><li>Chọn sản phẩm và thêm vào giỏ hàng.</li><li>Đăng nhập và chọn cách nhận hàng.</li><li>Đặt hàng và theo dõi trạng thái đơn.</li></ol>
+</section>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'customer/base.html' %}
+{% block title %}{{ product.ten_sp }} · Tạp Hóa TSA{% endblock %}
+{% block body %}
+<p class="breadcrumb"><a href="/khach">Trang chủ</a> / <a href="/khach/san-pham?ma_danh_muc={{ product.ma_danh_muc }}">{{ product.ten_danh_muc }}</a> / {{ product.ten_sp }}</p>
+<section class="card panel detail-grid">
+  <div class="detail-gallery">
+    {% if images %}
+      <img id="detail-main-image" class="detail-main-image" src="{{ images[0].duong_dan }}" data-product-image referrerpolicy="no-referrer" alt="{{ images[0].mo_ta_alt or product.ten_sp }}">
+      <div class="detail-thumbnails" aria-label="Bộ sưu tập hình ảnh">
+        {% for image in images %}
+          <button class="detail-thumb" type="button" data-image="{{ image.duong_dan }}" data-alt="{{ image.mo_ta_alt or product.ten_sp }}" aria-label="Xem ảnh {{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><img src="{{ image.duong_dan }}" data-product-image referrerpolicy="no-referrer" alt="" loading="lazy"></button>
+        {% endfor %}
+      </div>
+      {% if images|selectattr('nguon_trang')|list %}
+      {% if images|selectattr('loai_anh','equalto','minh_hoa')|list %}
+      <p class="muted small">Ảnh minh họa; bao bì, thương hiệu, hương vị hoặc quy cách có thể khác sản phẩm thực tế.</p>
+      {% endif %}
+      <p class="muted small">Ảnh tham khảo:
+        {% for image in images if image.nguon_trang %}
+          <a href="{{ image.nguon_trang }}" target="_blank" rel="noopener noreferrer">Nguồn ảnh {{ loop.index }}</a>{% if not loop.last %} · {% endif %}
+        {% endfor %}
+      </p>
+      {% endif %}
+    {% else %}
+      <div class="detail-main-image shop-product-placeholder">Chưa có ảnh sản phẩm</div>
+    {% endif %}
+  </div>
+  <div class="detail-info">
+    <p class="muted">{{ product.ten_danh_muc }} · Mã SP: {{ product.ma_sp }}</p>
+    <h1>{{ product.ten_sp }}</h1>
+    <a href="#danh-gia" class="detail-rating">{% if stats.total %}★ {{ '%.1f'|format(stats.average) }}/5 · {{ stats.total }} đánh giá{% else %}Chưa có đánh giá{% endif %}</a>
+    <p class="detail-price">{{ '{:,.0f}'.format(product.gia_ban).replace(',', '.') }} đ <small>/ {{ product.don_vi_tinh or 'sản phẩm' }}</small></p>
+    <p class="{{ 'stock-available' if product.so_luong_ton > 0 else 'stock-unavailable' }}">{{ 'Còn hàng' if product.so_luong_ton > 0 else 'Hết hàng' }}</p>
+    {% for promo in promos %}
+      <p class="shop-promo"><strong>{{ promo.ten_km }}</strong> · Mã KM {{ promo.ma_km }}. Nhập mã ở giỏ hàng để kiểm tra mức giảm.</p>
+    {% endfor %}
+    <p>{{ product.quy_cach_dong_goi or '' }}</p>
+    {% if product.so_luong_ton > 0 %}
+      <form id="detail-cart" data-id="{{ product.ma_sp }}" data-name="{{ product.ten_sp }}" data-price="{{ product.gia_ban }}" data-stock="{{ product.so_luong_ton }}">
+        <label for="detail-qty">Số lượng</label><input id="detail-qty" type="number" min="1" max="{{ product.so_luong_ton }}" step="1" value="1" required>
+        <div class="detail-actions"><button type="submit">Thêm vào giỏ hàng</button><a class="pill btn-outline" href="/khach/san-pham#gio-hang">Xem giỏ hàng</a></div>
+        <p id="detail-cart-note" role="status" hidden></p>
+      </form>
+    {% else %}<button disabled>Hết hàng</button>{% endif %}
+  </div>
+</section>
+<section class="card panel detail-section">
+  <h2>Thông tin sản phẩm</h2>
+  <p class="preserve-lines">{{ product.mo_ta_chi_tiet or 'Cửa hàng đang cập nhật mô tả.' }}</p>
+  <dl class="detail-specs">
+    {% for label, value in [('Thương hiệu', product.thuong_hieu),('Xuất xứ',product.xuat_xu),('Đơn vị tính',product.don_vi_tinh),('Quy cách đóng gói',product.quy_cach_dong_goi),('Thành phần',product.thanh_phan),('Hướng dẫn bảo quản',product.huong_dan_bao_quan)] %}
+      <dt>{{ label }}</dt><dd class="preserve-lines">{{ value or 'Đang cập nhật' }}</dd>
+    {% endfor %}
+  </dl>
+</section>
+<section class="card panel detail-section" id="danh-gia">
+  <h2>Đánh giá sản phẩm</h2>
+  {% include 'customer/notice.html' %}
+  {% if stats.total %}<p class="detail-rating">★ {{ '%.1f'|format(stats.average) }}/5 · {{ stats.total }} đánh giá</p>{% else %}<p class="muted">Chưa có đánh giá được công bố.</p>{% endif %}
+  {% if customer %}
+    {% if own %}<p class="muted">Đánh giá của bạn: {{ own.so_sao }}/5 · {{ {'cho_duyet':'Chờ duyệt','hien_thi':'Đã công bố','an':'Đang ẩn'}[own.trang_thai] }}</p>{% endif %}
+    {% if can_review %}
+      <form method="post" action="/khach/san-pham/{{ product.ma_sp }}/danh-gia" class="review-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="review-stars">Chọn số sao</label>
+        <select id="review-stars" name="so_sao" required>{% for s in [5,4,3,2,1] %}<option value="{{ s }}" {% if own and own.so_sao == s %}selected{% endif %}>{{ '★' * s }} — {{ s }}/5</option>{% endfor %}</select>
+        <label for="review-text">Bình luận (không bắt buộc)</label><textarea id="review-text" name="binh_luan" rows="3" maxlength="1000">{{ own.binh_luan if own else '' }}</textarea>
+        <p class="muted small">Đánh giá được kiểm duyệt trước khi công bố. Không đưa thông tin cá nhân vào bình luận.</p>
+        <button type="submit">{{ 'Cập nhật đánh giá' if own else 'Gửi đánh giá' }}</button>
+      </form>
+    {% else %}<p class="muted">Bạn có thể đánh giá sau khi đã nhận hàng và thanh toán thành công.</p>{% endif %}
+  {% else %}<p><a href="/dang-nhap">Đăng nhập</a> để đánh giá sản phẩm đã mua.</p>{% endif %}
+  {% for r in reviews %}
+    <article class="review-item"><strong>Khách đã mua</strong><p class="detail-rating">{{ '★' * r.so_sao }} <span class="muted">{{ r.so_sao }}/5</span></p><p class="preserve-lines">{{ r.binh_luan }}</p><small class="muted">{{ r.ngay_tao[:10] }}</small></article>
+  {% endfor %}
+  {% if stats.total > 50 %}<p class="muted">Hiển thị 50 đánh giá mới nhất.</p>{% endif %}
+</section>
+{% if related %}
+<section class="home-section"><div class="home-section-head"><h2>Sản phẩm liên quan</h2><a href="/khach/san-pham?ma_danh_muc={{ product.ma_danh_muc }}">Xem cùng danh mục</a></div>
+  <div class="home-products">{% for p in related %}<article class="home-product">
+    <a href="/khach/san-pham/{{ p.ma_sp }}">{% if p.anh_dai_dien %}<img src="{{ p.anh_dai_dien }}" alt="{{ p.ten_sp }}" loading="lazy" data-product-image referrerpolicy="no-referrer">{% else %}<div class="home-product-placeholder">Chưa có ảnh</div>{% endif %}</a>
+    <div class="home-product-info"><h3><a class="product-title-link" href="/khach/san-pham/{{ p.ma_sp }}">{{ p.ten_sp }}</a></h3><strong class="home-price">{{ '{:,.0f}'.format(p.gia_ban).replace(',', '.') }} đ</strong><p>{{ 'Còn hàng' if p.so_luong_ton else 'Hết hàng' }}</p></div>
+  </article>{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="/static/customer_detail.js?v=1" defer></script>{% endblock %}

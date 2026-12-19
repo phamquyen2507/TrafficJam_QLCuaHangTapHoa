@@ -1,0 +1,24 @@
+{% extends 'customer/base.html' %}
+{% block title %}Góp ý · Tạp Hóa TSA{% endblock %}
+{% block body %}
+<section class="card panel detail-section feedback-panel">
+  <h1>Góp ý cho cửa hàng</h1>
+  <p class="muted">Gửi nhận xét về sản phẩm, dịch vụ hoặc trải nghiệm mua hàng. Nội dung chỉ được chia sẻ với cửa hàng.</p>
+  {% include 'customer/notice.html' %}
+  {% if customer %}
+  <form method="post" action="/khach/gop-y">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="feedback-topic">Chủ đề</label><input id="feedback-topic" name="chu_de" maxlength="120" required>
+    <label for="feedback-content">Nội dung</label><textarea id="feedback-content" name="noi_dung" maxlength="2000" rows="5" required></textarea>
+    <p class="muted small">Không gửi mật khẩu hoặc thông tin thanh toán.</p>
+    <button type="submit">Gửi góp ý</button>
+  </form>
+  {% else %}<a class="pill" href="/dang-nhap">Đăng nhập để gửi góp ý</a>{% endif %}
+</section>
+{% if customer %}<section class="card panel detail-section feedback-panel">
+<h2>Góp ý của tôi</h2>
+{% for row in rows %}
+  <article class="review-item"><strong>{{ row.chu_de }}</strong><p class="muted small">{{ row.ngay_tao[:10] }} · {{ {'moi':'Đã tiếp nhận','dang_xu_ly':'Đang xử lý','da_xu_ly':'Đã xử lý'}[row.trang_thai] }}</p><p class="preserve-lines">{{ row.noi_dung }}</p>{% if row.phan_hoi %}<div class="feedback-reply"><strong>Phản hồi từ cửa hàng</strong><p class="preserve-lines">{{ row.phan_hoi }}</p></div>{% endif %}</article>
+{% else %}<p class="muted">Bạn chưa gửi góp ý nào.</p>{% endfor %}
+</section>{% endif %}
+{% endblock %}

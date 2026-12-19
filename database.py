@@ -39,6 +39,33 @@ def get_db():
         connection.close()
 
 
+def migrate_product_schema(conn):
+    """Bổ sung các cột thông tin sản phẩm còn thiếu trên CSDL cũ."""
+    columns = {
+        row[1]
+        for row in conn.execute("PRAGMA table_info(SAN_PHAM)")
+    }
+    new_columns = {
+        "mo_ta_chi_tiet": "TEXT",
+        "quy_cach_dong_goi": "TEXT",
+        "huong_dan_bao_quan": "TEXT",
+        "thuong_hieu": "TEXT",
+        "thanh_phan": "TEXT",
+        "xuat_xu": "TEXT",
+    }
+
+    for name, data_type in new_columns.items():
+        if name not in columns:
+            conn.execute(
+                f"ALTER TABLE SAN_PHAM ADD COLUMN {name} {data_type}"
+            )
+
+    image_columns = {row[1] for row in conn.execute("PRAGMA table_info(HINH_ANH_SP)")}
+    for name in ("nguon_trang", "loai_anh"):
+        if name not in image_columns:
+            conn.execute(f"ALTER TABLE HINH_ANH_SP ADD COLUMN {name} TEXT")
+
+
 def init_db():
     if not SCHEMA_PATH.exists():
         raise FileNotFoundError(
@@ -49,6 +76,8 @@ def init_db():
     try:
         schema_script = SCHEMA_PATH.read_text(encoding="utf-8")
         connection.executescript(schema_script)
+        connection.execute("BEGIN IMMEDIATE")
+        migrate_product_schema(connection)
         connection.commit()
     except Exception:
         connection.rollback()

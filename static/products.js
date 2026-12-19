@@ -66,7 +66,9 @@ function productRow(item) {
     const nameCell = textElement("td");
     const info = textElement("div", undefined, "product-cell-name");
     const img = document.createElement("img");
-    img.src = DEFAULT_IMAGE;
+    img.referrerPolicy = "no-referrer";
+    img.src = item.anh_dai_dien || DEFAULT_IMAGE;
+    img.addEventListener("error", () => { if (!img.src.endsWith(DEFAULT_IMAGE)) img.src = DEFAULT_IMAGE; });
     img.alt = "";
     info.append(img, textElement("span", item.ten_sp));
     nameCell.append(info);
@@ -85,6 +87,7 @@ function productRow(item) {
     if (canEdit) {
       actions.append(
         action("Sửa", () => openProduct(item), item.ten_sp),
+        action("Ảnh", () => openImages(item), item.ten_sp),
         action("Xóa", () => openDelete(item), item.ten_sp),
       );
     }
@@ -162,15 +165,146 @@ async function openDetail(item) {
       ["Đơn vị tính", product.don_vi_tinh],
       ["Giá bán", money.format(product.gia_ban) + " ₫"],
       ["Trạng thái", stateText(product)],
+      ["Thương hiệu", product.thuong_hieu],
+      ["Xuất xứ", product.xuat_xu],
+      ["Quy cách đóng gói", product.quy_cach_dong_goi],
+      ["Mô tả chi tiết", product.mo_ta_chi_tiet],
+      ["Thành phần", product.thanh_phan],
+      ["Hướng dẫn bảo quản", product.huong_dan_bao_quan],
     ];
     const dl = document.createElement("dl");
     for (const [name, value] of details) {
       dl.append(textElement("dt", name), textElement("dd", value || "—"));
     }
     byId("detail-content").replaceChildren(dl);
+    if (product.hinh_anh?.length) {
+      const gallery = textElement("div", undefined, "product-images-grid");
+      for (const image of product.hinh_anh) {
+        const img = document.createElement("img");
+        img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", () => { if (!img.src.endsWith(DEFAULT_IMAGE)) img.src = DEFAULT_IMAGE; });
+        img.src = image.duong_dan;
+        img.alt = image.mo_ta_alt || product.ten_sp;
+        gallery.append(img);
+      }
+      byId("detail-content").append(gallery);
+    }
     byId("detail-dialog").showModal();
   } catch (error) { notify(error.message, true); }
 }
+
+let imageProduct = null;
+let imageRows = [];
+let imagesBusy = false;
+const uploadForm = byId("image-upload-form");
+const IMAGE_LIMIT = 5;
+
+function imageStatus(message, error = false) {
+  const box = byId("images-status");
+  box.textContent = message;
+  box.hidden = !message;
+  box.classList.toggle("error", error);
+}
+
+function renderImages() {
+  const list = byId("images-list");
+  list.replaceChildren();
+  if (!imageRows.length) list.append(textElement("p", "Chưa có ảnh."));
+  imageRows.forEach((image, index) => {
+    const card = textElement("div", undefined, "product-image-card");
+    const img = document.createElement("img");
+    img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", () => { if (!img.src.endsWith(DEFAULT_IMAGE)) img.src = DEFAULT_IMAGE; });
+        img.src = image.duong_dan;
+    img.alt = image.mo_ta_alt || imageProduct.ten_sp;
+    card.append(img);
+    card.append(textElement("p", image.la_anh_dai_dien ? "Ảnh đại diện" : "Ảnh " + (index + 1)));
+    const controls = textElement("div", undefined, "product-image-controls");
+    const cover = action("Đặt đại diện", () => changeImages(image.ma_hinh_anh + "/cover", "PUT"), img.alt);
+    cover.disabled = Boolean(image.la_anh_dai_dien) || imagesBusy;
+    const up = action("Lên", () => moveImage(index, -1), img.alt);
+    up.disabled = index === 0 || imagesBusy;
+    const down = action("Xuống", () => moveImage(index, 1), img.alt);
+    down.disabled = index === imageRows.length - 1 || imagesBusy;
+    const remove = action("Xóa", () => {
+      if (confirm("Xóa hình ảnh này?")) changeImages(String(image.ma_hinh_anh), "DELETE");
+    }, img.alt);
+    remove.disabled = imagesBusy;
+    controls.append(cover, up, down, remove);
+    card.append(controls);
+    list.append(card);
+  });
+  const slots = IMAGE_LIMIT - imageRows.length;
+  byId("images-limit").textContent = imageRows.length + "/" + IMAGE_LIMIT + " ảnh. Còn " + slots + " vị trí.";
+  byId("image-files").disabled = imagesBusy || slots <= 0;
+  uploadForm.querySelector('[type="submit"]').disabled = imagesBusy || slots <= 0;
+}
+
+async function openImages(item) {
+  imageProduct = item;
+  imageRows = [];
+  imageStatus("");
+  uploadForm.reset();
+  byId("images-product-name").textContent = item.ten_sp;
+  imagesBusy = true;
+  renderImages();
+  byId("images-dialog").showModal();
+  try { imageRows = await api("products/" + item.ma_sp + "/images"); }
+  catch (error) { imageStatus(error.message, true); }
+  finally { imagesBusy = false; renderImages(); }
+}
+
+async function changeImages(path, method, body, multipart = false) {
+  if (imagesBusy || !imageProduct) return;
+  imagesBusy = true;
+  renderImages();
+  imageStatus("");
+  try {
+    const headers = {"X-Requested-With": "XMLHttpRequest"};
+    const options = {method, headers};
+    if (body !== undefined) {
+      if (multipart) options.body = body;
+      else {
+        headers["Content-Type"] = "application/json";
+        options.body = JSON.stringify(body);
+      }
+    }
+    imageRows = await api("products/" + imageProduct.ma_sp + "/images" + (path ? "/" + path : ""), options);
+    uploadForm.reset();
+    imageStatus("Đã cập nhật hình ảnh.");
+    await refresh();
+  } catch (error) { imageStatus(error.message, true); }
+  finally { imagesBusy = false; renderImages(); }
+}
+
+function moveImage(index, direction) {
+  const other = index + direction;
+  if (other < 0 || other >= imageRows.length) return;
+  const ids = imageRows.map(i => i.ma_hinh_anh);
+  [ids[index], ids[other]] = [ids[other], ids[index]];
+  changeImages("order", "PUT", {image_ids: ids});
+}
+
+uploadForm.addEventListener("submit", event => {
+  event.preventDefault();
+  if (imagesBusy) return;
+  const files = [...byId("image-files").files];
+  if (!files.length || files.length + imageRows.length > IMAGE_LIMIT) {
+    imageStatus("Mỗi sản phẩm có tối đa " + IMAGE_LIMIT + " ảnh.", true);
+    return;
+  }
+  if (files.some(file => file.size > 5 * 1024 * 1024)) {
+    imageStatus("Mỗi ảnh tối đa 5 MB.", true);
+    return;
+  }
+  const data = new FormData();
+  files.forEach(file => data.append("files", file));
+  changeImages("", "POST", data, true);
+});
+
+byId("images-dialog").addEventListener("cancel", event => {
+  if (imagesBusy) event.preventDefault();
+});
 
 function openDelete(item) {
   const form = byId("delete-form");
@@ -228,6 +362,9 @@ byId("product-form").addEventListener("submit", submit);
 byId("category-form").addEventListener("submit", submit);
 byId("delete-form").addEventListener("submit", (event) => submit(event, true));
 document.querySelectorAll("[data-close]").forEach(button => {
-  button.addEventListener("click", () => button.closest("dialog").close());
+  button.addEventListener("click", () => {
+    const dialog = button.closest("dialog");
+    if (dialog.id !== "images-dialog" || !imagesBusy) dialog.close();
+  });
 });
 refresh();

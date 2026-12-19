@@ -1,40 +1,61 @@
 <!doctype html>
 <html lang="vi">
 <head>
+  <meta name="referrer" content="no-referrer">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#292929">
+  <meta name="theme-color" content="#aa2926">
   <title>{% block title %}Tạp Hóa TSA{% endblock %}</title>
- 
-  <link rel="stylesheet" href="/static/customer.css?v=4">
+  <link rel="stylesheet" href="/static/customer.css?v=images1">
   {% block head %}{% endblock %}
 </head>
 <body>
-  <header class="site-header">
-    <div class="bar wrap">
-      <a class="logo" href="/khach" aria-label="Tạp Hóa TSA - Trang chủ">Tạp Hóa <b>TSA</b></a>
-      <nav aria-label="Điều hướng khách hàng">
-        <a href="/khach">Sản phẩm</a>
+  <a class="skip-link" href="#main-content">Chuyển đến nội dung</a>
+  <header class="site-header storefront-header">
+    <div class="wrap storefront-top">
+      <a class="storefront-logo" href="/khach" aria-label="Tạp Hóa TSA - Trang chủ">
+        <span class="brand-mark" aria-hidden="true">TSA</span>
+        <span>Tạp hóa <strong>TSA</strong><small>Mua sắm mỗi ngày</small></span>
+      </a>
+      <form class="header-search" action="/khach/san-pham" method="get" role="search">
+        <label class="sr-only" for="header-keyword">Tìm sản phẩm</label>
+        <input id="header-keyword" type="search" name="keyword" maxlength="150" placeholder="Tìm sản phẩm bạn cần..." value="{{ keyword|default('') }}">
+        <button type="submit">Tìm</button>
+      </form>
+      <div class="header-account">
         {% if customer %}
           <a href="/khach/don-hang">Đơn hàng của tôi</a>
-          <form class="inline" method="post" action="/khach/dang-xuat">
+          <form class="inline" method="post" action="/khach/dang-xuat" id="customer-logout">
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-            <button class="link-button" type="submit">Đăng xuất</button>
+            <button class="header-logout" type="submit">Đăng xuất</button>
           </form>
         {% else %}
           <a href="/dang-nhap">Đăng nhập</a>
-          <a class="pill nav-register" href="/khach/dang-ky">Đăng ký</a>
+          <a class="pill" href="/khach/dang-ky">Đăng ký</a>
         {% endif %}
-      </nav>
+        <a class="header-cart" href="/khach/san-pham#gio-hang">Giỏ hàng <span id="header-cart-count" hidden>0</span></a>
+      </div>
     </div>
+    <nav class="wrap storefront-nav" aria-label="Điều hướng khách hàng">
+      <a href="/khach" {% if request.url.path == '/khach' %}aria-current="page"{% endif %}>Trang chủ</a>
+      <a href="/khach/san-pham" {% if request.url.path == '/khach/san-pham' %}aria-current="page"{% endif %}>Sản phẩm</a>
+      <a href="/khach#danh-muc">Danh mục</a>
+      <a href="/khach#gioi-thieu">Cách mua hàng</a>
+      <a href="/khach/gop-y" {% if request.url.path == '/khach/gop-y' %}aria-current="page"{% endif %}>Góp ý</a>
+    </nav>
   </header>
 
-  <main class="wrap customer-main">{% block body %}{% endblock %}</main>
+  <main class="wrap customer-main" id="main-content">{% block body %}{% endblock %}</main>
 
-  <footer class="wrap site-footer">
-    <span><strong>Tạp Hóa <b>TSA</b></span>
-    <span>Đồ án nhóm TrafficJam</span>
+  <footer class="storefront-footer">
+    <div class="wrap footer-grid">
+      <div><strong class="footer-brand">Tạp hóa TSA</strong><p>Mua sắm trực tuyến và đặt trước nhận tại cửa hàng.</p></div>
+      <div><h2>Mua sắm</h2><a href="/khach/san-pham">Tất cả sản phẩm</a><a href="/khach/don-hang">Đơn hàng của tôi</a></div>
+      <div><h2>Thông tin</h2><a href="/khach#gioi-thieu">Hướng dẫn mua hàng</a><a href="/static/quyen_rieng_tu_khach_hang.html">Chính sách quyền riêng tư</a></div>
+    </div>
+    <div class="wrap footer-bottom">Tạp hóa TSA · Đồ án nhóm TrafficJam</div>
   </footer>
+  <script src="/static/customer_common.js?v=2" defer></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>
