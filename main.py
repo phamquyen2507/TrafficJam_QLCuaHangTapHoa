@@ -13,6 +13,7 @@ from services.dang_nhap import get_current_user
 from services.khach_hang_tich_diem import khoi_tao_tich_diem
 from services.online_order_service import init_online_orders
 from services.reports import lay_dashboard
+from services.product_image_service import PRODUCT_IMAGE_DIR
 
 from routers.auth import router as auth_router
 from routers.imports import router as imports_router
@@ -23,6 +24,8 @@ from routers.sales import router as sales_router
 from routers.reports import router as reports_router
 from routers.customer_portal import router as customer_router
 from routers.online_orders import router as online_orders_router
+from routers.customer_feedback import router as feedback_router
+from routers.catalog_tools import router as catalog_tools_router
 
 
 @asynccontextmanager
@@ -38,12 +41,14 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 app.mount('/static', StaticFiles(directory='static'), name='static')
+PRODUCT_IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+app.mount('/media/products', StaticFiles(directory=str(PRODUCT_IMAGE_DIR)), name='product_images')
 templates = Jinja2Templates(directory='templates')
 
 # Router cua khach KHONG nam duoi /admin.
 for router in (inventory_router, products_router, imports_router,
                auth_router, sales_router, reports_router, management_router,
-               customer_router, online_orders_router):
+               customer_router, online_orders_router, feedback_router, catalog_tools_router):
     app.include_router(router)
 
 

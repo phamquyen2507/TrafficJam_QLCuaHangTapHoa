@@ -6,7 +6,7 @@ import re
 from contextlib import closing
 from pathlib import Path
 
-from fastapi import APIRouter, Form, HTTPException, Request
+from fastapi import APIRouter, Form, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
@@ -17,6 +17,8 @@ from services.dang_nhap import hash_password, get_current_user
 from services.khach_hang_tich_diem import _phone, bat_dau_tham_gia, thong_tin_tich_diem
 from services.sales_service import get_pos_products, calculate_cart
 from services.online_order_service import dat_hang_online, lay_danh_sach_don
+from services.product_image_service import cover_images
+from services.catalog_service import list_catalog_page
 
 router = APIRouter(tags=['Khách hàng'])
 templates = Jinja2Templates(directory=str(Path(__file__).resolve().parents[1] / 'templates'))
@@ -46,13 +48,58 @@ def _render_auth(request, page, error=None):
         context={'page': page, 'error': error, 'csrf_token': _session_token(request)})
 
 
+def public_customer(request, conn):
+    user = get_current_user(conn, request.session.get('ma_tai_khoan'))
+    return user if user and user['vai_tro'] == 'Khách hàng' else None
+
+
+def catalog_categories(conn):
+    return [dict(row) for row in conn.execute("""
+        SELECT d.ma_danh_muc, d.ten_danh_muc, COUNT(p.ma_sp) AS so_san_pham
+        FROM DANH_MUC d LEFT JOIN SAN_PHAM p
+          ON p.ma_danh_muc=d.ma_danh_muc AND p.trang_thai='dang_ban'
+        GROUP BY d.ma_danh_muc, d.ten_danh_muc ORDER BY d.ten_danh_muc
+    """)]
+
+
+def catalog_products(conn, keyword='', ma_danh_muc=None):
+    covers = cover_images(conn)
+    return [
+        {**p, 'anh_dai_dien': covers.get(p['ma_sp'])}
+        for p in get_pos_products(conn, keyword)
+        if ma_danh_muc is None or p['ma_danh_muc'] == ma_danh_muc
+    ]
+
+
 @router.get('/khach')
 def customer_home(request: Request):
     with closing(get_connection()) as conn:
-        user = get_current_user(conn, request.session.get('ma_tai_khoan'))
-        if not user or user['vai_tro'] != 'Khách hàng':
-            user = None
-    return templates.TemplateResponse(request=request, name='customer/shop.html', context={'customer': user, 'csrf_token': _session_token(request)})
+        user = public_customer(request, conn)
+        categories = catalog_categories(conn)
+        products = catalog_products(conn)
+        featured = sorted(
+            (p for p in products if p['so_luong_ton'] > 0),
+            key=lambda p: (not bool(p['anh_dai_dien']), p['ma_sp'])
+        )[:8]
+    return templates.TemplateResponse(
+        request=request, name='customer/home.html',
+        context={'customer': user, 'csrf_token': _session_token(request),
+                 'categories': categories, 'featured': featured}
+    )
+
+
+@router.get('/khach/san-pham')
+def customer_shop(request: Request, keyword: str = '', ma_danh_muc: int | None = None):
+    with closing(get_connection()) as conn:
+        user = public_customer(request, conn)
+        categories = catalog_categories(conn)
+    if ma_danh_muc not in {c['ma_danh_muc'] for c in categories}:
+        ma_danh_muc = None
+    return templates.TemplateResponse(
+        request=request, name='customer/shop.html',
+        context={'customer': user, 'csrf_token': _session_token(request),
+                 'categories': categories, 'keyword': keyword[:150], 'selected_category': ma_danh_muc}
+    )
 
 
 @router.get('/khach/dang-ky')
@@ -147,9 +194,30 @@ def my_profile(request: Request):
 
 
 @router.get('/khach/api/san-pham')
-def public_products(keyword: str = ''):
+def public_products(keyword: str = '', ma_danh_muc: int | None = None):
     with closing(get_connection()) as conn:
-        return get_pos_products(conn, keyword)
+        return catalog_products(conn, keyword[:150], ma_danh_muc)
+
+
+@router.get('/khach/api/danh-sach')
+def public_catalog_page(
+    keyword: str = Query('', max_length=150),
+    ma_danh_muc: int | None = Query(None, gt=0),
+    gia_min: int | None = Query(None, ge=0, le=9999999999),
+    gia_max: int | None = Query(None, ge=0, le=9999999999),
+    sort: Literal['default', 'price_asc', 'price_desc', 'name_asc', 'name_desc'] = 'default',
+    page: int = Query(1, ge=1),
+    page_size: int = Query(20, ge=1, le=40),
+):
+    with closing(get_connection()) as conn:
+        try:
+            return list_catalog_page(
+                conn, keyword=keyword, ma_danh_muc=ma_danh_muc,
+                gia_min=gia_min, gia_max=gia_max,
+                sort=sort, page=page, page_size=page_size,
+            )
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
 
 
 class CartLine(BaseModel):

@@ -1,0 +1,1 @@
+{% if notice %}<p class="{{ 'alert' if notice.error else 'success' }}" role="{{ 'alert' if notice.error else 'status' }}">{{ notice.message }}</p>{% endif %}

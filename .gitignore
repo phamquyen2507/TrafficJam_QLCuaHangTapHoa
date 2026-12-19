@@ -8,3 +8,5 @@ __pycache__/
 *.sqlite3
 # SQLite database
 database/*.db
+# Product images (runtime storage)
+database/product_images/

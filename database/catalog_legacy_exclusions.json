@@ -1,0 +1,596 @@
+[
+  {
+    "category": "Thực phẩm",
+    "name": "Mì trứng 400 g",
+    "description": "Mì trứng. Thực phẩm khô, đóng gói; nguyên liệu nấu ăn. Quy cách tham khảo: 400 g.",
+    "price": 28000,
+    "unit": "gói",
+    "pack": "400 g",
+    "storage": "Bảo quản nơi khô ráo, theo hướng dẫn trên bao bì."
+  },
+  {
+    "category": "Gia vị và dầu ăn",
+    "name": "Hạt nêm 400 g",
+    "description": "Hạt nêm. Gia vị cơ bản dùng trong nấu ăn, ướp và nêm nếm. Quy cách tham khảo: 400 g.",
+    "price": 45000,
+    "unit": "gói",
+    "pack": "400 g",
+    "storage": "Đậy kín, tránh ẩm và ánh nắng; theo nhãn."
+  },
+  {
+    "category": "Gia vị và dầu ăn",
+    "name": "Nước mắm 500 ml",
+    "description": "Nước mắm. Gia vị cơ bản dùng trong nấu ăn, ướp và nêm nếm. Quy cách tham khảo: 500 ml.",
+    "price": 36000,
+    "unit": "chai",
+    "pack": "500 ml",
+    "storage": "Đậy kín, tránh ẩm và ánh nắng; theo nhãn."
+  },
+  {
+    "category": "Mì và đồ ăn liền",
+    "name": "Mì tôm vị chua cay 75 g",
+    "description": "Mì tôm vị chua cay. Thực phẩm ăn liền, cần chế biến theo hướng dẫn. Quy cách tham khảo: 75 g.",
+    "price": 5000,
+    "unit": "gói",
+    "pack": "75 g",
+    "storage": "Tránh ẩm, kiểm tra hạn sử dụng."
+  },
+  {
+    "category": "Mì và đồ ăn liền",
+    "name": "Mì gà 75 g",
+    "description": "Mì gà. Thực phẩm ăn liền, cần chế biến theo hướng dẫn. Quy cách tham khảo: 75 g.",
+    "price": 5000,
+    "unit": "gói",
+    "pack": "75 g",
+    "storage": "Tránh ẩm, kiểm tra hạn sử dụng."
+  },
+  {
+    "category": "Mì và đồ ăn liền",
+    "name": "Mì bò 80 g",
+    "description": "Mì bò. Thực phẩm ăn liền, cần chế biến theo hướng dẫn. Quy cách tham khảo: 80 g.",
+    "price": 7000,
+    "unit": "gói",
+    "pack": "80 g",
+    "storage": "Tránh ẩm, kiểm tra hạn sử dụng."
+  },
+  {
+    "category": "Mì và đồ ăn liền",
+    "name": "Mì ly vị hải sản 65 g",
+    "description": "Mì ly vị hải sản. Thực phẩm ăn liền, cần chế biến theo hướng dẫn. Quy cách tham khảo: 65 g.",
+    "price": 12000,
+    "unit": "gói",
+    "pack": "65 g",
+    "storage": "Tránh ẩm, kiểm tra hạn sử dụng."
+  },
+  {
+    "category": "Mì và đồ ăn liền",
+    "name": "Mì xào 90 g",
+    "description": "Mì xào. Thực phẩm ăn liền, cần chế biến theo hướng dẫn. Quy cách tham khảo: 90 g.",
+    "price": 9000,
+    "unit": "gói",
+    "pack": "90 g",
+    "storage": "Tránh ẩm, kiểm tra hạn sử dụng."
+  },
+  {
+    "category": "Mì và đồ ăn liền",
+    "name": "Cháo ăn liền vị gà 50 g",
+    "description": "Cháo ăn liền vị gà. Thực phẩm ăn liền, cần chế biến theo hướng dẫn. Quy cách tham khảo: 50 g.",
+    "price": 7000,
+    "unit": "gói",
+    "pack": "50 g",
+    "storage": "Tránh ẩm, kiểm tra hạn sử dụng."
+  },
+  {
+    "category": "Mì và đồ ăn liền",
+    "name": "Phở bò ăn liền 65 g",
+    "description": "Phở bò ăn liền. Thực phẩm ăn liền, cần chế biến theo hướng dẫn. Quy cách tham khảo: 65 g.",
+    "price": 10000,
+    "unit": "gói",
+    "pack": "65 g",
+    "storage": "Tránh ẩm, kiểm tra hạn sử dụng."
+  },
+  {
+    "category": "Mì và đồ ăn liền",
+    "name": "Bún riêu ăn liền 70 g",
+    "description": "Bún riêu ăn liền. Thực phẩm ăn liền, cần chế biến theo hướng dẫn. Quy cách tham khảo: 70 g.",
+    "price": 10000,
+    "unit": "gói",
+    "pack": "70 g",
+    "storage": "Tránh ẩm, kiểm tra hạn sử dụng."
+  },
+  {
+    "category": "Mì và đồ ăn liền",
+    "name": "Hủ tiếu ăn liền 70 g",
+    "description": "Hủ tiếu ăn liền. Thực phẩm ăn liền, cần chế biến theo hướng dẫn. Quy cách tham khảo: 70 g.",
+    "price": 9000,
+    "unit": "gói",
+    "pack": "70 g",
+    "storage": "Tránh ẩm, kiểm tra hạn sử dụng."
+  },
+  {
+    "category": "Mì và đồ ăn liền",
+    "name": "Miến gà ăn liền 55 g",
+    "description": "Miến gà ăn liền. Thực phẩm ăn liền, cần chế biến theo hướng dẫn. Quy cách tham khảo: 55 g.",
+    "price": 8000,
+    "unit": "gói",
+    "pack": "55 g",
+    "storage": "Tránh ẩm, kiểm tra hạn sử dụng."
+  },
+  {
+    "category": "Mì và đồ ăn liền",
+    "name": "Súp ngô ăn liền 40 g",
+    "description": "Súp ngô ăn liền. Thực phẩm ăn liền, cần chế biến theo hướng dẫn. Quy cách tham khảo: 40 g.",
+    "price": 12000,
+    "unit": "gói",
+    "pack": "40 g",
+    "storage": "Tránh ẩm, kiểm tra hạn sử dụng."
+  },
+  {
+    "category": "Mì và đồ ăn liền",
+    "name": "Bánh đa cua ăn liền 70 g",
+    "description": "Bánh đa cua ăn liền. Thực phẩm ăn liền, cần chế biến theo hướng dẫn. Quy cách tham khảo: 70 g.",
+    "price": 10000,
+    "unit": "gói",
+    "pack": "70 g",
+    "storage": "Tránh ẩm, kiểm tra hạn sử dụng."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa tươi không đường 180 ml",
+    "description": "Sữa tươi không đường. Sữa và sản phẩm từ sữa; kiểm tra điều kiện bảo quản cụ thể. Quy cách tham khảo: 180 ml.",
+    "price": 9000,
+    "unit": "hộp",
+    "pack": "180 ml",
+    "storage": "Theo nhãn sản phẩm; hàng lạnh phải giữ đúng nhiệt độ."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa tươi có đường 180 ml",
+    "description": "Sữa tươi có đường. Sữa và sản phẩm từ sữa; kiểm tra điều kiện bảo quản cụ thể. Quy cách tham khảo: 180 ml.",
+    "price": 9000,
+    "unit": "hộp",
+    "pack": "180 ml",
+    "storage": "Theo nhãn sản phẩm; hàng lạnh phải giữ đúng nhiệt độ."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa cacao 180 ml",
+    "description": "Sữa cacao. Sữa và sản phẩm từ sữa; kiểm tra điều kiện bảo quản cụ thể. Quy cách tham khảo: 180 ml.",
+    "price": 10000,
+    "unit": "hộp",
+    "pack": "180 ml",
+    "storage": "Theo nhãn sản phẩm; hàng lạnh phải giữ đúng nhiệt độ."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua có đường 100 g",
+    "description": "Sữa chua có đường. Sữa và sản phẩm từ sữa; kiểm tra điều kiện bảo quản cụ thể. Quy cách tham khảo: 100 g.",
+    "price": 8000,
+    "unit": "hộp",
+    "pack": "100 g",
+    "storage": "Theo nhãn sản phẩm; hàng lạnh phải giữ đúng nhiệt độ."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua không đường 100 g",
+    "description": "Sữa chua không đường. Sữa và sản phẩm từ sữa; kiểm tra điều kiện bảo quản cụ thể. Quy cách tham khảo: 100 g.",
+    "price": 8000,
+    "unit": "hộp",
+    "pack": "100 g",
+    "storage": "Theo nhãn sản phẩm; hàng lạnh phải giữ đúng nhiệt độ."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua uống 80 ml",
+    "description": "Sữa chua uống. Sữa và sản phẩm từ sữa; kiểm tra điều kiện bảo quản cụ thể. Quy cách tham khảo: 80 ml.",
+    "price": 7000,
+    "unit": "hộp",
+    "pack": "80 ml",
+    "storage": "Theo nhãn sản phẩm; hàng lạnh phải giữ đúng nhiệt độ."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Phô mai lát 100 g",
+    "description": "Phô mai lát. Sữa và sản phẩm từ sữa; kiểm tra điều kiện bảo quản cụ thể. Quy cách tham khảo: 100 g.",
+    "price": 49000,
+    "unit": "hộp",
+    "pack": "100 g",
+    "storage": "Theo nhãn sản phẩm; hàng lạnh phải giữ đúng nhiệt độ."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Phô mai viên 120 g",
+    "description": "Phô mai viên. Sữa và sản phẩm từ sữa; kiểm tra điều kiện bảo quản cụ thể. Quy cách tham khảo: 120 g.",
+    "price": 58000,
+    "unit": "hộp",
+    "pack": "120 g",
+    "storage": "Theo nhãn sản phẩm; hàng lạnh phải giữ đúng nhiệt độ."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Bơ lạt 200 g",
+    "description": "Bơ lạt. Sữa và sản phẩm từ sữa; kiểm tra điều kiện bảo quản cụ thể. Quy cách tham khảo: 200 g.",
+    "price": 79000,
+    "unit": "hộp",
+    "pack": "200 g",
+    "storage": "Theo nhãn sản phẩm; hàng lạnh phải giữ đúng nhiệt độ."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Kem sữa chua 80 g",
+    "description": "Kem sữa chua. Sữa và sản phẩm từ sữa; kiểm tra điều kiện bảo quản cụ thể. Quy cách tham khảo: 80 g.",
+    "price": 12000,
+    "unit": "hộp",
+    "pack": "80 g",
+    "storage": "Theo nhãn sản phẩm; hàng lạnh phải giữ đúng nhiệt độ."
+  },
+  {
+    "category": "Rau củ",
+    "name": "Cà rốt 1 kg",
+    "description": "Cà rốt. Rau củ tươi dùng chế biến món ăn. Quy cách tham khảo: 1 kg.",
+    "price": 28000,
+    "unit": "kg",
+    "pack": "1 kg",
+    "storage": "Bảo quản phù hợp từng loại; rửa trước khi chế biến."
+  },
+  {
+    "category": "Rau củ",
+    "name": "Dưa leo 1 kg",
+    "description": "Dưa leo. Rau củ tươi dùng chế biến món ăn. Quy cách tham khảo: 1 kg.",
+    "price": 24000,
+    "unit": "kg",
+    "pack": "1 kg",
+    "storage": "Bảo quản phù hợp từng loại; rửa trước khi chế biến."
+  },
+  {
+    "category": "Rau củ",
+    "name": "Bắp cải 1 kg",
+    "description": "Bắp cải. Rau củ tươi dùng chế biến món ăn. Quy cách tham khảo: 1 kg.",
+    "price": 22000,
+    "unit": "kg",
+    "pack": "1 kg",
+    "storage": "Bảo quản phù hợp từng loại; rửa trước khi chế biến."
+  },
+  {
+    "category": "Rau củ",
+    "name": "Cải ngọt 1 kg",
+    "description": "Cải ngọt. Rau củ tươi dùng chế biến món ăn. Quy cách tham khảo: 1 kg.",
+    "price": 28000,
+    "unit": "kg",
+    "pack": "1 kg",
+    "storage": "Bảo quản phù hợp từng loại; rửa trước khi chế biến."
+  },
+  {
+    "category": "Rau củ",
+    "name": "Rau muống 1 kg",
+    "description": "Rau muống. Rau củ tươi dùng chế biến món ăn. Quy cách tham khảo: 1 kg.",
+    "price": 26000,
+    "unit": "kg",
+    "pack": "1 kg",
+    "storage": "Bảo quản phù hợp từng loại; rửa trước khi chế biến."
+  },
+  {
+    "category": "Rau củ",
+    "name": "Cải thìa 1 kg",
+    "description": "Cải thìa. Rau củ tươi dùng chế biến món ăn. Quy cách tham khảo: 1 kg.",
+    "price": 29000,
+    "unit": "kg",
+    "pack": "1 kg",
+    "storage": "Bảo quản phù hợp từng loại; rửa trước khi chế biến."
+  },
+  {
+    "category": "Rau củ",
+    "name": "Đậu que 1 kg",
+    "description": "Đậu que. Rau củ tươi dùng chế biến món ăn. Quy cách tham khảo: 1 kg.",
+    "price": 45000,
+    "unit": "kg",
+    "pack": "1 kg",
+    "storage": "Bảo quản phù hợp từng loại; rửa trước khi chế biến."
+  },
+  {
+    "category": "Rau củ",
+    "name": "Su hào 1 kg",
+    "description": "Su hào. Rau củ tươi dùng chế biến món ăn. Quy cách tham khảo: 1 kg.",
+    "price": 28000,
+    "unit": "kg",
+    "pack": "1 kg",
+    "storage": "Bảo quản phù hợp từng loại; rửa trước khi chế biến."
+  },
+  {
+    "category": "Trái cây",
+    "name": "Lê 1 kg",
+    "description": "Lê. Trái cây tươi; giá bán thay đổi theo mùa. Quy cách tham khảo: 1 kg.",
+    "price": 55000,
+    "unit": "kg",
+    "pack": "1 kg",
+    "storage": "Kiểm tra độ chín; bảo quản tùy loại quả."
+  },
+  {
+    "category": "Trái cây",
+    "name": "Nho 1 kg",
+    "description": "Nho. Trái cây tươi; giá bán thay đổi theo mùa. Quy cách tham khảo: 1 kg.",
+    "price": 95000,
+    "unit": "kg",
+    "pack": "1 kg",
+    "storage": "Kiểm tra độ chín; bảo quản tùy loại quả."
+  },
+  {
+    "category": "Thịt cá và trứng",
+    "name": "Thịt heo nạc 1 kg",
+    "description": "Thịt heo nạc. Nguyên liệu tươi; chỉ bán khi kiểm soát được nguồn gốc và bảo quản. Quy cách tham khảo: 1 kg.",
+    "price": 135000,
+    "unit": "kg",
+    "pack": "1 kg",
+    "storage": "Giữ lạnh theo nhãn và chuỗi lạnh; chế biến chín."
+  },
+  {
+    "category": "Thịt cá và trứng",
+    "name": "Thịt ba chỉ heo 1 kg",
+    "description": "Thịt ba chỉ heo. Nguyên liệu tươi; chỉ bán khi kiểm soát được nguồn gốc và bảo quản. Quy cách tham khảo: 1 kg.",
+    "price": 155000,
+    "unit": "kg",
+    "pack": "1 kg",
+    "storage": "Giữ lạnh theo nhãn và chuỗi lạnh; chế biến chín."
+  },
+  {
+    "category": "Thịt cá và trứng",
+    "name": "Thịt heo xay 500 g",
+    "description": "Thịt heo xay. Nguyên liệu tươi; chỉ bán khi kiểm soát được nguồn gốc và bảo quản. Quy cách tham khảo: 500 g.",
+    "price": 72000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ lạnh theo nhãn và chuỗi lạnh; chế biến chín."
+  },
+  {
+    "category": "Thịt cá và trứng",
+    "name": "Sườn heo 1 kg",
+    "description": "Sườn heo. Nguyên liệu tươi; chỉ bán khi kiểm soát được nguồn gốc và bảo quản. Quy cách tham khảo: 1 kg.",
+    "price": 155000,
+    "unit": "kg",
+    "pack": "1 kg",
+    "storage": "Giữ lạnh theo nhãn và chuỗi lạnh; chế biến chín."
+  },
+  {
+    "category": "Thịt cá và trứng",
+    "name": "Ức gà 500 g",
+    "description": "Ức gà. Nguyên liệu tươi; chỉ bán khi kiểm soát được nguồn gốc và bảo quản. Quy cách tham khảo: 500 g.",
+    "price": 55000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ lạnh theo nhãn và chuỗi lạnh; chế biến chín."
+  },
+  {
+    "category": "Thịt cá và trứng",
+    "name": "Đùi gà 500 g",
+    "description": "Đùi gà. Nguyên liệu tươi; chỉ bán khi kiểm soát được nguồn gốc và bảo quản. Quy cách tham khảo: 500 g.",
+    "price": 62000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ lạnh theo nhãn và chuỗi lạnh; chế biến chín."
+  },
+  {
+    "category": "Thịt cá và trứng",
+    "name": "Cánh gà 500 g",
+    "description": "Cánh gà. Nguyên liệu tươi; chỉ bán khi kiểm soát được nguồn gốc và bảo quản. Quy cách tham khảo: 500 g.",
+    "price": 65000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ lạnh theo nhãn và chuỗi lạnh; chế biến chín."
+  },
+  {
+    "category": "Thịt cá và trứng",
+    "name": "Thịt bò xay 500 g",
+    "description": "Thịt bò xay. Nguyên liệu tươi; chỉ bán khi kiểm soát được nguồn gốc và bảo quản. Quy cách tham khảo: 500 g.",
+    "price": 140000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ lạnh theo nhãn và chuỗi lạnh; chế biến chín."
+  },
+  {
+    "category": "Thịt cá và trứng",
+    "name": "Cá basa phi lê 500 g",
+    "description": "Cá basa phi lê. Nguyên liệu tươi; chỉ bán khi kiểm soát được nguồn gốc và bảo quản. Quy cách tham khảo: 500 g.",
+    "price": 65000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ lạnh theo nhãn và chuỗi lạnh; chế biến chín."
+  },
+  {
+    "category": "Thịt cá và trứng",
+    "name": "Cá thu cắt lát 500 g",
+    "description": "Cá thu cắt lát. Nguyên liệu tươi; chỉ bán khi kiểm soát được nguồn gốc và bảo quản. Quy cách tham khảo: 500 g.",
+    "price": 105000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ lạnh theo nhãn và chuỗi lạnh; chế biến chín."
+  },
+  {
+    "category": "Thịt cá và trứng",
+    "name": "Tôm bóc vỏ 500 g",
+    "description": "Tôm bóc vỏ. Nguyên liệu tươi; chỉ bán khi kiểm soát được nguồn gốc và bảo quản. Quy cách tham khảo: 500 g.",
+    "price": 130000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ lạnh theo nhãn và chuỗi lạnh; chế biến chín."
+  },
+  {
+    "category": "Thịt cá và trứng",
+    "name": "Trứng gà 10 quả",
+    "description": "Trứng gà. Nguyên liệu tươi; chỉ bán khi kiểm soát được nguồn gốc và bảo quản. Quy cách tham khảo: 10 quả.",
+    "price": 35000,
+    "unit": "hộp",
+    "pack": "10 quả",
+    "storage": "Giữ lạnh theo nhãn và chuỗi lạnh; chế biến chín."
+  },
+  {
+    "category": "Thịt cá và trứng",
+    "name": "Trứng vịt 10 quả",
+    "description": "Trứng vịt. Nguyên liệu tươi; chỉ bán khi kiểm soát được nguồn gốc và bảo quản. Quy cách tham khảo: 10 quả.",
+    "price": 38000,
+    "unit": "hộp",
+    "pack": "10 quả",
+    "storage": "Giữ lạnh theo nhãn và chuỗi lạnh; chế biến chín."
+  },
+  {
+    "category": "Thực phẩm đông lạnh",
+    "name": "Cá viên đông lạnh 500 g",
+    "description": "Cá viên đông lạnh. Thực phẩm đông lạnh dùng chế biến. Quy cách tham khảo: 500 g.",
+    "price": 49000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ đông theo nhãn; không tái đông sau khi rã đông trái hướng dẫn."
+  },
+  {
+    "category": "Thực phẩm đông lạnh",
+    "name": "Bò viên đông lạnh 500 g",
+    "description": "Bò viên đông lạnh. Thực phẩm đông lạnh dùng chế biến. Quy cách tham khảo: 500 g.",
+    "price": 65000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ đông theo nhãn; không tái đông sau khi rã đông trái hướng dẫn."
+  },
+  {
+    "category": "Thực phẩm đông lạnh",
+    "name": "Tôm viên đông lạnh 500 g",
+    "description": "Tôm viên đông lạnh. Thực phẩm đông lạnh dùng chế biến. Quy cách tham khảo: 500 g.",
+    "price": 58000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ đông theo nhãn; không tái đông sau khi rã đông trái hướng dẫn."
+  },
+  {
+    "category": "Thực phẩm đông lạnh",
+    "name": "Chả giò đông lạnh 500 g",
+    "description": "Chả giò đông lạnh. Thực phẩm đông lạnh dùng chế biến. Quy cách tham khảo: 500 g.",
+    "price": 65000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ đông theo nhãn; không tái đông sau khi rã đông trái hướng dẫn."
+  },
+  {
+    "category": "Thực phẩm đông lạnh",
+    "name": "Há cảo đông lạnh 400 g",
+    "description": "Há cảo đông lạnh. Thực phẩm đông lạnh dùng chế biến. Quy cách tham khảo: 400 g.",
+    "price": 55000,
+    "unit": "gói",
+    "pack": "400 g",
+    "storage": "Giữ đông theo nhãn; không tái đông sau khi rã đông trái hướng dẫn."
+  },
+  {
+    "category": "Thực phẩm đông lạnh",
+    "name": "Bánh bao đông lạnh 400 g",
+    "description": "Bánh bao đông lạnh. Thực phẩm đông lạnh dùng chế biến. Quy cách tham khảo: 400 g.",
+    "price": 48000,
+    "unit": "gói",
+    "pack": "400 g",
+    "storage": "Giữ đông theo nhãn; không tái đông sau khi rã đông trái hướng dẫn."
+  },
+  {
+    "category": "Thực phẩm đông lạnh",
+    "name": "Khoai tây đông lạnh 500 g",
+    "description": "Khoai tây đông lạnh. Thực phẩm đông lạnh dùng chế biến. Quy cách tham khảo: 500 g.",
+    "price": 55000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ đông theo nhãn; không tái đông sau khi rã đông trái hướng dẫn."
+  },
+  {
+    "category": "Thực phẩm đông lạnh",
+    "name": "Bắp hạt đông lạnh 500 g",
+    "description": "Bắp hạt đông lạnh. Thực phẩm đông lạnh dùng chế biến. Quy cách tham khảo: 500 g.",
+    "price": 42000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ đông theo nhãn; không tái đông sau khi rã đông trái hướng dẫn."
+  },
+  {
+    "category": "Thực phẩm đông lạnh",
+    "name": "Đậu Hà Lan đông lạnh 500 g",
+    "description": "Đậu Hà Lan đông lạnh. Thực phẩm đông lạnh dùng chế biến. Quy cách tham khảo: 500 g.",
+    "price": 48000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ đông theo nhãn; không tái đông sau khi rã đông trái hướng dẫn."
+  },
+  {
+    "category": "Thực phẩm đông lạnh",
+    "name": "Rau củ hỗn hợp đông lạnh 500 g",
+    "description": "Rau củ hỗn hợp đông lạnh. Thực phẩm đông lạnh dùng chế biến. Quy cách tham khảo: 500 g.",
+    "price": 47000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ đông theo nhãn; không tái đông sau khi rã đông trái hướng dẫn."
+  },
+  {
+    "category": "Thực phẩm đông lạnh",
+    "name": "Xúc xích đông lạnh 500 g",
+    "description": "Xúc xích đông lạnh. Thực phẩm đông lạnh dùng chế biến. Quy cách tham khảo: 500 g.",
+    "price": 69000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ đông theo nhãn; không tái đông sau khi rã đông trái hướng dẫn."
+  },
+  {
+    "category": "Thực phẩm đông lạnh",
+    "name": "Gà viên đông lạnh 500 g",
+    "description": "Gà viên đông lạnh. Thực phẩm đông lạnh dùng chế biến. Quy cách tham khảo: 500 g.",
+    "price": 62000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ đông theo nhãn; không tái đông sau khi rã đông trái hướng dẫn."
+  },
+  {
+    "category": "Thực phẩm đông lạnh",
+    "name": "Cá phi lê đông lạnh 500 g",
+    "description": "Cá phi lê đông lạnh. Thực phẩm đông lạnh dùng chế biến. Quy cách tham khảo: 500 g.",
+    "price": 78000,
+    "unit": "gói",
+    "pack": "500 g",
+    "storage": "Giữ đông theo nhãn; không tái đông sau khi rã đông trái hướng dẫn."
+  },
+  {
+    "category": "Đồ hộp",
+    "name": "Cá mòi sốt cà 155 g",
+    "description": "Cá mòi sốt cà. Thực phẩm đóng hộp, đóng lọ; dùng theo nhãn. Quy cách tham khảo: 155 g.",
+    "price": 23000,
+    "unit": "hộp",
+    "pack": "155 g",
+    "storage": "Không dùng bao bì phồng, móp bất thường hoặc hết hạn."
+  },
+  {
+    "category": "Đồ hộp",
+    "name": "Cá ngừ ngâm dầu 185 g",
+    "description": "Cá ngừ ngâm dầu. Thực phẩm đóng hộp, đóng lọ; dùng theo nhãn. Quy cách tham khảo: 185 g.",
+    "price": 39000,
+    "unit": "hộp",
+    "pack": "185 g",
+    "storage": "Không dùng bao bì phồng, móp bất thường hoặc hết hạn."
+  },
+  {
+    "category": "Đồ hộp",
+    "name": "Cá ngừ ngâm nước 185 g",
+    "description": "Cá ngừ ngâm nước. Thực phẩm đóng hộp, đóng lọ; dùng theo nhãn. Quy cách tham khảo: 185 g.",
+    "price": 38000,
+    "unit": "hộp",
+    "pack": "185 g",
+    "storage": "Không dùng bao bì phồng, móp bất thường hoặc hết hạn."
+  },
+  {
+    "category": "Đồ hộp",
+    "name": "Thịt hộp 170 g",
+    "description": "Thịt hộp. Thực phẩm đóng hộp, đóng lọ; dùng theo nhãn. Quy cách tham khảo: 170 g.",
+    "price": 42000,
+    "unit": "hộp",
+    "pack": "170 g",
+    "storage": "Không dùng bao bì phồng, móp bất thường hoặc hết hạn."
+  },
+  {
+    "category": "Đồ hộp",
+    "name": "Pa tê hộp 150 g",
+    "description": "Pa tê hộp. Thực phẩm đóng hộp, đóng lọ; dùng theo nhãn. Quy cách tham khảo: 150 g.",
+    "price": 35000,
+    "unit": "hộp",
+    "pack": "150 g",
+    "storage": "Không dùng bao bì phồng, móp bất thường hoặc hết hạn."
+  }
+]

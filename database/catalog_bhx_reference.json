@@ -1,0 +1,747 @@
+[
+  {
+    "category": "Thực phẩm",
+    "name": "Gạo thơm A An ST25+",
+    "brand": "A An",
+    "pack": "5 kg",
+    "price": 139000,
+    "unit": "túi",
+    "source_url": "https://www.bachhoaxanh.com/gao-gao-nep"
+  },
+  {
+    "category": "Thực phẩm",
+    "name": "Gạo ST25 Mê Gạo",
+    "brand": "Mê Gạo",
+    "pack": "5 kg",
+    "price": 159000,
+    "unit": "túi",
+    "source_url": "https://www.bachhoaxanh.com/gao-gao-nep"
+  },
+  {
+    "category": "Thực phẩm",
+    "name": "Gạo ST25 Neptune",
+    "brand": "Neptune",
+    "pack": "5 kg",
+    "price": 179000,
+    "unit": "túi",
+    "source_url": "https://www.bachhoaxanh.com/gao-gao-nep",
+    "metadata_source_url": "https://cooponline.vn/gao-thom-dac-san-st25-neptune-5kg--s250110752",
+    "metadata_note": "Đối chiếu thông tin xuất xứ và thành phần từ trang nguồn; xác minh lại bao bì hàng thật."
+  },
+  {
+    "category": "Thực phẩm",
+    "name": "Gạo dẻo thơm Gạo Ơi",
+    "brand": "Gạo Ơi",
+    "pack": "2 kg",
+    "price": 49000,
+    "unit": "túi",
+    "source_url": "https://www.bachhoaxanh.com/gao-gao-nep"
+  },
+  {
+    "category": "Thực phẩm",
+    "name": "Gạo ST25 hương sữa Gạo Ơi",
+    "brand": "Gạo Ơi",
+    "pack": "5 kg",
+    "price": 139000,
+    "unit": "túi",
+    "source_url": "https://www.bachhoaxanh.com/gao-gao-nep"
+  },
+  {
+    "category": "Thực phẩm",
+    "name": "Gạo Nàng Thơm Meizan",
+    "brand": "Meizan",
+    "pack": "5 kg",
+    "price": 129000,
+    "unit": "túi",
+    "source_url": "https://www.bachhoaxanh.com/gao-gao-nep-gao-ngon-giong-jasmine"
+  },
+  {
+    "category": "Thực phẩm",
+    "name": "Gạo lứt tím Vinh Hiển",
+    "brand": "Vinh Hiển",
+    "pack": "1 kg",
+    "price": 48000,
+    "unit": "túi",
+    "source_url": "https://www.bachhoaxanh.com/gao-gao-nep-gao-ngon-giong-jasmine"
+  },
+  {
+    "category": "Đồ uống",
+    "name": "Nước ngọt Coca-Cola",
+    "brand": "Coca-Cola",
+    "pack": "390 ml",
+    "price": 7800,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-ngot-chai"
+  },
+  {
+    "category": "Đồ uống",
+    "name": "Nước ngọt 7 Up vị chanh",
+    "brand": "7 Up",
+    "pack": "1,5 lít",
+    "price": 21000,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-ngot"
+  },
+  {
+    "category": "Đồ uống",
+    "name": "Nước ngọt Coca-Cola giảm đường",
+    "brand": "Coca-Cola",
+    "pack": "1,5 lít",
+    "price": 21000,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-ngot-coca-cola-chai-lon"
+  },
+  {
+    "category": "Đồ uống",
+    "name": "Nước ngọt Coca-Cola Zero",
+    "brand": "Coca-Cola",
+    "pack": "1,5 lít",
+    "price": 21000,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-ngot-coca-cola-chai-lon"
+  },
+  {
+    "category": "Đồ uống",
+    "name": "Nước ngọt Coca-Cola giảm đường",
+    "brand": "Coca-Cola",
+    "pack": "2,25 lít",
+    "price": 38000,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-ngot-coca-cola-chai-lon"
+  },
+  {
+    "category": "Gia vị và dầu ăn",
+    "name": "Dầu đậu nành Simply",
+    "brand": "Simply",
+    "pack": "1 lít",
+    "price": 60000,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/dau-an-simply-dau-dau-nanh",
+    "metadata_source_url": "https://sieuthi-go.vn/bang-san-pham/categories/nguyen-lieu-gia-vi/products-nguyen-lieu-gia-vi-1.html",
+    "metadata_note": "Đối chiếu thông tin xuất xứ và thành phần từ trang nguồn; xác minh lại bao bì hàng thật."
+  },
+  {
+    "category": "Gia vị và dầu ăn",
+    "name": "Dầu đậu nành Simply",
+    "brand": "Simply",
+    "pack": "2 lít",
+    "price": 119000,
+    "unit": "can",
+    "source_url": "https://www.bachhoaxanh.com/dau-an-simply-dau-dau-nanh",
+    "metadata_source_url": "https://www.bachhoaxanh.com/dau-an/dau-dau-nanh-nguyen-chat-simply-can-2-lit",
+    "metadata_note": "Đối chiếu thông tin xuất xứ và thành phần từ trang nguồn; xác minh lại bao bì hàng thật."
+  },
+  {
+    "category": "Mì và đồ ăn liền",
+    "name": "Mì chay Miliket",
+    "brand": "Miliket",
+    "pack": "70 g",
+    "price": 5200,
+    "unit": "gói",
+    "source_url": "https://www.bachhoaxanh.com/mi-miliket"
+  },
+  {
+    "category": "Mì và đồ ăn liền",
+    "name": "Hủ tiếu chay Vifon",
+    "brand": "Vifon",
+    "pack": "65 g",
+    "price": 8500,
+    "unit": "gói",
+    "source_url": "https://www.bachhoaxanh.com/hu-tieu-vifon"
+  },
+  {
+    "category": "Bánh kẹo",
+    "name": "Bánh quế Oreo Wafer Roll socola",
+    "brand": "Oreo",
+    "pack": "3 gói x 18 g",
+    "price": 13700,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/banh-que-oreo-socola"
+  },
+  {
+    "category": "Bánh kẹo",
+    "name": "Bánh quy Oreo socola phủ sữa vị vani",
+    "brand": "Oreo",
+    "pack": "50 g",
+    "price": 15000,
+    "unit": "gói",
+    "source_url": "https://www.bachhoaxanh.com/banh-quy/banh-quy-oreo-vo-socola-kep-kem-vi-vani-phu-socola-sua-goi-50g"
+  },
+  {
+    "category": "Bánh kẹo",
+    "name": "Bánh quy Richy Kenju Nougat kem sữa",
+    "brand": "Richy",
+    "pack": "186 g",
+    "price": 48500,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/banh-quy-banh-quy-man"
+  },
+  {
+    "category": "Bánh kẹo",
+    "name": "Bánh quy Lexus kẹp kem phô mai",
+    "brand": "Lexus",
+    "pack": "150 g",
+    "price": 28000,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/banh-quy-banh-quy-man"
+  },
+  {
+    "category": "Bánh kẹo",
+    "name": "Bánh quy Oreo socola phủ sữa vị vani",
+    "brand": "Oreo",
+    "pack": "500 g",
+    "price": 120000,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/banh-quy/banh-quy-oreo-vo-socola-kep-kem-vi-vani-phu-socola-sua-hop-500g"
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa tươi tiệt trùng Vinamilk vị dừa",
+    "brand": "Vinamilk",
+    "pack": "4 hộp x 180 ml",
+    "price": 33500,
+    "unit": "lốc",
+    "source_url": "https://www.bachhoaxanh.com/sua-tuoi/loc-4-hop-sua-tuoi-tiet-trung-vi-dua-vinamilk-100-sua-tuoi-180ml",
+    "metadata_source_url": "https://www.bachhoaxanh.com/sua-tuoi/loc-4-hop-sua-tuoi-tiet-trung-vi-dua-vinamilk-100-sua-tuoi-180ml"
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa tươi tiệt trùng nguyên chất TH true MILK",
+    "brand": "TH true MILK",
+    "pack": "4 hộp x 180 ml",
+    "price": 38000,
+    "unit": "lốc",
+    "source_url": "https://www.bachhoaxanh.com/sua-tuoi/sua-tiet-trung-th-nguyen-chat-180ml-loc",
+    "metadata_source_url": "https://concung.com/sua-tuoi-cac-loai/sua-tuoi-tiet-trung-nguyen-chat-th-true-milk-180ml-loc-4-hop-56129.html",
+    "metadata_note": "Đối chiếu thông tin xuất xứ và thành phần từ trang nguồn; xác minh lại bao bì hàng thật."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa tiệt trùng Đà Lạt True Milk ít đường",
+    "brand": "Đà Lạt True Milk",
+    "pack": "180 ml",
+    "price": 9500,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/sua-tuoi/sua-tuoi-tiet-trung-it-duong-da-lat-true-milk-hop-180ml"
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa tiệt trùng Đà Lạt True Milk không đường",
+    "brand": "Đà Lạt True Milk",
+    "pack": "4 hộp x 180 ml",
+    "price": 38000,
+    "unit": "lốc",
+    "source_url": "https://www.bachhoaxanh.com/sua-tuoi/loc-4-hop-sua-tuoi-tiet-trung-khong-duong-da-lat-true-milk-180ml"
+  },
+  {
+    "category": "Đậu, nấm và đồ khô",
+    "name": "Đậu đỏ PMT",
+    "brand": "PMT",
+    "pack": "250 g",
+    "price": 26000,
+    "unit": "gói",
+    "source_url": "https://www.bachhoaxanh.com/dau-cac-loai/dau-do-pmt-goi-250g",
+    "metadata_source_url": "https://kingfoodmart.com/dau-hat-cac-loai/dau-do-pmt-goi-250g-1-goi",
+    "metadata_note": "Đối chiếu thông tin xuất xứ và thành phần từ trang nguồn; xác minh lại bao bì hàng thật."
+  },
+  {
+    "category": "Đậu, nấm và đồ khô",
+    "name": "Đậu đỏ Việt San",
+    "brand": "Việt San",
+    "pack": "500 g",
+    "price": 49000,
+    "unit": "gói",
+    "source_url": "https://www.bachhoaxanh.com/dau-cac-loai/dau-do-viet-san-goi-500g"
+  },
+  {
+    "category": "Đậu, nấm và đồ khô",
+    "name": "Nấm đông cô khô Phương Linh",
+    "brand": "Phương Linh",
+    "pack": "50 g",
+    "price": 42000,
+    "unit": "gói",
+    "source_url": "https://www.bachhoaxanh.com/dau-cac-loai/nam-dong-co-phuong-linh-goi-50g"
+  },
+  {
+    "category": "Đậu, nấm và đồ khô",
+    "name": "Đậu ngự Vietfresh",
+    "brand": "Vietfresh",
+    "pack": "150 g",
+    "price": 27000,
+    "unit": "gói",
+    "source_url": "https://www.bachhoaxanh.com/dau-cac-loai/dau-ngu-vietfresh-150g"
+  },
+  {
+    "category": "Đậu, nấm và đồ khô",
+    "name": "Đậu gà khô Nutty",
+    "brand": "Nutty",
+    "pack": "250 g",
+    "price": 44000,
+    "unit": "gói",
+    "source_url": "https://www.bachhoaxanh.com/dau-cac-loai/dau-ga-nutty-goi-250g",
+    "metadata_source_url": "https://betav2.fast.vn/san-pham/dau-ga-nutty-19825.html",
+    "metadata_note": "Đối chiếu thông tin xuất xứ và thành phần từ trang nguồn; xác minh lại bao bì hàng thật."
+  },
+  {
+    "category": "Đồ hộp",
+    "name": "Nước cốt dừa Vietcoco",
+    "brand": "Vietcoco",
+    "pack": "400 ml",
+    "price": 31500,
+    "unit": "lon",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-cot-dua-vietcoco",
+    "metadata_source_url": "https://cooponline.vn/nuoc-cot-dua-tuoi-vietcoco-400ml--s250105208",
+    "metadata_note": "Đối chiếu từ trang bán lẻ; xác minh lại bao bì hàng thật. Thành phần nước cốt dừa chưa nhập vì nguồn có thông tin khác nhau."
+  },
+  {
+    "category": "Đồ hộp",
+    "name": "Nước cốt dừa hữu cơ Vietcoco",
+    "brand": "Vietcoco",
+    "pack": "400 ml",
+    "price": 38000,
+    "unit": "lon",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-cot-dua-vietcoco",
+    "metadata_source_url": "https://cooponline.vn/nuoc-cot-dua-tuoi-organic-vietcoco-400ml--s250512930",
+    "metadata_note": "Đối chiếu từ trang bán lẻ; xác minh lại bao bì hàng thật. Thành phần nước cốt dừa chưa nhập vì nguồn có thông tin khác nhau."
+  },
+  {
+    "category": "Đồ hộp",
+    "name": "Bắp ngọt Del Monte",
+    "brand": "Del Monte",
+    "pack": "420 g",
+    "price": 39000,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/kinh-nghiem-hay/bap-dong-hop-che-bien-mon-gi-thi-ngon-1312837"
+  },
+  {
+    "category": "Trà và cà phê",
+    "name": "Cà phê sữa đá Ông Bầu",
+    "brand": "Ông Bầu",
+    "pack": "240 g",
+    "price": 56000,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/ca-phe-hoa-tan-ca-phe-sua"
+  },
+  {
+    "category": "Trà và cà phê",
+    "name": "Cà phê muối Ông Bầu",
+    "brand": "Ông Bầu",
+    "pack": "220 g",
+    "price": 62000,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/ca-phe-hoa-tan-ca-phe-sua"
+  },
+  {
+    "category": "Trà và cà phê",
+    "name": "Cà phê sữa G7 3in1",
+    "brand": "G7",
+    "pack": "800 g",
+    "price": 169000,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/ca-phe-hoa-tan-ca-phe-sua"
+  },
+  {
+    "category": "Trà và cà phê",
+    "name": "Cà phê sữa Nescafé 3in1",
+    "brand": "Nescafé",
+    "pack": "736 g",
+    "price": 163000,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/ca-phe-hoa-tan-ca-phe-sua"
+  },
+  {
+    "category": "Trà và cà phê",
+    "name": "Cà phê MacCoffee Café Phố Gold 3in1",
+    "brand": "MacCoffee",
+    "pack": "290 g",
+    "price": 78000,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/ca-phe-hoa-tan"
+  },
+  {
+    "category": "Trà và cà phê",
+    "name": "Cà phê sữa Good Morning 3in1",
+    "brand": "Good Morning",
+    "pack": "480 g",
+    "price": 52000,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/ca-phe-hoa-tan"
+  },
+  {
+    "category": "Trà và cà phê",
+    "name": "Cà phê MacCoffee Café Phố nhà làm",
+    "brand": "MacCoffee",
+    "pack": "280 g",
+    "price": 70000,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/ca-phe-hoa-tan"
+  },
+  {
+    "category": "Trà và cà phê",
+    "name": "Trà đen Lipton nhãn vàng",
+    "brand": "Lipton",
+    "pack": "50 g",
+    "price": 41500,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/tra-kho-tui-loc",
+    "metadata_source_url": "https://www.bachhoaxanh.com/tra-kho-tui-loc/tra-lipton-nhan-vang-25-bags"
+  },
+  {
+    "category": "Trà và cà phê",
+    "name": "Trà chanh mật ong Lipton Ice Tea",
+    "brand": "Lipton",
+    "pack": "16 gói x 12 g",
+    "price": 42000,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/tra-kho-tui-loc"
+  },
+  {
+    "category": "Trà và cà phê",
+    "name": "Trà chanh Nestea",
+    "brand": "Nestea",
+    "pack": "195 g",
+    "price": 40000,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/tra-kho-tui-loc"
+  },
+  {
+    "category": "Trà và cà phê",
+    "name": "Trà lài Phúc Long túi lọc",
+    "brand": "Phúc Long",
+    "pack": "50 g",
+    "price": 40000,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/tra-kho-tui-loc"
+  },
+  {
+    "category": "Trà và cà phê",
+    "name": "Trà sữa trân châu Hillway",
+    "brand": "Hillway",
+    "pack": "260 g",
+    "price": 59000,
+    "unit": "hộp",
+    "source_url": "https://www.bachhoaxanh.com/tra-kho-tui-loc"
+  },
+  {
+    "category": "Trà và cà phê",
+    "name": "Bột matcha Cozy Barista",
+    "brand": "Cozy",
+    "pack": "100 g",
+    "price": 114000,
+    "unit": "gói",
+    "source_url": "https://www.bachhoaxanh.com/tra-kho-tui-loc"
+  },
+  {
+    "category": "Vệ sinh nhà cửa",
+    "name": "Nước rửa chén Sunlight chanh",
+    "brand": "Sunlight",
+    "pack": "2,9 lít",
+    "price": 82000,
+    "unit": "túi",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-rua-chen"
+  },
+  {
+    "category": "Vệ sinh nhà cửa",
+    "name": "Nước rửa chén Sunlight lô hội",
+    "brand": "Sunlight",
+    "pack": "1,9 lít",
+    "price": 75000,
+    "unit": "túi",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-rua-chen"
+  },
+  {
+    "category": "Vệ sinh nhà cửa",
+    "name": "Nước rửa chén Sunlight matcha",
+    "brand": "Sunlight",
+    "pack": "1,9 lít",
+    "price": 75000,
+    "unit": "túi",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-rua-chen"
+  },
+  {
+    "category": "Vệ sinh nhà cửa",
+    "name": "Nước rửa chén Surf chanh sả",
+    "brand": "Surf",
+    "pack": "3 lít",
+    "price": 73000,
+    "unit": "túi",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-rua-chen"
+  },
+  {
+    "category": "Vệ sinh nhà cửa",
+    "name": "Nước giặt Ariel hương sen nhài",
+    "brand": "Ariel",
+    "pack": "3,05 kg",
+    "price": 239000,
+    "unit": "túi",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-giat"
+  },
+  {
+    "category": "Vệ sinh nhà cửa",
+    "name": "Nước giặt OMO Matic tinh dầu thơm",
+    "brand": "OMO",
+    "pack": "2,1 kg",
+    "price": 115000,
+    "unit": "túi",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-giat"
+  },
+  {
+    "category": "Vệ sinh nhà cửa",
+    "name": "Nước giặt Surf hương nước hoa say đắm",
+    "brand": "Surf",
+    "pack": "3,1 kg",
+    "price": 105000,
+    "unit": "túi",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-giat"
+  },
+  {
+    "category": "Vệ sinh nhà cửa",
+    "name": "Nước rửa chén POWER100 chanh",
+    "brand": "POWER100",
+    "pack": "750 g",
+    "price": 25000,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/nuoc-rua-chen/nuoc-rua-chen-power100-tiet-kiem-huong-chanh-chai-750g"
+  },
+  {
+    "category": "Chăm sóc cá nhân",
+    "name": "Sữa tắm Hazeline yến mạch dâu tằm",
+    "brand": "Hazeline",
+    "pack": "800 g",
+    "price": 117000,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/mung-khai-truong-ct16033?kol=1111"
+  },
+  {
+    "category": "Chăm sóc cá nhân",
+    "name": "Sữa tắm Hazeline matcha lựu đỏ",
+    "brand": "Hazeline",
+    "pack": "800 g",
+    "price": 117000,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/mung-khai-truong-ct16033?kol=1111"
+  },
+  {
+    "category": "Chăm sóc cá nhân",
+    "name": "Sữa tắm Lifebuoy matcha khổ qua",
+    "brand": "Lifebuoy",
+    "pack": "784 ml",
+    "price": 229000,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/mung-khai-truong-ct16033?kol=1111"
+  },
+  {
+    "category": "Chăm sóc cá nhân",
+    "name": "Dầu gội xả Palmolive dưỡng ẩm",
+    "brand": "Palmolive",
+    "pack": "180 ml",
+    "price": 45000,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/mung-khai-truong-ct16033?kol=1111"
+  },
+  {
+    "category": "Chăm sóc cá nhân",
+    "name": "Nước rửa tay Puri lavender",
+    "brand": "Puri",
+    "pack": "500 ml",
+    "price": 50000,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/mung-khai-truong-ct16033?kol=1111"
+  },
+  {
+    "category": "Chăm sóc cá nhân",
+    "name": "Kem đánh răng Colgate than tre bạc hà",
+    "brand": "Colgate",
+    "pack": "180 g",
+    "price": 67500,
+    "unit": "tuýp",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/mung-khai-truong-ct16033?kol=1111"
+  },
+  {
+    "category": "Chăm sóc cá nhân",
+    "name": "Kem đánh răng P/S thảo dược",
+    "brand": "P/S",
+    "pack": "150 g",
+    "price": 68500,
+    "unit": "tuýp",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/mung-khai-truong-ct16033?kol=1111"
+  },
+  {
+    "category": "Đồ dùng em bé",
+    "name": "Tã quần Huggies Jumbo M",
+    "brand": "Huggies",
+    "pack": "42 miếng",
+    "price": 170000,
+    "unit": "gói",
+    "source_url": "https://www.bachhoaxanh.com/ta-bim-huggies-ta-quan"
+  },
+  {
+    "category": "Đồ dùng em bé",
+    "name": "Tã quần Huggies Jumbo L",
+    "brand": "Huggies",
+    "pack": "36 miếng",
+    "price": 170000,
+    "unit": "gói",
+    "source_url": "https://www.bachhoaxanh.com/ta-bim-huggies-ta-quan"
+  },
+  {
+    "category": "Đồ dùng em bé",
+    "name": "Tã quần Huggies Jumbo XL",
+    "brand": "Huggies",
+    "pack": "32 miếng",
+    "price": 170000,
+    "unit": "gói",
+    "source_url": "https://www.bachhoaxanh.com/ta-bim-huggies-ta-quan"
+  },
+  {
+    "category": "Đồ dùng em bé",
+    "name": "Tã quần Huggies Jumbo XXL",
+    "brand": "Huggies",
+    "pack": "28 miếng",
+    "price": 170000,
+    "unit": "gói",
+    "source_url": "https://www.bachhoaxanh.com/ta-bim-huggies-ta-quan"
+  },
+  {
+    "category": "Đồ dùng em bé",
+    "name": "Tã quần Babylove XXL",
+    "brand": "Babylove",
+    "pack": "48 miếng",
+    "price": 199000,
+    "unit": "gói",
+    "source_url": "https://www.bachhoaxanh.com/ta-bim-babylove"
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua TH True Yogurt có đường",
+    "brand": "TH true YOGURT",
+    "pack": "4 hộp x 100 g",
+    "price": 30500,
+    "unit": "lốc",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/sua-chua-ct14534",
+    "description": "Sữa chua ăn hoặc uống; xem thông tin thành phần và hạn sử dụng trên nhãn.",
+    "storage": "Bảo quản lạnh theo nhiệt độ ghi trên nhãn; duy trì điều kiện bảo quản trong vận chuyển và trưng bày."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua TH True Yogurt ít đường",
+    "brand": "TH true YOGURT",
+    "pack": "4 hộp x 100 g",
+    "price": 30500,
+    "unit": "lốc",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/sua-chua-ct14534",
+    "description": "Sữa chua ăn hoặc uống; xem thông tin thành phần và hạn sử dụng trên nhãn.",
+    "storage": "Bảo quản lạnh theo nhiệt độ ghi trên nhãn; duy trì điều kiện bảo quản trong vận chuyển và trưng bày."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua TH True Yogurt nha đam",
+    "brand": "TH true YOGURT",
+    "pack": "4 hộp x 100 g",
+    "price": 35500,
+    "unit": "lốc",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/mung-khai-truong-ct16033?kol=1111",
+    "description": "Sữa chua ăn hoặc uống; xem thông tin thành phần và hạn sử dụng trên nhãn.",
+    "storage": "Bảo quản lạnh theo nhiệt độ ghi trên nhãn; duy trì điều kiện bảo quản trong vận chuyển và trưng bày."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua Vinamilk Happy Star có đường",
+    "brand": "Vinamilk",
+    "pack": "4 hộp x 100 g",
+    "price": 28500,
+    "unit": "lốc",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/sua-chua-ct14534",
+    "description": "Sữa chua ăn hoặc uống; xem thông tin thành phần và hạn sử dụng trên nhãn.",
+    "storage": "Bảo quản lạnh theo nhiệt độ ghi trên nhãn; duy trì điều kiện bảo quản trong vận chuyển và trưng bày.",
+    "metadata_source_url": "https://www.bachhoaxanh.com/sua-chua-an/thung-48-hop-sua-chua-co-duong-happy-star-vinamilk-100g"
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua Vinamilk không đường",
+    "brand": "Vinamilk",
+    "pack": "4 hộp x 100 g",
+    "price": 27000,
+    "unit": "lốc",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/sua-chua-ct14534",
+    "description": "Sữa chua ăn hoặc uống; xem thông tin thành phần và hạn sử dụng trên nhãn.",
+    "storage": "Bảo quản lạnh theo nhiệt độ ghi trên nhãn; duy trì điều kiện bảo quản trong vận chuyển và trưng bày."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua Vinamilk ít đường",
+    "brand": "Vinamilk",
+    "pack": "4 hộp x 100 g",
+    "price": 27000,
+    "unit": "lốc",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/sua-chua-ct14534",
+    "description": "Sữa chua ăn hoặc uống; xem thông tin thành phần và hạn sử dụng trên nhãn.",
+    "storage": "Bảo quản lạnh theo nhiệt độ ghi trên nhãn; duy trì điều kiện bảo quản trong vận chuyển và trưng bày."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua Vinamilk có đường",
+    "brand": "Vinamilk",
+    "pack": "4 hộp x 100 g",
+    "price": 27000,
+    "unit": "lốc",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/mung-khai-truong-ct16033?kol=1111",
+    "description": "Sữa chua ăn hoặc uống; xem thông tin thành phần và hạn sử dụng trên nhãn.",
+    "storage": "Bảo quản lạnh theo nhiệt độ ghi trên nhãn; duy trì điều kiện bảo quản trong vận chuyển và trưng bày."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua nếp cẩm Sài Gòn Milk",
+    "brand": "Sài Gòn Milk",
+    "pack": "2 hũ x 120 g",
+    "price": 28500,
+    "unit": "lốc",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/sua-chua-ct14534",
+    "description": "Sữa chua ăn hoặc uống; xem thông tin thành phần và hạn sử dụng trên nhãn.",
+    "storage": "Bảo quản lạnh theo nhiệt độ ghi trên nhãn; duy trì điều kiện bảo quản trong vận chuyển và trưng bày."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua Lothamilk có đường",
+    "brand": "Lothamilk",
+    "pack": "4 hộp x 95 g",
+    "price": 27500,
+    "unit": "lốc",
+    "source_url": "https://www.bachhoaxanh.com/thuong-hieu/mung-khai-truong-ct16033?kol=1111",
+    "description": "Sữa chua ăn hoặc uống; xem thông tin thành phần và hạn sử dụng trên nhãn.",
+    "storage": "Bảo quản lạnh theo nhiệt độ ghi trên nhãn; duy trì điều kiện bảo quản trong vận chuyển và trưng bày."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua uống Probi Vinamilk vị dưa gang",
+    "brand": "Vinamilk",
+    "pack": "65 ml",
+    "price": 7000,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/sua-chua-an/sua-chua-uong-vinamilk-probi-dua-gang-chai-65ml",
+    "description": "Sữa chua ăn hoặc uống; xem thông tin thành phần và hạn sử dụng trên nhãn.",
+    "storage": "Bảo quản lạnh theo nhiệt độ ghi trên nhãn; duy trì điều kiện bảo quản trong vận chuyển và trưng bày."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua uống Probi Vinamilk vị việt quất",
+    "brand": "Vinamilk",
+    "pack": "65 ml",
+    "price": 7000,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/sua-chua-an/sua-chua-uong-vinamilk-probi-viet-quat-chai-65ml",
+    "description": "Sữa chua ăn hoặc uống; xem thông tin thành phần và hạn sử dụng trên nhãn.",
+    "storage": "Bảo quản lạnh theo nhiệt độ ghi trên nhãn; duy trì điều kiện bảo quản trong vận chuyển và trưng bày."
+  },
+  {
+    "category": "Sữa và sản phẩm từ sữa",
+    "name": "Sữa chua uống Probi Vinamilk vị dứa",
+    "brand": "Vinamilk",
+    "pack": "65 ml",
+    "price": 7000,
+    "unit": "chai",
+    "source_url": "https://www.bachhoaxanh.com/sua-chua-an/sua-chua-uong-men-song-dua-vinamilk-probi-chai-65ml",
+    "description": "Sữa chua ăn hoặc uống; xem thông tin thành phần và hạn sử dụng trên nhãn.",
+    "storage": "Bảo quản lạnh theo nhiệt độ ghi trên nhãn; duy trì điều kiện bảo quản trong vận chuyển và trưng bày."
+  }
+]

@@ -4,6 +4,18 @@ const $=id=>document.getElementById(id);
 const fmt=n=>new Intl.NumberFormat('vi-VN').format(Number(n||0))+' đ';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cart=new Map();let products=[];
+const storageKey='tsa-cart-v1';
+try {
+ const saved=JSON.parse(sessionStorage.getItem(storageKey)||'[]');
+ if(Array.isArray(saved)) for(const r of saved) {
+  if(Number.isSafeInteger(r.id)&&r.id>0&&Number.isSafeInteger(r.sl)&&r.sl>0&&Number.isFinite(r.gia)&&r.gia>=0&&Number.isFinite(r.stock)&&r.stock>=0) cart.set(r.id,r);
+ }
+}catch(_){}
+function persistCart(){
+ try{sessionStorage.setItem(storageKey,JSON.stringify([...cart.values()]));}catch(_){}
+ document.dispatchEvent(new Event('tsa:cart-updated'));
+}
+let requestSequence=0;
 async function req(url,options={}){
  const res=await fetch(url,{...options,headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest',...(options.headers||{})}});
  const data=await res.json().catch(()=>({detail:'Không đọc được kết quả.'}));
@@ -14,14 +26,57 @@ async function req(url,options={}){
  }
  return data;
 }
+let page=1,totalPages=1;
+function catalogError(message){
+ const node=$('catalog-error');node.textContent=message;node.hidden=!message;
+}
+function promoLabel(k){
+ const type=String(k.loai_giam||'').toLowerCase();
+ return ['phan_tram','phần trăm','phan tram'].includes(type)
+  ? 'Giảm '+Number(k.gia_tri_giam)+'%'
+  : 'Giảm '+fmt(k.gia_tri_giam)+' trên nhóm hàng áp dụng';
+}
+function card(p){
+ const promo=(p.khuyen_mai||[]).map(k=>`<p class="shop-promo"><strong>${esc(promoLabel(k))}</strong><br>Mã KM: ${esc(k.ma_km)} · ${esc(k.ten_km)}</p>`).join('');
+ const img=p.anh_dai_dien?`<img class="shop-product-image" data-product-image referrerpolicy="no-referrer" src="${esc(p.anh_dai_dien)}" alt="${esc(p.ten_sp)}" loading="lazy">`:`<div class="shop-product-placeholder">Chưa có ảnh</div>`;
+ return `<article class="product"><a class="product-image-link" href="/khach/san-pham/${p.ma_sp}">${img}</a>${p.anh_dai_dien?.startsWith("https://")?'<small class="image-reference">Ảnh tham khảo</small>':''}<p class="product-category-name">${esc(p.ten_danh_muc)}</p><h3><a class="product-title-link" href="/khach/san-pham/${p.ma_sp}">${esc(p.ten_sp)}</a></h3><p>${esc(p.quy_cach_dong_goi||p.don_vi_tinh||'')}</p><p class="${p.so_luong_ton>0?'stock-available':'stock-unavailable'}">${p.so_luong_ton>0?'Còn hàng':'Hết hàng'}</p><div class="price">${fmt(p.gia_ban)}</div>${p.so_danh_gia?`<p class="detail-rating">★ ${Number(p.diem_trung_binh).toFixed(1)}/5 · ${p.so_danh_gia} đánh giá</p>`:''}${promo}<a href="/khach/san-pham/${p.ma_sp}">Xem chi tiết</a><button type="button" data-add="${p.ma_sp}" ${p.so_luong_ton<1?'disabled':''}>${p.so_luong_ton<1?'Hết hàng':'Thêm vào giỏ'}</button></article>`;
+}
+function updatePagination(){
+ $('customer-page-info').textContent='Trang '+page+'/'+totalPages;
+ $('customer-prev').disabled=page<=1;
+ $('customer-next').disabled=page>=totalPages;
+}
 async function loadProducts(){
+ const sequence=++requestSequence;
+ const min=$('customer-price-min'),max=$('customer-price-max');
+ if(!min.validity.valid||!max.validity.valid||min.value&&max.value&&Number(min.value)>Number(max.value)){
+  catalogError('Khoảng giá không hợp lệ. Giá từ phải nhỏ hơn hoặc bằng giá đến và không được âm.');
+  return;
+ }
+ catalogError('');
+ $('customer-prev').disabled=true;$('customer-next').disabled=true;
  try{
-  products=await req('/khach/api/san-pham?keyword='+encodeURIComponent($('customer-search').value));
-  $('product-count').textContent=products.length+' sản phẩm';
-  $('customer-products').innerHTML=products.length?products.map(p=>`<article class="product"><h3>${esc(p.ten_sp)}</h3><p>Đơn vị: ${esc(p.don_vi_tinh||'')}</p><p class="${p.so_luong_ton>0?'stock-available':'stock-unavailable'}">${p.so_luong_ton>0?'Còn: '+p.so_luong_ton:'Hết hàng'}</p><div class="price">${fmt(p.gia_ban)}</div><button type="button" data-add="${p.ma_sp}" ${p.so_luong_ton<1?'disabled':''}>${p.so_luong_ton<1?'Hết hàng':'Thêm vào giỏ'}</button></article>`).join(''):'<p>Không có sản phẩm phù hợp.</p>';
- }catch(e){$('customer-products').textContent=e.message;}
+  const params=new URLSearchParams({keyword:$('customer-search').value, sort:$('customer-sort').value, page:String(page), page_size:'20'});
+  if($('customer-category').value)params.set('ma_danh_muc',$('customer-category').value);
+  if(min.value!=='')params.set('gia_min',min.value);
+  if(max.value!=='')params.set('gia_max',max.value);
+  const result=await req('/khach/api/danh-sach?'+params);
+  if(sequence!==requestSequence)return;
+  products=result.items;page=result.page;totalPages=result.total_pages;
+  const first=result.total?(page-1)*result.page_size+1:0;
+  $('product-count').textContent=result.total?first+'–'+(first+products.length-1)+' / '+result.total+' sản phẩm':'0 sản phẩm';
+  $('customer-products').innerHTML=products.length?products.map(card).join(''):'<p>Không có sản phẩm phù hợp. Hãy thử xóa bộ lọc.</p>';
+  updatePagination();
+ }catch(e){
+  if(sequence===requestSequence){catalogError(e.message);updatePagination();}
+ }
+}
+function cartNotice(message,error=false){
+ const node=$('cart-update-note');node.textContent=message;node.hidden=!message;
+ node.classList.toggle('alert',error);node.classList.toggle('success',!error);
 }
 function render(){
+ persistCart();
  const rows=[...cart.values()];$('cart-count').textContent=rows.reduce((n,r)=>n+r.sl,0);
  $('customer-cart').innerHTML=rows.length?rows.map(r=>`<div class="cart-line"><div><strong>${esc(r.ten)}</strong><small>${fmt(r.gia)} × ${r.sl}</small></div><div class="cart-actions"><button type="button" data-minus="${r.id}" aria-label="Giảm">−</button>${r.sl}<button type="button" data-plus="${r.id}" aria-label="Tăng">+</button></div></div>`).join(''):'<p class="muted">Chưa có sản phẩm.</p>';
  const total=rows.reduce((n,r)=>n+r.sl*r.gia,0);
@@ -32,28 +87,50 @@ function render(){
 $('customer-products').addEventListener('click',e=>{
  const btn=e.target.closest('[data-add]');if(!btn)return;
  const p=products.find(x=>x.ma_sp===Number(btn.dataset.add));if(!p)return;
- const old=cart.get(p.ma_sp);if(old){if(old.sl>=p.so_luong_ton)return alert('Không đủ tồn kho.');old.sl++;}
+ const old=cart.get(p.ma_sp);if(old){if(old.sl>=p.so_luong_ton)return cartNotice('Không đủ tồn kho.',true);old.sl++;old.gia=Number(p.gia_ban);old.stock=p.so_luong_ton;old.ten=p.ten_sp;}
  else cart.set(p.ma_sp,{id:p.ma_sp,ten:p.ten_sp,gia:Number(p.gia_ban),sl:1,stock:p.so_luong_ton});
- render();
+ render();cartNotice('Đã thêm sản phẩm vào giỏ hàng.');
 });
 $('customer-cart').addEventListener('click',e=>{
  const plus=e.target.closest('[data-plus]'),minus=e.target.closest('[data-minus]');
- if(plus){const p=cart.get(Number(plus.dataset.plus));if(p.sl>=p.stock)return alert('Không đủ tồn kho.');p.sl++;}
+ if(plus){const p=cart.get(Number(plus.dataset.plus));if(p.sl>=p.stock)return cartNotice('Không đủ tồn kho.',true);p.sl++;}
  else if(minus){const id=Number(minus.dataset.minus),p=cart.get(id);p.sl--;if(p.sl<1)cart.delete(id);}else return;
- render();
+ render();cartNotice('Đã cập nhật giỏ hàng.');
 });
-$('customer-search-btn').addEventListener('click',loadProducts);
-// Hiển thị toàn bộ sản phẩm ngay khi mở trang. Khi gõ từ khóa, tự lọc mà không cần bấm Tìm.
 let searchTimer;
-$('customer-search').addEventListener('input', () => {
- clearTimeout(searchTimer);
- searchTimer = setTimeout(loadProducts, 220);
+function resetPage(){clearTimeout(searchTimer);page=1;loadProducts();}
+$('catalog-filters').addEventListener('submit',e=>{e.preventDefault();resetPage();});
+$('customer-category').addEventListener('change',resetPage);
+$('customer-sort').addEventListener('change',resetPage);
+$('customer-search').addEventListener('input',()=>{
+ clearTimeout(searchTimer);searchTimer=setTimeout(resetPage,220);
 });
-$('customer-search').addEventListener('keydown', e => {
- if(e.key === 'Enter') { e.preventDefault(); clearTimeout(searchTimer); loadProducts(); }
+$('customer-clear-filters').addEventListener('click',()=>{
+ ['customer-search','customer-category','customer-price-min','customer-price-max'].forEach(id=>$(id).value='');
+ $('customer-sort').value='default';resetPage();
 });
+$('customer-prev').addEventListener('click',()=>{if(page>1){page--;loadProducts();}});
+$('customer-next').addEventListener('click',()=>{if(page<totalPages){page++;loadProducts();}});
+// Giỏ lưu theo phiên trình duyệt; đối chiếu lại dữ liệu khi quay lại trang.
+async function reconcileSavedCart(){
+ if(!cart.size)return;
+ try{
+  const current=new Map((await req('/khach/api/san-pham')).map(p=>[p.ma_sp,p]));
+  let changed=false;
+  for(const [id,r] of cart){
+   const p=current.get(id);
+   if(!p||p.so_luong_ton<1){cart.delete(id);changed=true;continue;}
+   const qty=Math.min(r.sl,p.so_luong_ton);
+   if(qty!==r.sl||Number(p.gia_ban)!==r.gia)changed=true;
+   r.sl=qty;r.gia=Number(p.gia_ban);r.stock=p.so_luong_ton;r.ten=p.ten_sp;
+  }
+  render();
+  if(changed)cartNotice('Giỏ hàng đã được cập nhật theo giá và tồn kho mới nhất.');
+ }catch(_){}
+}
 // Đọc sản phẩm từ CSDL ngay khi trang tải; không phụ thuộc form thanh toán.
 render();
+reconcileSavedCart();
 loadProducts();
 if($('place-order')){
  function syncFulfillment(){
@@ -86,7 +163,7 @@ if($('place-order')){
   if(!cart.size){error.hidden=false;error.textContent='Giỏ hàng trống.';return;}
   try{
    const result=await req('/khach/api/gio-hang/tinh-tien',{method:'POST',body:JSON.stringify({items:[...cart.values()].map(r=>({ma_sp:r.id,so_luong:r.sl})),ma_km:$('promotion-number').value?Number($('promotion-number').value):null})});
-   if($('promotion-number').value && !result.khuyen_mai?.hop_le)throw Error(result.khuyen_mai?.thong_bao||'Khuyến mãi không hợp lệ.');
+   if($('promotion-number').value && !result.khuyen_mai?.hop_le)throw Error(result.khuyen_mai?.ly_do||'Khuyến mãi không hợp lệ.');
    $('cart-discount').textContent=fmt(result.tien_giam);$('cart-payable').textContent=fmt(result.tong_thanh_toan);
   }catch(e){error.hidden=false;error.textContent=e.message;}
  });

@@ -1,5 +1,5 @@
 -- ============================================================
--- CSDL QUAN LY CUA HANG TAP HOA - 17 BANG THEO PDM
+-- CSDL QUAN LY CUA HANG TAP HOA - PDM VA CAC BANG MO RONG
 -- He quan tri: SQLite
 -- Luu y: SQLite can bat PRAGMA foreign_keys tren moi ket noi.
 -- ============================================================
@@ -65,9 +65,40 @@ CREATE TABLE IF NOT EXISTS SAN_PHAM (
     don_vi_tinh VARCHAR(30),
     gia_ban DECIMAL(12,2) NOT NULL DEFAULT 0 CHECK (gia_ban >= 0),
     trang_thai VARCHAR(20) NOT NULL DEFAULT 'dang_ban',
+
+    mo_ta_chi_tiet TEXT,
+    quy_cach_dong_goi TEXT,
+    huong_dan_bao_quan TEXT,
+    thuong_hieu TEXT,
+    thanh_phan TEXT,
+    xuat_xu TEXT,
+
     FOREIGN KEY (ma_danh_muc) REFERENCES DANH_MUC(ma_danh_muc)
         ON UPDATE CASCADE ON DELETE RESTRICT
 );
+
+-- Hinh anh san pham: mot san pham co the co nhieu anh.
+CREATE TABLE IF NOT EXISTS HINH_ANH_SP (
+    ma_hinh_anh INTEGER PRIMARY KEY AUTOINCREMENT,
+    ma_sp INTEGER NOT NULL,
+    duong_dan TEXT NOT NULL CHECK (length(trim(duong_dan)) > 0),
+    mo_ta_alt TEXT NOT NULL DEFAULT '',
+    la_anh_dai_dien INTEGER NOT NULL DEFAULT 0 CHECK (la_anh_dai_dien IN (0, 1)),
+    thu_tu INTEGER NOT NULL DEFAULT 0 CHECK (thu_tu >= 0),
+    ngay_tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    nguon_trang TEXT,
+    loai_anh TEXT,
+    UNIQUE (ma_sp, duong_dan),
+    FOREIGN KEY (ma_sp) REFERENCES SAN_PHAM(ma_sp)
+        ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+-- Moi san pham co toi da mot anh dai dien.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_hinh_anh_sp_dai_dien
+    ON HINH_ANH_SP(ma_sp) WHERE la_anh_dai_dien = 1;
+
+CREATE INDEX IF NOT EXISTS idx_hinh_anh_sp_thu_tu
+    ON HINH_ANH_SP(ma_sp, thu_tu, ma_hinh_anh);
 
 CREATE TABLE IF NOT EXISTS TON_KHO (
     ma_sp INTEGER PRIMARY KEY,
@@ -191,3 +222,29 @@ CREATE INDEX IF NOT EXISTS idx_san_pham_ma_vach ON SAN_PHAM(ma_vach);
 CREATE INDEX IF NOT EXISTS idx_phieu_nhap_ngay ON PHIEU_NHAP(ngay_nhap);
 CREATE INDEX IF NOT EXISTS idx_don_hang_ngay ON DON_HANG(ngay_dat);
 CREATE INDEX IF NOT EXISTS idx_don_hang_trang_thai ON DON_HANG(trang_thai);
+
+-- Phan hoi khach hang: danh gia chi sau khi mua, hien thi sau kiem duyet.
+CREATE TABLE IF NOT EXISTS DANH_GIA_SP (
+    ma_danh_gia INTEGER PRIMARY KEY AUTOINCREMENT,
+    ma_sp INTEGER NOT NULL REFERENCES SAN_PHAM(ma_sp) ON DELETE CASCADE,
+    ma_kh INTEGER NOT NULL REFERENCES KHACH_HANG(ma_kh) ON DELETE CASCADE,
+    ma_don_hang INTEGER NOT NULL REFERENCES DON_HANG(ma_don_hang) ON DELETE CASCADE,
+    so_sao INTEGER NOT NULL CHECK (so_sao BETWEEN 1 AND 5),
+    binh_luan TEXT NOT NULL CHECK (length(binh_luan) <= 1000),
+    trang_thai TEXT NOT NULL DEFAULT 'cho_duyet' CHECK (trang_thai IN ('cho_duyet','hien_thi','an')),
+    ngay_tao TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(ma_sp, ma_kh)
+);
+CREATE INDEX IF NOT EXISTS idx_danh_gia_sp_status ON DANH_GIA_SP(ma_sp,trang_thai);
+
+CREATE TABLE IF NOT EXISTS GOP_Y (
+    ma_gop_y INTEGER PRIMARY KEY AUTOINCREMENT,
+    ma_kh INTEGER NOT NULL REFERENCES KHACH_HANG(ma_kh) ON DELETE CASCADE,
+    chu_de TEXT NOT NULL CHECK (length(trim(chu_de)) BETWEEN 1 AND 120),
+    noi_dung TEXT NOT NULL CHECK (length(trim(noi_dung)) BETWEEN 1 AND 2000),
+    trang_thai TEXT NOT NULL DEFAULT 'moi' CHECK (trang_thai IN ('moi','dang_xu_ly','da_xu_ly')),
+    phan_hoi TEXT NOT NULL DEFAULT '' CHECK (length(phan_hoi) <= 2000),
+    ngay_tao TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    ngay_cap_nhat TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_gop_y_khach ON GOP_Y(ma_kh, ma_gop_y);

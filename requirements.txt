@@ -3,3 +3,4 @@ uvicorn[standard]
 jinja2
 itsdangerous
 python-multipart
+Pillow>=11,<13

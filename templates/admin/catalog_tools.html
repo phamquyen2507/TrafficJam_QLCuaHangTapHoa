@@ -1,0 +1,38 @@
+{% extends "admin/base.html" %}
+{% block title %}Hoàn thiện dữ liệu sản phẩm{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/products.css?v=tools1"><link rel="stylesheet" href="/static/catalog_tools.css?v=1">{% endblock %}
+{% block content %}
+<div class="products-page catalog-tools">
+  <header class="products-heading"><div><h1>Hoàn thiện dữ liệu sản phẩm</h1><p>Đối soát thông tin và cập nhật ảnh hàng loạt theo mã sản phẩm.</p></div><a class="product-secondary" href="/admin/products">Quay lại sản phẩm</a></header>
+  <div class="catalog-metrics"><div><small>Sản phẩm</small><strong>{{ total }}</strong></div><div><small>Có nguồn tham khảo</small><strong>{{ with_source }}</strong></div><div><small>Thiếu thông tin</small><strong>{{ missing }}</strong></div><div><small>Chưa có ảnh</small><strong>{{ no_image }}</strong></div></div>
+  <div class="catalog-tools-grid">
+    <section class="products-card tools-panel"><h2>Nhập thông tin từ CSV</h2><p>Xuất mẫu, sửa thông tin đã xác minh trong Excel rồi tải lại tệp CSV UTF-8. Ô trống giữ dữ liệu cũ; mã sản phẩm và phiên bản phải giữ nguyên.</p>
+      <a class="product-secondary" href="/admin/catalog-tools/data.csv">Tải CSV sản phẩm</a>
+      <label for="catalog-csv">Chọn tệp đã cập nhật</label><input id="catalog-csv" type="file" accept=".csv,text/csv">
+      <div class="tools-actions"><button id="csv-preview" class="product-secondary" type="button">Kiểm tra thay đổi</button><button id="csv-apply" class="product-primary" type="button" disabled>Áp dụng</button></div>
+      <p id="csv-message" role="status" class="tools-status"></p><ul id="csv-changes" class="tools-results"></ul>
+    </section>
+    <section class="products-card tools-panel"><h2>Thêm ảnh hàng loạt</h2><p>Đặt tên ảnh theo mã: <code>SP001.jpg</code>, <code>SP001_2.png</code>, <code>001_3.webp</code>. Chọn nhiều ảnh, tối đa 5 MB/ảnh, 5 ảnh mỗi sản phẩm. Ảnh cũ không bị ghi đè.</p>
+      <label for="bulk-files">Chọn ảnh JPG, PNG hoặc WebP</label><input id="bulk-files" type="file" multiple accept="image/jpeg,image/png,image/webp">
+      <div class="tools-actions"><button id="bulk-preview" class="product-secondary" type="button">Đối chiếu mã</button><button id="bulk-upload" class="product-primary" type="button" disabled>Tải ảnh hợp lệ</button></div>
+      <p id="bulk-message" role="status" class="tools-status"></p><ul id="bulk-results" class="tools-results"></ul>
+    </section>
+  </div>
+  <section class="products-card tools-panel">
+    <h2>Nhập nguồn ảnh từ CSV</h2>
+    <p>Tải danh sách liên kết từ Bách Hóa Xanh và các nguồn khác. Đối chiếu theo tên, nhãn và quy cách trong DB đích, không phụ thuộc mã cũ. Chỉ nhập dòng được chọn (cột <code>chon_nhap=1</code>); ảnh minh họa cần kiểm tra trước khi chọn nhập. Liên kết ngoài có thể thay đổi. Chỉ sử dụng ảnh khi có quyền sử dụng.</p>
+    <a class="product-secondary" href="/admin/catalog-tools/image-sources.csv">Tải CSV nguồn ảnh sản phẩm</a>
+    <label for="source-csv">Chọn tệp CSV nguồn ảnh</label><input id="source-csv" type="file" accept=".csv,text/csv">
+    <div class="tools-actions"><button id="source-preview" class="product-secondary" type="button">Kiểm tra nguồn ảnh</button><button id="source-apply" class="product-primary" type="button" disabled>Nhập liên kết ảnh</button></div>
+    <label><input type="checkbox" id="source-confirm"> Tôi đã đối chiếu sản phẩm và xác nhận quyền sử dụng các ảnh được chọn.</label>
+    <p id="source-message" role="status" class="tools-status"></p><ul id="source-results" class="tools-results"></ul>
+  </section>
+  <section class="products-card tools-panel"><h2>Danh sách đối soát</h2><div class="tools-actions"><label for="quality-search">Tìm theo mã, tên</label><input id="quality-search" type="search" placeholder="Nhập mã hoặc tên"><label><input id="quality-missing" type="checkbox"> Chỉ hiện sản phẩm thiếu thông tin hoặc ảnh</label></div>
+    <p>Chỉ điền thương hiệu, xuất xứ, thành phần và giá khi có căn cứ. Không yêu cầu thành phần thực phẩm đối với hàng phi thực phẩm hoặc rau củ, trái cây nguyên vẹn. Nguồn tham khảo không xác nhận hàng đang tồn kho.</p>
+    <div class="products-table-scroll"><table class="products-table"><thead><tr><th>Mã</th><th>Sản phẩm</th><th>Danh mục</th><th>Thông tin còn thiếu</th><th>Ảnh</th><th>Nguồn</th></tr></thead><tbody id="quality-rows">
+    {% for p in rows %}<tr data-id="{{ p.ma_sp }}" data-name="{{ p.ten_sp }}" data-missing="{{ 1 if p.thieu or p.thieu_thanh_phan or not p.so_anh else 0 }}" data-images="{{ p.so_anh }}"><td>SP{{ '%03d'|format(p.ma_sp) }}</td><td>{{ p.ten_sp }}</td><td>{{ p.danh_muc }}</td><td>{% set labels={'thuong_hieu':'Thương hiệu','xuat_xu':'Xuất xứ','quy_cach_dong_goi':'Quy cách','mo_ta_chi_tiet':'Mô tả','huong_dan_bao_quan':'Bảo quản'} %}{% for field in p.thieu %}{{ labels[field] }}{% if not loop.last %}, {% endif %}{% endfor %}{% if p.thieu_thanh_phan %}{{ ', ' if p.thieu else '' }}Thành phần{% endif %}{% if not p.thieu and not p.thieu_thanh_phan %}Đủ trường{% endif %}</td><td>{{ p.so_anh }}/5</td><td>{% if p.nguon_tham_khao %}<a href="{{ p.nguon_tham_khao }}" target="_blank" rel="noopener noreferrer">Đối chiếu</a>{% else %}Chưa có{% endif %}</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/catalog_tools.js?v=2" defer></script>{% endblock %}

@@ -3,13 +3,17 @@ from contextlib import closing, contextmanager
 from pathlib import Path
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
 from database import get_connection
 from services.product_service import get_product_by_id, search_products
 from services.dang_nhap import check_permission
+from services.product_image_service import (
+    MAX_IMAGES, cover_images, list_product_images, normalize_image,
+    store_image, remove_image_file,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 templates = Jinja2Templates(directory=str(ROOT / "templates"))
@@ -47,6 +51,12 @@ class ProductInput(BaseModel):
     gia_ban: int = Field(ge=0)
     ma_vach: str | None = Field(default=None, max_length=50)
     trang_thai: Literal["dang_ban", "ngung_ban"] = "dang_ban"
+    mo_ta_chi_tiet: str | None = Field(default=None, max_length=3000)
+    quy_cach_dong_goi: str | None = Field(default=None, max_length=200)
+    huong_dan_bao_quan: str | None = Field(default=None, max_length=1000)
+    thuong_hieu: str | None = Field(default=None, max_length=120)
+    thanh_phan: str | None = Field(default=None, max_length=2000)
+    xuat_xu: str | None = Field(default=None, max_length=120)
 
 
 def text_required(value: str, label: str):
@@ -85,6 +95,23 @@ def product_values(form: ProductInput, conn, current_id=0):
         barcode,
         form.trang_thai,
     )
+
+
+PRODUCT_DETAIL_FIELDS = (
+    "mo_ta_chi_tiet", "quy_cach_dong_goi", "huong_dan_bao_quan",
+    "thuong_hieu", "thanh_phan", "xuat_xu",
+)
+
+
+def product_detail_values(form: ProductInput, existing=None):
+    """Giữ thông tin cũ nếu client chưa gửi trường mở rộng khi sửa."""
+    values = []
+    for field in PRODUCT_DETAIL_FIELDS:
+        if existing is not None and field not in form.model_fields_set:
+            values.append(existing.get(field))
+        else:
+            values.append((getattr(form, field) or "").strip() or None)
+    return tuple(values)
 
 
 @router.get("/products", include_in_schema=False)
@@ -157,8 +184,10 @@ def list_products(keyword: str = "", ma_danh_muc: int | None = None, trang_thai:
         categories = dict(conn.execute(
             "SELECT ma_danh_muc, ten_danh_muc FROM DANH_MUC"
         ).fetchall())
+        covers = cover_images(conn)
         return [
-            {**item, "ten_danh_muc": categories.get(item["ma_danh_muc"])}
+            {**item, "ten_danh_muc": categories.get(item["ma_danh_muc"]),
+             "anh_dai_dien": covers.get(item["ma_sp"])}
             for item in search_products(conn, keyword)
             if (ma_danh_muc is None or item["ma_danh_muc"] == ma_danh_muc)
             and (trang_thai is None or item["trang_thai"] == trang_thai)
@@ -171,7 +200,7 @@ def get_product(ma_sp: int):
         item = get_product_by_id(conn, ma_sp)
         if item is None:
             raise HTTPException(404, "Không tìm thấy sản phẩm.")
-        return item
+        return {**item, "hinh_anh": list_product_images(conn, ma_sp)}
 
 
 @router.post("/api/products", status_code=201, dependencies=[Depends(require_write)])
@@ -180,9 +209,11 @@ def create_product(form: ProductInput):
         name, cat, unit, price, barcode, status = product_values(form, conn)
         cursor = conn.execute(
             """INSERT INTO SAN_PHAM
-               (ten_sp, ma_danh_muc, don_vi_tinh, gia_ban, ma_vach, trang_thai)
-               VALUES (?, ?, ?, ?, ?, ?)""",
-            (name, cat, unit, price, barcode, status),
+               (ten_sp, ma_danh_muc, don_vi_tinh, gia_ban, ma_vach, trang_thai,
+                mo_ta_chi_tiet, quy_cach_dong_goi, huong_dan_bao_quan,
+                thuong_hieu, thanh_phan, xuat_xu)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (name, cat, unit, price, barcode, status, *product_detail_values(form)),
         )
         ma_sp = cursor.lastrowid
        
@@ -197,15 +228,19 @@ def create_product(form: ProductInput):
 @router.put("/api/products/{ma_sp}", dependencies=[Depends(require_write)])
 def edit_product(ma_sp: int, form: ProductInput):
     with db(write=True) as conn:
-        if get_product_by_id(conn, ma_sp) is None:
+        existing = get_product_by_id(conn, ma_sp)
+        if existing is None:
             raise HTTPException(404, "Không tìm thấy sản phẩm.")
         name, cat, unit, price, barcode, status = product_values(form, conn, ma_sp)
         conn.execute(
             """UPDATE SAN_PHAM
                SET ten_sp = ?, ma_danh_muc = ?, don_vi_tinh = ?,
-                   gia_ban = ?, ma_vach = ?, trang_thai = ?
+                   gia_ban = ?, ma_vach = ?, trang_thai = ?,
+                   mo_ta_chi_tiet = ?, quy_cach_dong_goi = ?, huong_dan_bao_quan = ?,
+                   thuong_hieu = ?, thanh_phan = ?, xuat_xu = ?
                WHERE ma_sp = ?""",
-            (name, cat, unit, price, barcode, status, ma_sp),
+            (name, cat, unit, price, barcode, status,
+             *product_detail_values(form, existing), ma_sp),
         )
         return get_product_by_id(conn, ma_sp)
 
@@ -229,6 +264,124 @@ def delete_product(ma_sp: int):
                 "UPDATE SAN_PHAM SET trang_thai = 'ngung_ban' WHERE ma_sp = ?", (ma_sp,)
             )
             return {"deleted": False, "trang_thai": "ngung_ban"}
+        image_paths = [image["duong_dan"] for image in list_product_images(conn, ma_sp)]
         conn.execute("DELETE FROM TON_KHO WHERE ma_sp = ?", (ma_sp,))
         conn.execute("DELETE FROM SAN_PHAM WHERE ma_sp = ?", (ma_sp,))
-        return {"deleted": True}
+    for path in image_paths:
+        remove_image_file(path)
+    return {"deleted": True}
+
+
+def require_image_request(request: Request):
+    if request.headers.get("x-requested-with") != "XMLHttpRequest":
+        raise HTTPException(403, "Yêu cầu thay đổi ảnh không hợp lệ.")
+
+
+def ensure_product(conn, ma_sp):
+    if get_product_by_id(conn, ma_sp) is None:
+        raise HTTPException(404, "Không tìm thấy sản phẩm.")
+
+
+def ensure_image(conn, ma_sp, ma_hinh_anh):
+    row = conn.execute(
+        "SELECT * FROM HINH_ANH_SP WHERE ma_sp = ? AND ma_hinh_anh = ?",
+        (ma_sp, ma_hinh_anh),
+    ).fetchone()
+    if row is None:
+        raise HTTPException(404, "Không tìm thấy ảnh của sản phẩm này.")
+    return row
+
+
+@router.get("/api/products/{ma_sp}/images", dependencies=[Depends(require_read)])
+def get_images(ma_sp: int):
+    with db() as conn:
+        ensure_product(conn, ma_sp)
+        return list_product_images(conn, ma_sp)
+
+
+@router.post("/api/products/{ma_sp}/images", status_code=201,
+             dependencies=[Depends(require_write), Depends(require_image_request)])
+def upload_images(ma_sp: int, files: list[UploadFile] = File(...)):
+    if not files or len(files) > MAX_IMAGES:
+        raise HTTPException(422, f"Chọn từ 1 đến {MAX_IMAGES} ảnh.")
+    written = []
+    try:
+        with db() as conn:
+            ensure_product(conn, ma_sp)
+            if len(list_product_images(conn, ma_sp)) + len(files) > MAX_IMAGES:
+                raise HTTPException(422, f"Mỗi sản phẩm có tối đa {MAX_IMAGES} ảnh.")
+        normalized = [normalize_image(file.file) for file in files]
+        with db(write=True) as conn:
+            ensure_product(conn, ma_sp)
+            existing = list_product_images(conn, ma_sp)
+            if len(existing) + len(files) > MAX_IMAGES:
+                raise HTTPException(422, f"Mỗi sản phẩm có tối đa {MAX_IMAGES} ảnh.")
+            product = get_product_by_id(conn, ma_sp)
+            position = max((i["thu_tu"] for i in existing), default=-1) + 1
+            has_cover = any(i["la_anh_dai_dien"] for i in existing)
+            for index, data in enumerate(normalized):
+                url = store_image(data)
+                written.append(url)
+                conn.execute(
+                    """INSERT INTO HINH_ANH_SP
+                       (ma_sp, duong_dan, mo_ta_alt, la_anh_dai_dien, thu_tu)
+                       VALUES (?, ?, ?, ?, ?)""",
+                    (ma_sp, url, product["ten_sp"], int(not has_cover and index == 0),
+                     position + index),
+                )
+            result = list_product_images(conn, ma_sp)
+        return result
+    except Exception as exc:
+        for path in written:
+            remove_image_file(path)
+        if isinstance(exc, ValueError):
+            raise HTTPException(422, str(exc)) from exc
+        if isinstance(exc, RuntimeError):
+            raise HTTPException(503, str(exc)) from exc
+        raise
+    finally:
+        for file in files:
+            file.file.close()
+
+
+@router.put("/api/products/{ma_sp}/images/{ma_hinh_anh}/cover",
+            dependencies=[Depends(require_write), Depends(require_image_request)])
+def set_image_cover(ma_sp: int, ma_hinh_anh: int):
+    with db(write=True) as conn:
+        ensure_image(conn, ma_sp, ma_hinh_anh)
+        conn.execute("UPDATE HINH_ANH_SP SET la_anh_dai_dien = 0 WHERE ma_sp = ?", (ma_sp,))
+        conn.execute("UPDATE HINH_ANH_SP SET la_anh_dai_dien = 1 WHERE ma_hinh_anh = ?", (ma_hinh_anh,))
+        return list_product_images(conn, ma_sp)
+
+
+class ImageOrderInput(BaseModel):
+    image_ids: list[int] = Field(min_length=1, max_length=MAX_IMAGES)
+
+
+@router.put("/api/products/{ma_sp}/images/order",
+            dependencies=[Depends(require_write), Depends(require_image_request)])
+def reorder_images(ma_sp: int, form: ImageOrderInput):
+    with db(write=True) as conn:
+        ensure_product(conn, ma_sp)
+        existing = {image["ma_hinh_anh"] for image in list_product_images(conn, ma_sp)}
+        if len(form.image_ids) != len(existing) or set(form.image_ids) != existing:
+            raise HTTPException(422, "Danh sách thứ tự ảnh không hợp lệ.")
+        for index, image_id in enumerate(form.image_ids):
+            conn.execute("UPDATE HINH_ANH_SP SET thu_tu = ? WHERE ma_sp = ? AND ma_hinh_anh = ?",
+                         (index, ma_sp, image_id))
+        return list_product_images(conn, ma_sp)
+
+
+@router.delete("/api/products/{ma_sp}/images/{ma_hinh_anh}",
+               dependencies=[Depends(require_write), Depends(require_image_request)])
+def delete_image(ma_sp: int, ma_hinh_anh: int):
+    with db(write=True) as conn:
+        image = ensure_image(conn, ma_sp, ma_hinh_anh)
+        conn.execute("DELETE FROM HINH_ANH_SP WHERE ma_hinh_anh = ?", (ma_hinh_anh,))
+        remaining = list_product_images(conn, ma_sp)
+        if remaining and not any(i["la_anh_dai_dien"] for i in remaining):
+            conn.execute("UPDATE HINH_ANH_SP SET la_anh_dai_dien = 1 WHERE ma_hinh_anh = ?",
+                         (remaining[0]["ma_hinh_anh"],))
+        result = list_product_images(conn, ma_sp)
+    remove_image_file(image["duong_dan"])
+    return result
