@@ -1,0 +1,1588 @@
+{
+  "products": [
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa tươi hộp 1 lít",
+      "gia_ban": 32000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Bánh quy gói 200g",
+      "gia_ban": 18000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước suối chai 500ml",
+      "gia_ban": 7000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước rửa chén 750ml",
+      "gia_ban": 28000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Gạo tẻ 1 kg",
+      "gia_ban": 25000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Gạo thơm 2 kg",
+      "gia_ban": 68000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Gạo nếp 1 kg",
+      "gia_ban": 38000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Bún khô 400 g",
+      "gia_ban": 23000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Miến dong 200 g",
+      "gia_ban": 26000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Phở khô 400 g",
+      "gia_ban": 28000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Nui ống 400 g",
+      "gia_ban": 32000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Bột mì 1 kg",
+      "gia_ban": 26000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Bột gạo 500 g",
+      "gia_ban": 18000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Bột năng 400 g",
+      "gia_ban": 15000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Yến mạch cán 500 g",
+      "gia_ban": 55000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Đậu xanh cà vỏ 500 g",
+      "gia_ban": 42000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước khoáng 500 ml",
+      "gia_ban": 9000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước suối 1,5 lít",
+      "gia_ban": 15000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Trà xanh không đường 450 ml",
+      "gia_ban": 12000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Trà chanh 450 ml",
+      "gia_ban": 12000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước cam 350 ml",
+      "gia_ban": 17000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước táo 350 ml",
+      "gia_ban": 18000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước dừa 330 ml",
+      "gia_ban": 19000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước tăng lực 250 ml",
+      "gia_ban": 14000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Soda 330 ml",
+      "gia_ban": 11000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước có ga vị cola 330 ml",
+      "gia_ban": 13000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước có ga vị cam 330 ml",
+      "gia_ban": 13000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước yến 240 ml",
+      "gia_ban": 16000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước ép ổi 350 ml",
+      "gia_ban": 17000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Gia dụng",
+      "ten_sp": "Chổi quét nhà 1 cái",
+      "gia_ban": 45000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Gia dụng",
+      "ten_sp": "Cây lau nhà 1 cái",
+      "gia_ban": 95000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Gia dụng",
+      "ten_sp": "Xô nhựa 10 lít",
+      "gia_ban": 45000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Gia dụng",
+      "ten_sp": "Thau nhựa 30 cm",
+      "gia_ban": 35000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Gia dụng",
+      "ten_sp": "Rổ nhựa 25 cm",
+      "gia_ban": 25000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Gia dụng",
+      "ten_sp": "Móc áo nhựa 10 cái",
+      "gia_ban": 32000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Gia dụng",
+      "ten_sp": "Kẹp quần áo 20 cái",
+      "gia_ban": 25000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Gia dụng",
+      "ten_sp": "Hộp đựng thực phẩm 1 lít",
+      "gia_ban": 39000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Gia dụng",
+      "ten_sp": "Bình nước nhựa 1 lít",
+      "gia_ban": 45000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Gia dụng",
+      "ten_sp": "Túi rác cuộn 30 túi",
+      "gia_ban": 24000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Gia dụng",
+      "ten_sp": "Màng bọc thực phẩm 30 m",
+      "gia_ban": 35000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Gia dụng",
+      "ten_sp": "Giấy bạc nhà bếp 7,5 m",
+      "gia_ban": 44000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Gia dụng",
+      "ten_sp": "Bàn chải cọ sàn 1 cái",
+      "gia_ban": 26000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Muối tinh 500 g",
+      "gia_ban": 8000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Đường cát trắng 1 kg",
+      "gia_ban": 28000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Đường phèn 500 g",
+      "gia_ban": 30000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Bột ngọt 400 g",
+      "gia_ban": 43000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Tiêu xay 50 g",
+      "gia_ban": 24000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Bột nghệ 50 g",
+      "gia_ban": 19000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Bột ớt 50 g",
+      "gia_ban": 20000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Ngũ vị hương 10 g",
+      "gia_ban": 6000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Dầu ăn thực vật 1 lít",
+      "gia_ban": 52000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Nước tương 500 ml",
+      "gia_ban": 24000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Giấm gạo 500 ml",
+      "gia_ban": 18000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Cháo ăn liền vị nấm 50 g",
+      "gia_ban": 8000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Bánh cracker mặn 150 g",
+      "gia_ban": 25000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Bánh quy bơ 200 g",
+      "gia_ban": 38000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Bánh wafer vani 120 g",
+      "gia_ban": 19000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Bánh wafer cacao 120 g",
+      "gia_ban": 20000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Bánh gạo giòn 150 g",
+      "gia_ban": 26000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Bánh bông lan cuộn 120 g",
+      "gia_ban": 20000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Bánh snack khoai tây 60 g",
+      "gia_ban": 15000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Bánh snack bắp 60 g",
+      "gia_ban": 12000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Kẹo dẻo trái cây 100 g",
+      "gia_ban": 20000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Kẹo bạc hà 80 g",
+      "gia_ban": 18000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Kẹo gừng 100 g",
+      "gia_ban": 19000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Sô cô la sữa 50 g",
+      "gia_ban": 25000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Kẹo đậu phộng 150 g",
+      "gia_ban": 24000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa tiệt trùng ít đường 1 lít",
+      "gia_ban": 36000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa đặc có đường 380 g",
+      "gia_ban": 28000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa bột nguyên kem 400 g",
+      "gia_ban": 125000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Bắp ngọt đóng hộp 340 g",
+      "gia_ban": 32000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Đậu đỏ đóng hộp 400 g",
+      "gia_ban": 36000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Đậu trắng đóng hộp 400 g",
+      "gia_ban": 36000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Nấm rơm đóng hộp 400 g",
+      "gia_ban": 39000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Dứa đóng hộp 565 g",
+      "gia_ban": 42000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Vải đóng hộp 565 g",
+      "gia_ban": 50000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Sốt cà chua đóng hộp 200 g",
+      "gia_ban": 19000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Măng đóng hộp 400 g",
+      "gia_ban": 30000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Bàn chải đánh răng mềm 1 cái",
+      "gia_ban": 18000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Kem đánh răng bạc hà 180 g",
+      "gia_ban": 35000,
+      "don_vi_tinh": "tuýp"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Xà phòng tắm 90 g",
+      "gia_ban": 15000,
+      "don_vi_tinh": "bánh"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Sữa tắm 500 ml",
+      "gia_ban": 85000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Dầu gội 320 ml",
+      "gia_ban": 75000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Dầu xả 320 ml",
+      "gia_ban": 78000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Nước rửa tay 250 ml",
+      "gia_ban": 39000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Khăn giấy bỏ túi 10 gói",
+      "gia_ban": 25000,
+      "don_vi_tinh": "bánh"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Bông tẩy trang 100 miếng",
+      "gia_ban": 35000,
+      "don_vi_tinh": "bánh"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Tăm bông 100 que",
+      "gia_ban": 21000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Dao cạo dùng một lần 3 cái",
+      "gia_ban": 30000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Lược chải tóc 1 cái",
+      "gia_ban": 22000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Khăn mặt cotton 1 cái",
+      "gia_ban": 35000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước lau sàn 1 lít",
+      "gia_ban": 42000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước lau kính 500 ml",
+      "gia_ban": 35000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước vệ sinh bếp 500 ml",
+      "gia_ban": 48000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước giặt 2 lít",
+      "gia_ban": 110000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Bột giặt 1 kg",
+      "gia_ban": 55000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước xả vải 800 ml",
+      "gia_ban": 65000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước tẩy nhà vệ sinh 500 ml",
+      "gia_ban": 38000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước rửa chén 800 ml",
+      "gia_ban": 32000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Miếng rửa chén 3 miếng",
+      "gia_ban": 18000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Giẻ lau đa năng 3 cái",
+      "gia_ban": 29000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Găng tay cao su 1 đôi",
+      "gia_ban": 28000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Giấy vệ sinh 10 cuộn",
+      "gia_ban": 65000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Khăn giấy nhà bếp 2 cuộn",
+      "gia_ban": 42000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng học tập",
+      "ten_sp": "Bút bi xanh 1 cái",
+      "gia_ban": 5000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Đồ dùng học tập",
+      "ten_sp": "Bút bi đen 1 cái",
+      "gia_ban": 5000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Đồ dùng học tập",
+      "ten_sp": "Bút chì 1 cái",
+      "gia_ban": 6000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Đồ dùng học tập",
+      "ten_sp": "Tẩy chì 1 cái",
+      "gia_ban": 8000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Đồ dùng học tập",
+      "ten_sp": "Thước nhựa 20 cm",
+      "gia_ban": 8000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Đồ dùng học tập",
+      "ten_sp": "Vở ô ly 96 trang",
+      "gia_ban": 12000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Đồ dùng học tập",
+      "ten_sp": "Vở kẻ ngang 100 trang",
+      "gia_ban": 15000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Đồ dùng học tập",
+      "ten_sp": "Bút dạ quang 1 cái",
+      "gia_ban": 12000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Đồ dùng học tập",
+      "ten_sp": "Keo khô 15 g",
+      "gia_ban": 12000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Đồ dùng học tập",
+      "ten_sp": "Kéo học sinh 1 cái",
+      "gia_ban": 19000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Đồ dùng học tập",
+      "ten_sp": "Giấy ghi chú 100 tờ",
+      "gia_ban": 15000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Đồ dùng học tập",
+      "ten_sp": "Bìa hồ sơ 1 cái",
+      "gia_ban": 8000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Đồ dùng học tập",
+      "ten_sp": "Băng keo trong 1 cuộn",
+      "gia_ban": 12000,
+      "don_vi_tinh": "cái"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Khăn ướt không mùi 80 miếng",
+      "gia_ban": 35000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Khăn giấy mềm 100 tờ",
+      "gia_ban": 22000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Tã dán cỡ S 20 miếng",
+      "gia_ban": 95000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Tã dán cỡ M 20 miếng",
+      "gia_ban": 105000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Tã quần cỡ L 20 miếng",
+      "gia_ban": 125000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Tã quần cỡ XL 20 miếng",
+      "gia_ban": 135000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Khăn sữa cotton 5 cái",
+      "gia_ban": 45000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Yếm vải 1 cái",
+      "gia_ban": 25000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Bình uống nước có tay cầm 200 ml",
+      "gia_ban": 65000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Cọ rửa bình 1 cái",
+      "gia_ban": 35000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Nước giặt đồ em bé 800 ml",
+      "gia_ban": 68000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Túi đựng tã 30 túi",
+      "gia_ban": 28000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Bông vệ sinh em bé 60 miếng",
+      "gia_ban": 32000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Mì sợi khô không trứng 400 g",
+      "gia_ban": 28000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Hạt nêm chay 400 g",
+      "gia_ban": 45000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Nước chấm chay 500 ml",
+      "gia_ban": 36000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Mì chay vị nấm 75 g",
+      "gia_ban": 6000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Mì chay rau củ 75 g",
+      "gia_ban": 6000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Mì ly chay 65 g",
+      "gia_ban": 12000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Mì xào chay 90 g",
+      "gia_ban": 9000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Cháo chay đậu xanh 50 g",
+      "gia_ban": 7000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Phở chay ăn liền 65 g",
+      "gia_ban": 10000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Bún chay ăn liền 70 g",
+      "gia_ban": 10000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Hủ tiếu chay ăn liền 70 g",
+      "gia_ban": 9000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Miến chay ăn liền 55 g",
+      "gia_ban": 8000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Súp bắp chay ăn liền 40 g",
+      "gia_ban": 12000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Bánh đa chay ăn liền 70 g",
+      "gia_ban": 10000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Mì chay sa tế 75 g",
+      "gia_ban": 7000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa tiệt trùng không đường 180 ml",
+      "gia_ban": 9000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa tiệt trùng có đường 180 ml",
+      "gia_ban": 9000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa cacao tiệt trùng 180 ml",
+      "gia_ban": 10000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa đậu nành tiệt trùng 200 ml",
+      "gia_ban": 8000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa hạt óc chó tiệt trùng 180 ml",
+      "gia_ban": 12000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa hạt hạnh nhân tiệt trùng 180 ml",
+      "gia_ban": 14000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa bột tách béo 400 g",
+      "gia_ban": 135000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa đặc không béo 380 g",
+      "gia_ban": 30000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa tiệt trùng vị dâu 180 ml",
+      "gia_ban": 9000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa gạo tiệt trùng 180 ml",
+      "gia_ban": 12000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Nước cốt dừa lon 400 ml",
+      "gia_ban": 32000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Đậu gà đóng hộp 400 g",
+      "gia_ban": 39000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Đậu Hà Lan đóng hộp 400 g",
+      "gia_ban": 35000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Chao chay đóng lọ 200 g",
+      "gia_ban": 26000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Mứt dâu đóng lọ 200 g",
+      "gia_ban": 45000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Đậu đen 500 g",
+      "gia_ban": 34000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Đậu đỏ 500 g",
+      "gia_ban": 38000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Đậu nành 500 g",
+      "gia_ban": 32000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Đậu trắng 500 g",
+      "gia_ban": 39000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Đậu phộng 500 g",
+      "gia_ban": 49000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Nấm mèo khô 100 g",
+      "gia_ban": 35000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Nấm hương khô 50 g",
+      "gia_ban": 39000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Nấm tuyết 50 g",
+      "gia_ban": 39000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Hạt sen khô 100 g",
+      "gia_ban": 36000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Mè đen 100 g",
+      "gia_ban": 17000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Măng khô 100 g",
+      "gia_ban": 39000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Bột báng 100 g",
+      "gia_ban": 8000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Hạt é 100 g",
+      "gia_ban": 19000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Cà phê rang xay 250 g",
+      "gia_ban": 65000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Cà phê hòa tan đen 100 g",
+      "gia_ban": 65000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Cà phê sữa hòa tan 200 g",
+      "gia_ban": 55000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Trà xanh khô 100 g",
+      "gia_ban": 32000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Trà lài khô 100 g",
+      "gia_ban": 36000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Trà ô long 100 g",
+      "gia_ban": 65000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Trà gừng túi lọc 40 g",
+      "gia_ban": 35000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Trà hoa cúc túi lọc 40 g",
+      "gia_ban": 45000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Trà bạc hà túi lọc 40 g",
+      "gia_ban": 39000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Trà atisô túi lọc 40 g",
+      "gia_ban": 39000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Bột cacao 200 g",
+      "gia_ban": 65000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Bột ngũ cốc pha uống 400 g",
+      "gia_ban": 68000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Bột matcha 50 g",
+      "gia_ban": 65000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Gạo thơm A An ST25+ 5 kg",
+      "gia_ban": 139000,
+      "don_vi_tinh": "túi"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Gạo ST25 Mê Gạo 5 kg",
+      "gia_ban": 159000,
+      "don_vi_tinh": "túi"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Gạo ST25 Neptune 5 kg",
+      "gia_ban": 179000,
+      "don_vi_tinh": "túi"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Gạo dẻo thơm Gạo Ơi 2 kg",
+      "gia_ban": 49000,
+      "don_vi_tinh": "túi"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Gạo ST25 hương sữa Gạo Ơi 5 kg",
+      "gia_ban": 139000,
+      "don_vi_tinh": "túi"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Gạo Nàng Thơm Meizan 5 kg",
+      "gia_ban": 129000,
+      "don_vi_tinh": "túi"
+    },
+    {
+      "danh_muc": "Thực phẩm",
+      "ten_sp": "Gạo lứt tím Vinh Hiển 1 kg",
+      "gia_ban": 48000,
+      "don_vi_tinh": "túi"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước ngọt Coca-Cola 390 ml",
+      "gia_ban": 7800,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước ngọt 7 Up vị chanh 1,5 lít",
+      "gia_ban": 21000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước ngọt Coca-Cola giảm đường 1,5 lít",
+      "gia_ban": 21000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước ngọt Coca-Cola Zero 1,5 lít",
+      "gia_ban": 21000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Đồ uống",
+      "ten_sp": "Nước ngọt Coca-Cola giảm đường 2,25 lít",
+      "gia_ban": 38000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Dầu đậu nành Simply 1 lít",
+      "gia_ban": 60000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Gia vị và dầu ăn",
+      "ten_sp": "Dầu đậu nành Simply 2 lít",
+      "gia_ban": 119000,
+      "don_vi_tinh": "can"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Mì chay Miliket 70 g",
+      "gia_ban": 5200,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Mì và đồ ăn liền",
+      "ten_sp": "Hủ tiếu chay Vifon 65 g",
+      "gia_ban": 8500,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Bánh quế Oreo Wafer Roll socola 3 gói x 18 g",
+      "gia_ban": 13700,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Bánh quy Oreo socola phủ sữa vị vani 50 g",
+      "gia_ban": 15000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Bánh quy Richy Kenju Nougat kem sữa 186 g",
+      "gia_ban": 48500,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Bánh quy Lexus kẹp kem phô mai 150 g",
+      "gia_ban": 28000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Bánh kẹo",
+      "ten_sp": "Bánh quy Oreo socola phủ sữa vị vani 500 g",
+      "gia_ban": 120000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa tươi tiệt trùng Vinamilk vị dừa 4 hộp x 180 ml",
+      "gia_ban": 33500,
+      "don_vi_tinh": "lốc"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa tươi tiệt trùng nguyên chất TH true MILK 4 hộp x 180 ml",
+      "gia_ban": 38000,
+      "don_vi_tinh": "lốc"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa tiệt trùng Đà Lạt True Milk ít đường 180 ml",
+      "gia_ban": 9500,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa tiệt trùng Đà Lạt True Milk không đường 4 hộp x 180 ml",
+      "gia_ban": 38000,
+      "don_vi_tinh": "lốc"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Đậu đỏ PMT 250 g",
+      "gia_ban": 26000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Đậu đỏ Việt San 500 g",
+      "gia_ban": 49000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Nấm đông cô khô Phương Linh 50 g",
+      "gia_ban": 42000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Đậu ngự Vietfresh 150 g",
+      "gia_ban": 27000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đậu, nấm và đồ khô",
+      "ten_sp": "Đậu gà khô Nutty 250 g",
+      "gia_ban": 44000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Nước cốt dừa Vietcoco 400 ml",
+      "gia_ban": 31500,
+      "don_vi_tinh": "lon"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Nước cốt dừa hữu cơ Vietcoco 400 ml",
+      "gia_ban": 38000,
+      "don_vi_tinh": "lon"
+    },
+    {
+      "danh_muc": "Đồ hộp",
+      "ten_sp": "Bắp ngọt Del Monte 420 g",
+      "gia_ban": 39000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Cà phê sữa đá Ông Bầu 240 g",
+      "gia_ban": 56000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Cà phê muối Ông Bầu 220 g",
+      "gia_ban": 62000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Cà phê sữa G7 3in1 800 g",
+      "gia_ban": 169000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Cà phê sữa Nescafé 3in1 736 g",
+      "gia_ban": 163000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Cà phê MacCoffee Café Phố Gold 3in1 290 g",
+      "gia_ban": 78000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Cà phê sữa Good Morning 3in1 480 g",
+      "gia_ban": 52000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Cà phê MacCoffee Café Phố nhà làm 280 g",
+      "gia_ban": 70000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Trà đen Lipton nhãn vàng 50 g",
+      "gia_ban": 41500,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Trà chanh mật ong Lipton Ice Tea 16 gói x 12 g",
+      "gia_ban": 42000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Trà chanh Nestea 195 g",
+      "gia_ban": 40000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Trà lài Phúc Long túi lọc 50 g",
+      "gia_ban": 40000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Trà sữa trân châu Hillway 260 g",
+      "gia_ban": 59000,
+      "don_vi_tinh": "hộp"
+    },
+    {
+      "danh_muc": "Trà và cà phê",
+      "ten_sp": "Bột matcha Cozy Barista 100 g",
+      "gia_ban": 114000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước rửa chén Sunlight chanh 2,9 lít",
+      "gia_ban": 82000,
+      "don_vi_tinh": "túi"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước rửa chén Sunlight lô hội 1,9 lít",
+      "gia_ban": 75000,
+      "don_vi_tinh": "túi"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước rửa chén Sunlight matcha 1,9 lít",
+      "gia_ban": 75000,
+      "don_vi_tinh": "túi"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước rửa chén Surf chanh sả 3 lít",
+      "gia_ban": 73000,
+      "don_vi_tinh": "túi"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước giặt Ariel hương sen nhài 3,05 kg",
+      "gia_ban": 239000,
+      "don_vi_tinh": "túi"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước giặt OMO Matic tinh dầu thơm 2,1 kg",
+      "gia_ban": 115000,
+      "don_vi_tinh": "túi"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước giặt Surf hương nước hoa say đắm 3,1 kg",
+      "gia_ban": 105000,
+      "don_vi_tinh": "túi"
+    },
+    {
+      "danh_muc": "Vệ sinh nhà cửa",
+      "ten_sp": "Nước rửa chén POWER100 chanh 750 g",
+      "gia_ban": 25000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Sữa tắm Hazeline yến mạch dâu tằm 800 g",
+      "gia_ban": 117000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Sữa tắm Hazeline matcha lựu đỏ 800 g",
+      "gia_ban": 117000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Sữa tắm Lifebuoy matcha khổ qua 784 ml",
+      "gia_ban": 229000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Dầu gội xả Palmolive dưỡng ẩm 180 ml",
+      "gia_ban": 45000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Nước rửa tay Puri lavender 500 ml",
+      "gia_ban": 50000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Kem đánh răng Colgate than tre bạc hà 180 g",
+      "gia_ban": 67500,
+      "don_vi_tinh": "tuýp"
+    },
+    {
+      "danh_muc": "Chăm sóc cá nhân",
+      "ten_sp": "Kem đánh răng P/S thảo dược 150 g",
+      "gia_ban": 68500,
+      "don_vi_tinh": "tuýp"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Tã quần Huggies Jumbo M 42 miếng",
+      "gia_ban": 170000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Tã quần Huggies Jumbo L 36 miếng",
+      "gia_ban": 170000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Tã quần Huggies Jumbo XL 32 miếng",
+      "gia_ban": 170000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Tã quần Huggies Jumbo XXL 28 miếng",
+      "gia_ban": 170000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Đồ dùng em bé",
+      "ten_sp": "Tã quần Babylove XXL 48 miếng",
+      "gia_ban": 199000,
+      "don_vi_tinh": "gói"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa chua TH True Yogurt có đường 4 hộp x 100 g",
+      "gia_ban": 30500,
+      "don_vi_tinh": "lốc"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa chua TH True Yogurt ít đường 4 hộp x 100 g",
+      "gia_ban": 30500,
+      "don_vi_tinh": "lốc"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa chua TH True Yogurt nha đam 4 hộp x 100 g",
+      "gia_ban": 35500,
+      "don_vi_tinh": "lốc"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa chua Vinamilk Happy Star có đường 4 hộp x 100 g",
+      "gia_ban": 28500,
+      "don_vi_tinh": "lốc"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa chua Vinamilk không đường 4 hộp x 100 g",
+      "gia_ban": 27000,
+      "don_vi_tinh": "lốc"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa chua Vinamilk ít đường 4 hộp x 100 g",
+      "gia_ban": 27000,
+      "don_vi_tinh": "lốc"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa chua Vinamilk có đường 4 hộp x 100 g",
+      "gia_ban": 27000,
+      "don_vi_tinh": "lốc"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa chua nếp cẩm Sài Gòn Milk 2 hũ x 120 g",
+      "gia_ban": 28500,
+      "don_vi_tinh": "lốc"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa chua Lothamilk có đường 4 hộp x 95 g",
+      "gia_ban": 27500,
+      "don_vi_tinh": "lốc"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa chua uống Probi Vinamilk vị dưa gang 65 ml",
+      "gia_ban": 7000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa chua uống Probi Vinamilk vị việt quất 65 ml",
+      "gia_ban": 7000,
+      "don_vi_tinh": "chai"
+    },
+    {
+      "danh_muc": "Sữa và sản phẩm từ sữa",
+      "ten_sp": "Sữa chua uống Probi Vinamilk vị dứa 65 ml",
+      "gia_ban": 7000,
+      "don_vi_tinh": "chai"
+    }
+  ]
+}

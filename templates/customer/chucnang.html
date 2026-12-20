@@ -1,0 +1,130 @@
+{% extends 'customer/base.html' %}
+{% macro money(x) %}{{ '{:,.0f}'.format(x).replace(',', '.') }} đ{% endmacro %}
+{% block title %}{{ 'Hôm nay mua gì?' if mode=='buy' else 'TSA Wrapped' }} · TSA{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/chucnang.css?v=8"><script defer src="/static/chucnang.js?v=8"></script>{% endblock %}
+{% block body %}
+<div class="q">
+{% if mode=='buy' %}
+<header class="qhead"><div><small>TẠP HÓA TSA &nbsp; / &nbsp; GIỎ HÀNG THEO NGÂN SÁCH</small>
+<h1>Hôm nay mua gì?</h1><p>Chọn số người và số tiền. Tự đổi từng món mà vẫn trong ngân sách.</p></div>
+<img src="/static/img/storefront-hero.png" alt=""></header>
+<form class="qfilter" id="planner" action="/khach/hom-nay-mua-gi#results">
+<div class="qinputs">
+<div><label for="amount">Ngân sách (đ)</label>
+<input id="amount" inputmode="numeric" autocomplete="off" maxlength="15" required value="{{ '{:,}'.format(budget).replace(',','.') }}"><input name="budget" type="hidden" value="{{ budget }}"></div>
+<div><label for="people">Số người</label><div class="step"><button type="button" data-step="-1" aria-label="Bớt người">−</button><input id="people" name="people" type="number" min="1" max="100" required value="{{ people }}"><button type="button" data-step="1" aria-label="Thêm người">+</button></div></div>
+</div>
+<div class="chips">{% for b in [50000,100000,200000,500000] %}<button type="button" data-money="{{ b }}">{{ money(b) }}</button>{% endfor %}</div>
+<div class="browse">
+<div class="searchline">
+<label for="needsearch">Chọn nhu cầu</label>
+<input type="search" id="needsearch" placeholder="Tìm nhanh, ví dụ: ôn thi, phòng trọ, giặt giũ…" autocomplete="off">
+</div>
+<input type="hidden" name="kind" id="need" value="{{ kind }}">
+<script type="application/json" id="prices">{{ prices|tojson }}</script>
+<p id="availability" class="fine" role="status"></p>
+<div id="families" role="group" aria-label="Nhóm nhu cầu">
+<button type="button" data-group="tat-ca">Tất cả</button>
+{% for name,options in groups.items() %}<button type="button" data-group="nhom-{{ options|first }}">{{ name }}</button>{% endfor %}
+</div>
+<div id="needs" role="group" aria-label="Nhu cầu cụ thể">
+{% for name,options in groups.items() %}{% for code,label in options.items() %}
+<button type="button" data-kind="{{ code }}" data-parent="nhom-{{ options|first }}">{{ label }}</button>
+{% endfor %}{% endfor %}
+</div>
+<div role="status" id="matchnote"></div>
+<p class="fine">Đồ dùng chung tính một bộ cho cả nhóm. Đồ cá nhân và khẩu phần tính theo số người.</p>
+</div>
+<button class="solid find">Tìm giỏ phù hợp →</button></form>
+<div id="pending" hidden role="status">Bạn vừa đổi điều kiện. Bấm “Tìm giỏ phù hợp” để tính lại.</div>
+<div id="results">
+{% if not error and (fallback or not offers) %}
+<section class="qnotice">
+{% if low %}<h2>{{ kinds.get(kind) }} cần ít nhất {{ money(low) }}</h2><p>Còn thiếu {{ money(low-budget) }} cho {{ people }} người.</p>
+{% elif not stock_count %}<h2>Chưa có sản phẩm còn hàng để gợi ý</h2>
+{% else %}<h2>Chưa đủ hàng cho “{{ kinds.get(kind) }}”</h2>
+{% if missing %}<p>Để làm món {{ missing[0] }}, còn thiếu {{ missing[1]|join(' và ') }} đủ lượng và đúng quy cách.</p>{% endif %}
+<p>Kho hiện có {{ stock_count }} sản phẩm còn hàng và có giá bán.{% if not prices %} Chưa ghép được giỏ nào cho {{ people }} người.{% elif not fallback %} Giỏ rẻ nhất trong các nhu cầu khác là {{ money(prices['tat-ca']) }}.{% endif %}</p>{% endif %}
+{% if fallback %}<a href="?budget={{ budget }}&amp;people={{ people }}&amp;kind=tat-ca#results">Xem tất cả giỏ trong ngân sách →</a>{% else %}<a href="/khach/san-pham">Xem sản phẩm →</a>{% endif %}
+</section>
+{% endif %}
+{% if offers %}
+<script id="ideas" type="application/json">{{ dict(offers=offers,extras=extras,budget=budget,people=people)|tojson }}</script>
+<div class="layout">
+<section><div class="between"><h2>{{ offers|length }} giỏ {{ "thay thế" if fallback else "gợi ý" }}</h2><button id="shuffle" type="button" class="link" {% if offers|length<2 %}hidden{% endif %}>↻ Chọn ngẫu nhiên</button></div>
+<p>{{ "Nhu cầu khác" if fallback else kinds.get(kind) }} · {{ people }} người</p>
+<div id="ideaslist">{% for o in offers %}
+<button class="idea" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+<span class="num">{{ '%02d'|format(loop.index) }}</span><span><small>{{ o.category }}{% if loop.first and not fallback %} · Giá thấp nhất{% endif %}</small><b>{{ o.title }}</b><span>{{ o.lines|length }} loại · {{ money(o.total) }}</span></span><i>›</i>
+</button>{% endfor %}</div></section>
+<article class="receipt" id="receipt">
+<div class="between"><small>GIỎ CỦA BẠN</small><button type="button" id="reset" class="link">Đặt lại</button></div>
+<h2 id="choice"></h2><p id="tip"></p>
+<div id="lines"></div>
+<div class="balance" aria-live="polite"><div class="between"><b id="sum"></b><span id="left"></span></div><progress id="meter" max="{{ budget }}" value="0"></progress><div class="between"><span id="average"></span><span id="percent"></span></div></div>
+<details id="more"><summary>Mua thêm cùng nhu cầu</summary><div id="options"></div></details>
+{% if customer %}<button class="solid wide qadd" id="add">Thêm cả giỏ</button>{% else %}<a class="solid wide" href="/dang-nhap">Đăng nhập để mua →</a>{% endif %}
+<div role="status" id="message"></div>
+<p class="fine">Chỉ tính phần mua thêm, theo nguyên gói. Chưa gồm giỏ cũ, ưu đãi và phí giao hàng.</p>
+</article></div>
+<noscript>Hãy bật JavaScript để tùy chỉnh giỏ.</noscript>
+{% elif error %}<h2>{{ error }}</h2>
+{% endif %}</div>
+{% else %}
+<div class="wraphead"><div><small>TẠP HÓA TSA &nbsp; / &nbsp; NHẬT KÝ MUA SẮM</small><h1>TSA Wrapped</h1></div>
+{% if customer %}<form method="post" class="period"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>Thời gian<select name="month">{% for m in months %}<option value="{{ m }}" {% if m==month %}selected{% endif %}>Tháng {{ m }}</option>{% endfor %}</select></label>
+<label>Năm<input type="number" min="2000" max="9999" name="year" value="{{ year }}" required></label><button class="solid">Xem tổng kết</button></form>{% endif %}</div>
+{% if not result %}
+<section class="cover"><small>TSA &nbsp; ✦ &nbsp; WRAPPED</small><h2>Tháng này,<br>bạn có món ruột nào?</h2>
+{% if customer %}<p>Chọn tháng 1, 6 hoặc 12 và năm rồi bấm “Xem tổng kết”. TSA sẽ tổng hợp lịch sử của bạn cho lần xem này.</p>
+{% else %}<p>Nhìn lại những món quen, khoản tiết kiệm và danh hiệu của riêng bạn.</p><a class="solid" href="/dang-nhap">Đăng nhập để xem →</a>{% endif %}</section>
+{% else %}
+{% set period='Tháng ' ~ month ~ ' / ' ~ year %}
+{% if not result.n %}<section class="cover"><small>{{ period }}</small><h2>Chờ giỏ hàng đầu tiên</h2><p>Kỳ này chưa có đơn đã hoàn tất và thanh toán thành công. Đơn hủy và đơn trả toàn bộ được bỏ qua.</p><a class="solid" href="/khach/hom-nay-mua-gi">Khám phá gợi ý →</a></section>
+{% else %}
+{% set delta=result.spent-previous.spent %}
+<div class="storygrid">
+<section class="story" id="story" tabindex="0" aria-label="Tổng kết mua sắm, dùng phím trái và phải để chuyển trang">
+<div id="track">{% for i in range(7) %}<i></i>{% endfor %}</div>
+<audio id="soundtrack" preload="none" src="/static/tsa-wrapped.mp3"></audio>
+<div class="between"><strong>{{ period }}</strong><button id="music" aria-pressed="true" title="Tắt nhạc khi tự phát">♫ Nhạc bật</button><button id="expand">Toàn màn hình</button><button id="pause">Tự phát</button></div>
+<svg aria-hidden="true" class="art" width="116" height="116" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <g><path d="M12 38H88L78 80H22Z M30 38L44 16 M70 38L56 16 M36 51L39 67 M50 51V67 M64 51L61 67"/></g>
+ <g><path d="M23 12H77V89L68 82L59 89L50 82L41 89L32 82L23 89Z M35 29H65 M35 42H56 M40 61L47 68L63 52"/></g>
+ <g><path d="M12 81H88 M22 67V42H35V67Z M44 67V28H57V67Z M66 67V14H79V67Z"/></g>
+ <g><path d="M12 35L34 13H63L90 40L43 87L12 56Z M35 57L63 29"/><circle cx="39" cy="35" r="5"/><circle cx="60" cy="55" r="5"/></g>
+ <g><path d="M12 24L32 39L50 13L68 39L88 24L78 70H22Z M25 82H75"/></g>
+ <g><path d="M16 85L62 39 M30 70Q3 20 84 13Q85 89 30 70 M45 56V39 M45 56H63"/></g>
+ <g><path d="M25 14H75V35Q75 59 50 63Q25 59 25 35Z M25 22H10Q10 52 28 46 M75 22H90Q90 52 72 46 M50 63V80 M32 83H68"/></g>
+</svg>
+<div class="slidebody" aria-live="polite">
+<div class="qslide"><small>01 / CÂU CHUYỆN CỦA BẠN</small><h2>Chiếc giỏ<br>biết kể chuyện.</h2><p>Bạn đã chọn {{ result.distinct }} loại sản phẩm. Cùng xem món nào xuất hiện nhiều nhất nhé!</p></div>
+<div class="qslide" hidden><small>02 / NHỮNG LẦN MUA SẮM</small><h2>{{ result.n }} đơn</h2><p>Gồm đơn tại quầy và trực tuyến đã hoàn tất, thanh toán thành công và còn hàng giữ lại.</p></div>
+<div class="qslide" hidden><small>03 / CHI TIÊU TRONG KỲ</small><h2>{{ money(result.spent) }}</h2><p>{% if previous.n %}{{ 'Tăng' if delta>0 else 'Giảm' if delta<0 else 'Không đổi' }} {% if delta %}{{ money(delta|abs) }}{% endif %} so với tháng liền trước ({{ money(previous.spent) }}).{% else %}Chưa có đơn hợp lệ ở kỳ trước để so sánh.{% endif %}</p>
+{% if previous.n and (result.spent or previous.spent) %}
+{% set maximum=[result.spent,previous.spent]|max %}
+<div class="compare">Kỳ trước <meter min="0" max="{{ maximum }}" value="{{ previous.spent }}"></meter> Kỳ này <meter min="0" max="{{ maximum }}" value="{{ result.spent }}"></meter></div>{% endif %}</div>
+<div class="qslide" hidden><small>04 / KHOẢN TIẾT KIỆM</small><h2>{{ money(result.saved) }}</h2><p>Tiền giảm trên phần hàng bạn giữ lại. Các khoản hoàn được trừ vào kỳ mua ban đầu.</p>{% if result.saved %}<p class="ratio">Giảm {{ '%.1f'|format(100*result.saved/(result.saved+result.spent)) }}% so với giá gốc</p>{% endif %}</div>
+<div class="qslide" hidden><small>05 / GIỎ HÀNG QUEN</small><h2>{{ 'Món mua lại' if result.fav else 'Món đã thử' }}</h2>
+{% for item in result.top %}<div class="rank"><b>0{{ loop.index }}</b><span>{{ item.name }}</span><strong>{{ item.times }} đơn</strong></div>{% endfor %}
+{% if not result.fav %}<p>Chưa có món nào xuất hiện trong hai đơn để gọi là món ruột.</p>{% endif %}</div>
+<div class="qslide" hidden><small>06 / THỰC PHẨM GIẢI CỨU</small><h2>{{ (result.rescue|string ~ ' đơn vị') if result.rescue or not result.unknown else 'Chờ dữ liệu' }}</h2><p>Chỉ tính thực phẩm cận hạn có xác nhận và chưa trả lại. {% if result.unknown %}Một số dòng hàng chưa có thông tin.{% endif %}</p></div>
+<div class="qslide" hidden><small>07 / DANH HIỆU CỦA BẠN</small><h2>{{ result.badge }}</h2><p>{{ result.reason }}</p></div>
+</div>
+<div class="between"><button id="qprev" aria-label="Trang trước">←</button><span id="qpos"></span><button id="qnext" aria-label="Trang tiếp">→</button></div>
+</section>
+<aside class="receipt"><small>ẢNH CHIA SẺ · 9:16</small><h2>Mang danh hiệu về</h2>
+<div class="share">
+<canvas id="qpic" data-period="{{ period }}" data-badge="{{ result.badge }}" width="1080" height="1920" aria-label="Ảnh chia sẻ danh hiệu"></canvas>
+<div><b>Hiện thêm trên ảnh</b>
+{% for label,text in [('Số đơn',result.n|string ~ ' đơn hoàn tất'),('Giải cứu',result.rescue|string ~ ' đơn vị giải cứu' if result.rescue else ''),('Món yêu thích',result.fav)] %}
+{% if text %}<label><input type="checkbox" data-share="{{ text }}" autocomplete="off"> {{ label }}</label>{% endif %}{% endfor %}
+<p class="fine">Mặc định chỉ chia sẻ kỳ và danh hiệu. Ảnh luôn ẩn tên, thông tin liên hệ và số tiền.</p></div></div>
+<a class="solid wide" download="TSA-Wrapped.png" id="qsave">Tải ảnh PNG ↓</a>
+<p class="fine">Ảnh được tạo ngay trên thiết bị. Xem trước khi đăng.</p></aside></div>
+<details class="qnote" {% if result.unverified %}open{% endif %}><summary>{{ 'Số liệu tạm tính · ' if result.unverified else '' }}Cách tính tổng kết</summary>
+<p>Kỳ tính theo thời điểm hoàn tất tại Việt Nam. Mỗi đơn tính một lần. Không tính đơn hủy hoặc trả hết. {% if result.unverified or previous.unverified %}Có dòng chưa đối soát trả hàng. Chỉ trừ khoản hoàn đã ghi nhận.{% endif %} Nếu kỳ hiện tại chưa kết thúc, số liệu mới gồm các đơn đến hôm nay.</p></details>
+{% endif %}{% endif %}{% endif %}
+</div>
+{% endblock %}
