@@ -22,6 +22,7 @@ from routers.products import router as products_router
 from routers.khach_hang_khuyen_mai import router as management_router
 from routers.sales import router as sales_router
 from routers.reports import router as reports_router
+from routers.chucnang import router as chucnang_router
 from routers.customer_portal import router as customer_router
 from routers.online_orders import router as online_orders_router
 from routers.customer_feedback import router as feedback_router
@@ -48,7 +49,7 @@ templates = Jinja2Templates(directory='templates')
 # Router cua khach KHONG nam duoi /admin.
 for router in (inventory_router, products_router, imports_router,
                auth_router, sales_router, reports_router, management_router,
-               customer_router, online_orders_router, feedback_router, catalog_tools_router):
+               chucnang_router, customer_router, online_orders_router, feedback_router, catalog_tools_router):
     app.include_router(router)
 
 

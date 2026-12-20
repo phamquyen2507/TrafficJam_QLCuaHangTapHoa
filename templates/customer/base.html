@@ -39,6 +39,8 @@
     <nav class="wrap storefront-nav" aria-label="Điều hướng khách hàng">
       <a href="/khach" {% if request.url.path == '/khach' %}aria-current="page"{% endif %}>Trang chủ</a>
       <a href="/khach/san-pham" {% if request.url.path == '/khach/san-pham' %}aria-current="page"{% endif %}>Sản phẩm</a>
+      <a href="/khach/hom-nay-mua-gi" {% if request.url.path == '/khach/hom-nay-mua-gi' %}aria-current="page"{% endif %}>Hôm nay mua gì?</a>
+      <a href="/khach/wrapped" {% if request.url.path == '/khach/wrapped' %}aria-current="page"{% endif %}>Wrapped</a>
       <a href="/khach#danh-muc">Danh mục</a>
       <a href="/khach#gioi-thieu">Cách mua hàng</a>
       <a href="/khach/gop-y" {% if request.url.path == '/khach/gop-y' %}aria-current="page"{% endif %}>Góp ý</a>
