@@ -394,7 +394,20 @@ def my_orders(request: Request):
 @router.get("/khach/api/thanh-vien")
 def membership(request: Request):
     with closing(get_connection()) as c:
-        return rewards.state(c, _current_customer(request, c)["ma_kh"])
+        k = _current_customer(request, c)["ma_kh"]
+        result = rewards.state(c, k)
+        # Only the account screen needs the rank boundaries and calendar.
+        # Read-only presentation data; the existing reward rules stay unchanged.
+        if request.query_params.get("view") == "account" and result["dong_y"] and result["tham_gia"]:
+            ranks = rewards.rows(c, "SELECT ten_hang,nguong_tu_vnd,nguong_den_vnd FROM HANG ORDER BY thu_tu_hang")
+            current = next((i for i, r in enumerate(ranks) if r["ten_hang"] == result["hang"]), None)
+            result["account_display"] = {
+                "today": str(rewards.today()),
+                "rank_start": ranks[current]["nguong_tu_vnd"] if current is not None else None,
+                "next_rank": ranks[current + 1] if current is not None and current + 1 < len(ranks) else None,
+                "checkins": rewards.rows(c, "SELECT ngay_diem_danh,diem FROM DIEM_DANH WHERE ma_kh=? ORDER BY ngay_diem_danh", (k,)),
+            }
+        return result
 
 
 @router.post("/khach/api/thanh-vien/{action}")
