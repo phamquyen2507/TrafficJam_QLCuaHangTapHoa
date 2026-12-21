@@ -98,7 +98,7 @@
  </div>
  <h3 id="exchange">Đổi voucher · 10.000 điểm = 10.000đ</h3>
  <div class="member-grid">${s.mau.map((v) => `<article><b>${esc(v.ten)}</b><p>${terms(v)}</p><p>${v.so_ngay} ngày · Còn ${v.ton} · Tối đa ${v.gioi_han} mã/khách</p><button data-act="doi" data-id="${v.id}" data-version="${s.lich_su[0]?.id || 0}" ${v.ton && n >= v.diem_can_doi ? "" : "disabled"}>Đổi ${money(v.diem_can_doi)} điểm</button></article>`).join("")}</div>
- <h3>Ví voucher của tôi</h3>${s.vi.map((v) => `<p><b>${v.ma}</b> · ${v.nguon_phat === "doi_diem" ? "Đổi điểm" : "Rút thẻ"} · ${terms(v)} · HSD ${v.han} · ${{ chua_dung: "Chưa dùng", da_dung: "Đã dùng", het_han: "Hết hạn" }[v.trang_thai]}</p>`).join("") || "Bạn chưa có voucher."}
+ <h3>Ví voucher của tôi (${s.vi.length})</h3><div class="tsa-wallet-grid">${s.vi.map(v=>`<article class="tsa-voucher ${v.trang_thai==='chua_dung'?'':'tsa-voucher-inactive'}"><div class="tsa-voucher-top"><strong>${esc(label(v))}</strong><span>${esc(({chua_dung:'Chưa dùng',da_dung:'Đã dùng',het_han:'Hết hạn'})[v.trang_thai]||v.trang_thai)}</span></div><b class="tsa-voucher-code">${esc(v.ma)}</b><dl><dt>Nguồn</dt><dd>${v.nguon_phat==='doi_diem'?'Đổi điểm':'Rút thẻ'}</dd><dt>Đơn tối thiểu</dt><dd>${v.don_toi_thieu_vnd?money(v.don_toi_thieu_vnd)+'đ':'Không yêu cầu'}</dd><dt>Giảm tối đa</dt><dd>${v.giam_toi_da_vnd?money(v.giam_toi_da_vnd)+'đ':'Không quy định'}</dd><dt>Điều kiện</dt><dd>${v.ap_dung_cung_khuyen_mai_dot?'Kèm quà':'Không kèm quà'}</dd><dt>Hạn sử dụng</dt><dd>${esc(v.han)}</dd></dl></article>`).join('') || '<p>Bạn chưa có voucher.</p>'}</div>
  <details><summary>Lịch sử điểm</summary>${s.lich_su.map((l) => `<p>${esc(l.luc)} UTC · ${esc(l.nguon)} · ${money(l.cong - l.tru)} điểm</p>`).join("")}</details>
 `;
   }

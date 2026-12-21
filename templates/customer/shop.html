@@ -1,14 +1,24 @@
 {% extends 'customer/base.html' %}
 {% block title %}Mua sắm · Tạp Hóa TSA{% endblock %}
+{% block head %}
+<style>
+.tsa-cart-view { grid-template-columns: minmax(0,1fr); }
+.tsa-cart-view > #gio-hang { display:none; }
+.tsa-cart-view:has(> #gio-hang:target) > .tsa-catalog-panel { display:none; }
+.tsa-cart-view > #gio-hang:target { display:block; width:100%; max-width:780px; margin-inline:auto; box-sizing:border-box; scroll-margin-top:160px; }
+.tsa-back-shopping { display:inline-block; margin-bottom:18px; font-weight:600; color:var(--accent-dark); }
+</style>
+{% endblock %}
 {% block body %}
 
 
-<section class="shop-grid" aria-label="Mua sắm và đặt hàng">
-  <div class="card panel">
+<section class="shop-grid tsa-cart-view" aria-label="Mua sắm và đặt hàng">
+  <div class="card panel tsa-catalog-panel" id="san-pham">
     <div class="section-head">
       <div><p class="section-kicker">DANH SÁCH MẶT HÀNG</p><h2>Sản phẩm đang bán</h2></div>
       <span id="product-count" class="muted"></span>
     </div>
+    <nav class="tsa-category-list" aria-label="Danh mục sản phẩm"><a href="/khach/san-pham" {% if not selected_category %}aria-current="true"{% endif %}>Tất cả</a>{% for c in categories %}<a href="/khach/san-pham?ma_danh_muc={{ c.ma_danh_muc }}" {% if selected_category == c.ma_danh_muc %}aria-current="true"{% endif %}>{{ c.ten_danh_muc }}</a>{% endfor %}</nav>
     <form id="catalog-filters" class="catalog-filters">
       <div class="catalog-filter-search">
         <label for="customer-search" class="sr-only">Tìm sản phẩm</label>
@@ -55,6 +65,7 @@
   </div>
 
   <aside class="card panel checkout-box" id="gio-hang">
+    <a class="tsa-back-shopping" href="#san-pham">← Tiếp tục mua sắm</a>
     <p class="section-kicker">ĐƠN HÀNG CỦA BẠN</p>
     <h2>Giỏ hàng <span id="cart-count" class="count">0</span></h2>
     <p id="cart-update-note" class="muted small" role="status" hidden></p>
