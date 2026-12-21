@@ -52,6 +52,8 @@ def wrapped(request:Request,year:int=Form(...),month:int=Form(...),csrf_token:st
     period=f'{year}-{month:02}'
     with closing(get_connection()) as db:
         user=_current_customer(request,db)
+        if not db.execute('SELECT 1 FROM KHACH_HANG WHERE ma_kh=? AND dong_y_chinh_sach=1',(user['ma_kh'],)).fetchone():
+            raise HTTPException(403,'Vui lòng đồng ý chính sách quyền riêng tư trước.')
         db.execute('BEGIN')
         y,m=(year-1,12) if month==1 else (year,month-1)
         prev=f'{y}-{m:02}'

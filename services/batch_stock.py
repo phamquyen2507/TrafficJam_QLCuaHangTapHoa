@@ -32,15 +32,29 @@ def ensure(conn, sp):
     elif total != batch:
         raise ValueError(f'Tồn tổng và tồn theo lô không khớp (SP {sp}: {total}/{batch}). Cần kiểm tra dữ liệu.')
 
-def available(conn, sp):
+def available(conn, sp, *, exclude_order=None, exclude_group=None):
     total = physical_stock(conn, sp)
     required = conn.execute('SELECT yeu_cau_hsd FROM SAN_PHAM WHERE ma_sp=?',(sp,)).fetchone()[0]
     rows = conn.execute("""SELECT l.so_luong_ton,l.han_su_dung,
        COALESCE((SELECT SUM(h.so_luong) FROM HUY_HANG h WHERE h.ma_lo=l.ma_lo AND h.trang_thai='cho_huy'),0)
        FROM LO_HANG l WHERE l.ma_sp=?""",(sp,)).fetchall()
-    if not rows: return 0 if required else total
-    if sum(r[0] for r in rows)!=total: return 0
-    return sum(max(0,q-hold) for q,expiry,hold in rows if (expiry and expiry>=today().isoformat()) or (not expiry and not required))
+    if not rows:
+        sellable = 0 if required else total
+    elif sum(r[0] for r in rows)!=total:
+        return 0
+    else:
+        sellable = sum(max(0,q-hold) for q,expiry,hold in rows if (expiry and expiry>=today().isoformat()) or (not expiry and not required))
+    # Reserve only pending online orders (confirmed orders have already been deducted).
+    pending = conn.execute("""SELECT COALESCE(SUM(c.so_luong),0)
+      FROM CT_DON_HANG c JOIN DON_HANG d USING(ma_don_hang)
+      WHERE c.ma_sp=? AND d.loai_don='online' AND d.trang_thai='cho_xac_nhan'
+      AND d.ma_don_hang<>COALESCE(?,-1)""",(sp,exclude_order)).fetchone()[0]
+    # New groups reserve the target quantity; legacy records lack a committed price.
+    groups = conn.execute("""SELECT COALESCE(SUM(so_thanh_vien_toi_thieu),0)
+      FROM NHOM_MUA_CHUNG WHERE ma_sp=? AND trang_thai='dang_mo' AND gia_chot IS NOT NULL
+      AND julianday(han_tham_gia)>julianday('now') AND ma_nhom<>COALESCE(?,-1)""",
+      (sp,exclude_group)).fetchone()[0]
+    return max(0,sellable-pending-groups)
 
 def change(conn, lot, delta, reason, ref, employee=None):
     row = conn.execute('SELECT ma_sp,so_luong_ton FROM LO_HANG WHERE ma_lo=?',(lot,)).fetchone()
@@ -54,9 +68,15 @@ def change(conn, lot, delta, reason, ref, employee=None):
     conn.execute('INSERT INTO LICH_SU_DIEU_CHINH(ma_lo,ma_nv,truoc,sau,ly_do,tham_chieu) VALUES(?,?,?,?,?,?)',(lot,employee,before,after,reason,ref))
 
 def receive(conn, sp, quantity, receipt):
+    if type(quantity) is not int or quantity <= 0:
+        raise ValueError('Số lượng nhập phải là số nguyên dương.')
+    if conn.execute("SELECT 1 FROM LO_HANG WHERE ma_sp=? AND ma_phieu_nhap=?", (sp,receipt)).fetchone():
+        raise ValueError('Phiếu đã nhập lô này.')
     ensure(conn,sp)
     nsx, hsd = conn.execute('SELECT ngay_san_xuat,han_su_dung FROM CT_PHIEU_NHAP WHERE ma_phieu_nhap=? AND ma_sp=?',(receipt,sp)).fetchone()
     required = conn.execute('SELECT yeu_cau_hsd FROM SAN_PHAM WHERE ma_sp=?',(sp,)).fetchone()[0]
+    if nsx and nsx > today().isoformat(): raise ValueError('Ngày sản xuất không được ở tương lai.')
+    if nsx and hsd and nsx > hsd: raise ValueError('Ngày sản xuất sau hạn sử dụng.')
     if required and not hsd: raise ValueError('Sản phẩm yêu cầu hạn sử dụng.')
     if hsd and hsd<today().isoformat(): raise ValueError('Không xác nhận nhập lô đã hết hạn.')
     lot=conn.execute('INSERT INTO LO_HANG(ma_sp,ma_phieu_nhap,ngay_san_xuat,han_su_dung,so_luong_ton) VALUES(?,?,?,?,0)',(sp,receipt,nsx,hsd)).lastrowid
@@ -69,7 +89,7 @@ def allocate(conn, sp, qty, order, employee=None):
     if employee is None:
         employee = conn.execute('SELECT ma_nv FROM DON_HANG WHERE ma_don_hang=?',(order,)).fetchone()[0]
     ensure(conn,sp)
-    if available(conn,sp)<qty: raise ValueError(f'Khong du hang: sản phẩm {sp} không đủ tồn có thể bán.')
+    if available(conn,sp,exclude_order=order)<qty: raise ValueError(f'Khong du hang: sản phẩm {sp} không đủ tồn có thể bán.')
     if conn.execute('SELECT 1 FROM XUAT_LO x JOIN LO_HANG l USING(ma_lo) WHERE x.ma_don=? AND l.ma_sp=?',(order,sp)).fetchone():
         raise ValueError('Đơn đã được xuất lô.')
     required=conn.execute('SELECT yeu_cau_hsd FROM SAN_PHAM WHERE ma_sp=?',(sp,)).fetchone()[0]
@@ -83,6 +103,7 @@ def allocate(conn, sp, qty, order, employee=None):
             conn.execute('INSERT INTO XUAT_LO(ma_don,ma_lo,so_luong) VALUES(?,?,?)',(order,lot,take))
             qty-=take
         if not qty: break
+    if qty: raise ValueError("Không đủ tồn lô để xuất.")
 
 def restore(conn,sp,qty,order,employee=None):
     if type(qty) is not int or qty <= 0:
@@ -93,6 +114,7 @@ def restore(conn,sp,qty,order,employee=None):
         # Đơn đã xuất trước khi nâng cấp: không biết lô gốc.
         lot=conn.execute("INSERT INTO LO_HANG(ma_sp,nguon,so_luong_ton) VALUES(?,'hoan_cu',0)",(sp,)).lastrowid
         change(conn,lot,qty,'Hoàn đơn cũ (không rõ lô)',f'ĐH{order}',employee)
+        conn.execute('INSERT INTO XUAT_LO(ma_don,ma_lo,so_luong,da_hoan) VALUES(?,?,?,1)',(order,lot,qty))
         return
     if sum(r[1] for r in rows)!=qty or any(r[2] for r in rows): raise ValueError('Phân bổ lô không hợp lệ hoặc đã hoàn.')
     for lot,q,_ in rows:

@@ -1,19 +1,23 @@
+import sqlite3
 from contextlib import closing
 from pathlib import Path
-import sqlite3
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.templating import Jinja2Templates
 from fastapi.responses import JSONResponse
-from services.tra_khach_tai_quay import TuKhoa, tra_khach_tai_quay
+from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
 from database import get_connection
 from services.dang_nhap import check_permission, get_current_employee_id
 from services.sales_service import (
-    get_pos_products, calculate_cart, checkout,
-    list_invoices, get_invoice_detail, get_sales_summary
+    calculate_cart,
+    checkout,
+    get_invoice_detail,
+    get_pos_products,
+    get_sales_summary,
+    list_invoices,
 )
+from services.tra_khach_tai_quay import TuKhoa, tra_khach_tai_quay
 
 ROOT = Path(__file__).resolve().parents[1]
 templates = Jinja2Templates(directory=str(ROOT / "templates"))
@@ -26,12 +30,13 @@ class CartLine(BaseModel):
 
 
 class CartInput(BaseModel):
+    voucher: str | None = Field(None, max_length=64)
+    ma_kh: int | None = Field(default=None, gt=0)
     items: list[CartLine]
     ma_km: int | None = Field(default=None, gt=0)
 
 
 class CheckoutInput(CartInput):
-    ma_kh: int | None = Field(default=None, gt=0)
     tien_khach_dua: int | None = Field(default=None, ge=0)
     phuong_thuc: str = "tien_mat"
 
@@ -70,16 +75,18 @@ def api_customers(request: Request, form: TuKhoa):
     with closing(get_connection()) as conn:
         _permission(request, conn, "KHACH_HANG_XEM")
         return JSONResponse(
-            tra_khach_tai_quay(conn, form.keyword),
-            headers={"Cache-Control": "no-store"}
+            tra_khach_tai_quay(conn, form.keyword), headers={"Cache-Control": "no-store"}
         )
+
 
 @router.post("/api/sales/cart/preview")
 def api_cart_preview(request: Request, form: CartInput):
     with closing(get_connection()) as conn:
         _permission(request, conn, "HOA_DON_LAP")
         try:
-            return calculate_cart(conn, [item.model_dump() for item in form.items], form.ma_km)
+            return calculate_cart(
+                conn, [item.model_dump() for item in form.items], form.ma_km, form.ma_kh, form.voucher
+            )
         except (ValueError, LookupError) as exc:
             raise HTTPException(400, str(exc)) from exc
 
@@ -98,6 +105,7 @@ def api_checkout(request: Request, form: CheckoutInput):
                 ma_nv=ma_nv,
                 ma_kh=form.ma_kh,
                 ma_km=form.ma_km,
+                voucher=form.voucher,
                 tien_khach_dua=form.tien_khach_dua,
                 phuong_thuc=form.phuong_thuc,
             )
@@ -115,7 +123,9 @@ def api_checkout(request: Request, form: CheckoutInput):
 
 
 @router.get("/api/invoices")
-def api_invoices(request: Request, tu_ngay: str | None = None, den_ngay: str | None = None, keyword: str = ""):
+def api_invoices(
+    request: Request, tu_ngay: str | None = None, den_ngay: str | None = None, keyword: str = ""
+):
     with closing(get_connection()) as conn:
         _permission(request, conn, "HOA_DON_LAP")
         return list_invoices(conn, tu_ngay, den_ngay, keyword)

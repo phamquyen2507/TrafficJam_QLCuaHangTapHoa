@@ -1,0 +1,105 @@
+    @keyframes incenseRise {
+      0% { transform: translateY(0) translateX(0) scale(0.85); opacity: 0; }
+      20% { opacity: 0.42; }
+      55% { transform: translateY(-48px) translateX(12px) scale(1.25); opacity: 0.3; }
+      85% { transform: translateY(-92px) translateX(-10px) scale(1.55); opacity: 0.12; }
+      100% { transform: translateY(-120px) translateX(6px) scale(1.8); opacity: 0; }
+    }
+    .incense-smoke {
+      animation: incenseRise 6.2s ease-in-out infinite;
+    }
+    .incense-delay-1 { animation-delay: 1.5s; }
+    .incense-delay-2 { animation-delay: 3.1s; }
+    .incense-delay-3 { animation-delay: 4.6s; }
+
+    /* Hiệu ứng đèn lồng / cờ hội đung đưa nhẹ */
+    @keyframes lanternSway {
+      0%, 100% { transform: rotate(-2.4deg); }
+      50% { transform: rotate(2.4deg); }
+    }
+    .sway-slow {
+      animation: lanternSway 4.2s ease-in-out infinite;
+    }
+
+    /* Hạt sáng vàng lấp lánh nhẹ */
+    @keyframes sparkleFloat {
+      0%, 100% { opacity: 0.15; transform: translateY(0) scale(0.8); }
+      50% { opacity: 0.85; transform: translateY(-12px) scale(1.2); }
+    }
+    .sparkle {
+      animation: sparkleFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Hiệu ứng lắc ống xăm vật lý */
+    @keyframes shakeCupPhys {
+      0% { transform: rotate(0deg) translate(0, 0); }
+      10% { transform: rotate(-12deg) translate(-8px, 3px); }
+      20% { transform: rotate(11deg) translate(8px, -5px); }
+      30% { transform: rotate(-10deg) translate(-6px, 4px); }
+      40% { transform: rotate(9deg) translate(6px, -3px); }
+      50% { transform: rotate(-11deg) translate(-5px, 4px); }
+      60% { transform: rotate(10deg) translate(5px, -3px); }
+      70% { transform: rotate(-7deg) translate(-4px, 2px); }
+      80% { transform: rotate(7deg) translate(4px, -2px); }
+      90% { transform: rotate(-3deg) translate(-2px, 1px); }
+      100% { transform: rotate(0deg) translate(0, 0); }
+    }
+    .shaking-cup {
+      animation: shakeCupPhys 0.52s ease-in-out infinite;
+    }
+
+    /* Hiệu ứng thanh quẻ bắn lên từ ống */
+    @keyframes stickLaunch {
+      0% { transform: translateY(18px) scale(0.92) rotate(0deg); opacity: 0; }
+      20% { opacity: 1; }
+      60% { transform: translateY(-118px) scale(1.12) rotate(-4deg); opacity: 1; filter: drop-shadow(0 0 22px rgba(255,209,102,0.95)); }
+      85% { transform: translateY(-136px) scale(1.18) rotate(2deg); opacity: 1; }
+      100% { transform: translateY(-148px) scale(1.22) rotate(0deg); opacity: 0; }
+    }
+    .stick-launch {
+      animation: stickLaunch 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Hiệu ứng mở giấy sớ kết quả */
+    @keyframes scrollOpen {
+      0% { transform: scale(0.88) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .scroll-open {
+      animation: scrollOpen 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Kết cấu giấy sớ cổ */
+    .scroll-paper {
+      background-color: #FCF6E8;
+      background-image:
+        radial-gradient(rgba(158, 27, 30, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(212, 162, 76, 0.07) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+.xx{max-width:1080px;margin:18px auto 36px;color:#39261e}
+.xx header,.xx-bar,.xx-bar div,.xx form{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.xx h1{font:800 clamp(28px,4vw,42px)/1.3 "Segoe UI",Arial,sans-serif;margin:4px 0}
+.xx a,.xx summary{font-weight:700;color:#932320;cursor:pointer}
+.xx-bar{margin:18px 0 12px}
+.xx button,.xx-bar span{background:white;color:#4b3125;border:1px solid #e2d6c8;border-radius:40px;padding:11px 16px;font-size:14px;font-family:inherit;font-weight:700;cursor:pointer;min-height:42px}
+.xx button[aria-pressed=true],.xx form button{background:#942522;color:white;border-color:#942522}
+.xx button:focus-visible{outline:3px solid #176481;outline-offset:3px}
+.xx-bar span{cursor:default}
+.xx-stage{height:clamp(410px,58vh,540px);display:flex;position:relative;isolation:isolate;align-items:center;justify-content:space-evenly;flex-direction:column;border-radius:26px;overflow:hidden;background:#713428;box-shadow:0 10px 26px #5e361725}
+#scene,#scene svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#place{background:#33130ecd;color:#ffedae;border:1px solid #ffda84;border-radius:30px;padding:7px 18px;font-weight:bold}
+.xx #cup{padding:0;height:61%;border:none;background:none;aspect-ratio:24/29;box-shadow:none;transform-origin:50% 80%}
+#cup svg{height:100%;width:100%;filter:drop-shadow(0 14px 12px #31150691)}
+.xx #draw-card{background:linear-gradient(#be302a,#861313);font-size:19px;color:#fff8db;padding:12px 54px;border:2px solid #fada8b;box-shadow:0 4px 0 #701316,0 8px 20px #210d065e}
+.xx button:disabled{cursor:default;opacity:1}
+#draw-result{text-align:center;margin:20px auto}
+.xx details,#fortune{background-color:#fffaf0;border:1px solid #e5d4bd;border-radius:18px;padding:18px}
+#fortune{width:min(90vw,420px);text-align:center;padding:32px;color:#552216;border:4px double #d2a351;overflow-wrap:anywhere}
+#fortune::backdrop{background:#240d06aa}
+#fortune[open]{animation:scrollOpen .36s ease-out}
+#fortune h2{font:700 26px/1.4 "Segoe UI",Arial,sans-serif;color:#9c211d}
+#fortune form{margin-top:24px}
+@media(max-width:580px){.xx-bar div{width:100%;gap:4px}.xx-bar button,.xx-bar span{font-size:12px;padding:8px 4px}.xx-bar div:first-child{gap:3px;flex-wrap:nowrap}.xx-bar div:first-child button{flex:1}.xx header{gap:4px}.xx-bar{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.xx *{animation:none!important}}

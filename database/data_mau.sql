@@ -65,9 +65,9 @@ INSERT OR IGNORE INTO CT_KIEM_KHO
 (1, 2, 37, 36, 'Thiếu một gói, cần kiểm tra');
 
 INSERT OR IGNORE INTO KHUYEN_MAI
-(ma_km, ten_km, loai_giam, gia_tri_giam, ngay_bat_dau, ngay_ket_thuc) VALUES
-(1, 'Giảm giá sữa tươi', 'phan_tram', 10, '2026-11-01 00:00:00', '2026-11-30 23:59:59'),
-(2, 'Ưu đãi bánh quy', 'so_tien', 10000, '2026-11-10 00:00:00', '2026-11-25 23:59:59');
+(ma_km, ten_km, loai_giam, gia_tri_giam, ngay_bat_dau, ngay_ket_thuc, thang_dot) VALUES
+(1, 'Mua 2 tặng 1 sữa tươi', '2_tang_1', 0, '2026-12-01', '2026-12-31', 12),
+(2, 'Mua 1 tặng 1 bánh quy', '1_tang_1', 0, '2026-12-01', '2026-12-31', 12);
 
 INSERT OR IGNORE INTO SP_KHUYEN_MAI (ma_sp, ma_km) VALUES
 (1, 1),
@@ -85,3 +85,6 @@ INSERT OR IGNORE INTO CT_DON_HANG
 INSERT OR IGNORE INTO THANH_TOAN
 (ma_thanh_toan, ma_don_hang, phuong_thuc, so_tien, thoi_diem, trang_thai) VALUES
 (1, 1, 'tien_mat', 108000, '2026-11-17 11:31:00', 'thanh_cong');
+
+-- Tồn mẫu là số dư thực tế; tạo lô tồn cũ nếu chưa có lô, không sửa tồn đã có.
+INSERT INTO LO_HANG(ma_sp,nguon,so_luong_ton) SELECT t.ma_sp,'ton_cu',t.so_luong_ton FROM TON_KHO t WHERE t.so_luong_ton>0 AND NOT EXISTS(SELECT 1 FROM LO_HANG l WHERE l.ma_sp=t.ma_sp);

@@ -105,7 +105,7 @@
                             <div class="inventory-product">
                                 <span class="inventory-product-symbol" aria-hidden="true">{{ sp.ten_sp[:1] | upper }}</span>
                                 <div class="inventory-product-copy">
-                                    <strong>{{ sp.ten_sp }}</strong>
+                                    <strong>{{ sp.ten_sp }}</strong>{% if sp.lo %}<small>Lô · Hạn dùng · Tồn<br>{{ sp.lo }}</small>{% endif %}
                                     <small>{{ sp.don_vi_tinh or 'Đơn vị' }}</small>
                                 </div>
                             </div>

@@ -16,10 +16,12 @@
       <label>Số điện thoại <input name="so_dien_thoai" type="tel" maxlength="18" required autocomplete="tel" placeholder="Số điện thoại liên hệ"></label>
       <label>Tên đăng nhập <input name="ten_dang_nhap" minlength="4" maxlength="30" required pattern="[A-Za-z][A-Za-z0-9_]{3,29}" autocomplete="username" placeholder="Ví dụ: quyen_2507" title="4–30 ký tự, bắt đầu bằng chữ; chỉ gồm chữ không dấu, số, dấu gạch dưới"></label>
       <p class="muted small">Dùng tên này để đăng nhập. Không cần lấy số điện thoại làm tên tài khoản.</p>
-      <label>Địa chỉ giao hàng (có thể cập nhật khi đặt) <input name="dia_chi" maxlength="255" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã..."></label>
+      <label>Email <input name="email" required type="email" autocomplete="email" maxlength="254" placeholder="ban@example.com"></label>
+      <label>Địa chỉ giao hàng <input name="dia_chi" minlength="5" required maxlength="255" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã..."></label>
       <label>Mật khẩu (ít nhất 8 ký tự) <input name="mat_khau" type="password" minlength="8" required autocomplete="new-password"></label>
       <label>Nhập lại mật khẩu <input name="nhap_lai" type="password" minlength="8" required autocomplete="new-password"></label>
-      <label class="check"><input name="dong_y_tich_diem" type="checkbox" value="true"> <span>Tôi đồng ý tham gia chương trình <a href="/static/quyen_rieng_tu_khach_hang.html#trong-cay-doi-qua" target="_blank" rel="noopener">Trồng cây đổi quà</a> (không bắt buộc).</span></label>
+      <label class="check"><input name="dong_y_tich_diem" type="checkbox" value="true"> Tích điểm mua hàng (tùy chọn)</label>
+      <label class="check"><input name="dong_y_chinh_sach" required type="checkbox" value="true"> <span>Tôi đồng ý với <a href="/static/quyen_rieng_tu_khach_hang.html" target="_blank" rel="noopener">chính sách bảo mật và quyền riêng tư</a>. Bắt buộc để đăng ký.</span></label>
       <button type="submit" class="auth-submit">Đăng ký tài khoản</button>
     </form>
     <p class="auth-switch">Đã có tài khoản? <a href="/dang-nhap">Đăng nhập</a></p>

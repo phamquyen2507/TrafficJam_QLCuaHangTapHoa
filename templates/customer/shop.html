@@ -76,6 +76,9 @@
       <label>Họ tên người nhận <input id="receiver-name" maxlength="100" autocomplete="name" required></label>
       <label>Số điện thoại <input id="receiver-phone" type="tel" maxlength="18" autocomplete="tel" required></label>
       <label id="order-address-wrap">Địa chỉ giao hàng <textarea id="receiver-address" rows="2" maxlength="255" required placeholder="Số nhà, đường, phường/xã, tỉnh/thành..."></textarea></label>
+      <div id="consent"></div><label>Ví của tôi<select id="wallet"><option value="">Không dùng voucher</option></select></label>
+      <small>Voucher một món áp dụng cho một đơn vị có giá cao nhất. Phần dư không được hoàn.</small>
+      <div id="gifts" role="status"></div>
       <label>Mã khuyến mãi (nếu có) <input id="promotion-number" type="number" min="1" placeholder="Nhập mã chương trình"></label>
       <button type="button" id="preview-order" class="block btn-outline">Kiểm tra tổng tiền và khuyến mãi</button>
       <label>Phương thức thanh toán
@@ -87,7 +90,7 @@
       <p class="muted small" id="shipping-note">Tổng tiền chưa bao gồm phí giao hàng</p>
       <p class="alert" id="order-error" role="alert" hidden></p>
       <p class="success" id="order-success" role="status" hidden></p>
-      <button id="place-order" type="button">Đặt hàng giao tận nơi</button>
+      <button id="place-order" disabled type="button">Đặt hàng giao tận nơi</button>
     {% else %}
       <p class="muted">Đăng nhập để điền thông tin giao hàng và tạo đơn.</p>
       <a class="pill block" href="/dang-nhap">Đăng nhập để đặt hàng</a>

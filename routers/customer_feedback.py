@@ -36,6 +36,8 @@ def review(request: Request, ma_sp: int, so_sao: int = Form(..., ge=1, le=5),
     _check_token(request, csrf_token)
     with closing(get_connection()) as conn:
         user = _current_customer(request, conn)
+        if not conn.execute("SELECT 1 FROM KHACH_HANG WHERE ma_kh=? AND dong_y_chinh_sach=1",(user["ma_kh"],)).fetchone():
+            raise HTTPException(403,"Vui lòng đồng ý chính sách quyền riêng tư trước.")
         try:
             with conn:
                 conn.execute('BEGIN IMMEDIATE')
@@ -62,6 +64,8 @@ def feedback_submit(request: Request, chu_de: str = Form(..., max_length=120),
     _check_token(request, csrf_token)
     with closing(get_connection()) as conn:
         user = _current_customer(request, conn)
+        if not conn.execute("SELECT 1 FROM KHACH_HANG WHERE ma_kh=? AND dong_y_chinh_sach=1",(user["ma_kh"],)).fetchone():
+            raise HTTPException(403,"Vui lòng đồng ý chính sách quyền riêng tư trước.")
         if not chu_de.strip() or not noi_dung.strip():
             flash(request, 'Vui lòng nhập chủ đề và nội dung.', True)
         else:

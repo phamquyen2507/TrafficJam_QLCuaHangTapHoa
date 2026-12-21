@@ -4,6 +4,8 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from datetime import date
+from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 tmp=tempfile.TemporaryDirectory()
@@ -56,7 +58,8 @@ class FeedbackTests(unittest.TestCase):
         self.assertEqual(c.execute('SELECT COUNT(*) FROM TON_KHO WHERE so_luong_ton>0').fetchone()[0],5)
         self.assertEqual(c.execute('PRAGMA foreign_key_check').fetchall(),[])
 
-    def test_search_filters_promotions(self):
+    @patch("services.khach_hang_tich_diem.today",return_value=date(2026,12,15))
+    def test_search_filters_promotions(self,_today):
         c=self.conn
         seed(c)
         from script.normalize_catalog import normalize
@@ -70,11 +73,11 @@ class FeedbackTests(unittest.TestCase):
         self.assertEqual(list_catalog_page(c,page=999)['page'],15)
         self.assertTrue(any(p['so_luong_ton']==0 for p in products))
         with self.assertRaises(ValueError): list_catalog_page(c,gia_min=50000,gia_max=1000)
-        km=c.execute("INSERT INTO KHUYEN_MAI(ten_km,loai_giam,gia_tri_giam,ngay_bat_dau,ngay_ket_thuc) VALUES('Test','phan_tram',10,'2000-01-01','2099-12-31')").lastrowid
+        km=c.execute("INSERT INTO KHUYEN_MAI(ten_km,loai_giam,gia_tri_giam,ngay_bat_dau,ngay_ket_thuc,thang_dot) VALUES('Test','1_tang_1',0,'2026-12-01','2026-12-31',12)").lastrowid
         c.execute("INSERT INTO SP_KHUYEN_MAI(ma_sp,ma_km) VALUES(1,?)",(km,))
         item=list_catalog_page(c)['items'][0]
         self.assertTrue(any(p['ma_km']==km for p in item['khuyen_mai']))
-        c.execute("UPDATE KHUYEN_MAI SET ngay_ket_thuc='2001-01-01' WHERE ma_km=?",(km,))
+        c.execute("UPDATE KHUYEN_MAI SET ngay_ket_thuc='2026-12-01' WHERE ma_km=?",(km,))
         self.assertFalse(any(p['ma_km']==km for p in list_catalog_page(c)['items'][0]['khuyen_mai']))
 
 if __name__=='__main__':

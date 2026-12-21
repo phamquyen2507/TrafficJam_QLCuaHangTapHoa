@@ -63,20 +63,23 @@ def _create_purchase(conn, form, ma_nv):
         total += price * line.so_luong
         if total > 10**12:
             raise ValueError("Tổng phiếu vượt giới hạn 1.000 tỷ.")
-        nsx, hsd = line.ngay_san_xuat, line.han_su_dung
-        if nsx and nsx > form.ngay_nhap:
-            raise ValueError("Ngày sản xuất không được sau ngày nhập.")
-        if hsd and (hsd < form.ngay_nhap or (nsx and hsd < nsx)):
-            raise ValueError("Hạn sử dụng không hợp lệ.")
-        if conn.execute("SELECT yeu_cau_hsd FROM SAN_PHAM WHERE ma_sp=?", (line.ma_sp,)).fetchone()[0] and not hsd:
+        required = conn.execute("SELECT yeu_cau_hsd FROM SAN_PHAM WHERE ma_sp=?", (line.ma_sp,)).fetchone()[0]
+        if required and not line.han_su_dung:
             raise ValueError("Sản phẩm yêu cầu hạn sử dụng.")
-        rows.append((line.ma_sp, line.so_luong, str(price), nsx.isoformat() if nsx else None, hsd.isoformat() if hsd else None))
+        if line.ngay_san_xuat and line.ngay_san_xuat > form.ngay_nhap:
+            raise ValueError("Ngày sản xuất không được sau ngày nhập.")
+        if line.ngay_san_xuat and line.han_su_dung and line.ngay_san_xuat > line.han_su_dung:
+            raise ValueError("Ngày sản xuất không được sau hạn sử dụng.")
+        if line.han_su_dung and line.han_su_dung < form.ngay_nhap:
+            raise ValueError("Hạn sử dụng trước ngày nhập.")
+        rows.append((line.ma_sp, line.so_luong, str(price),str(line.han_su_dung) if line.han_su_dung else None,
+                     str(line.ngay_san_xuat) if line.ngay_san_xuat else None))
     cursor = conn.execute("""INSERT INTO PHIEU_NHAP(ma_ncc,ma_nv,ngay_nhap,tong_tien,ghi_chu,trang_thai)
         VALUES (?,?,?, ?,?,'nhap')""", (form.ma_ncc, ma_nv, form.ngay_nhap.isoformat(), str(total), form.ghi_chu.strip()))
     receipt_id = cursor.lastrowid
     conn.executemany(
         """INSERT INTO CT_PHIEU_NHAP
-           (ma_phieu_nhap, ma_sp, so_luong, don_gia_nhap, ngay_san_xuat, han_su_dung) VALUES (?,?,?,?,?,?)""",
+           (ma_phieu_nhap, ma_sp, so_luong, don_gia_nhap,han_su_dung,ngay_san_xuat) VALUES (?,?,?,?,?,?)""",
         [(receipt_id, *r) for r in rows],
     )
     return receipt_id
@@ -114,8 +117,8 @@ class DongNhap:
     ma_sp: int
     so_luong: int
     don_gia_nhap: str
-    ngay_san_xuat: date | None = None
     han_su_dung: date | None = None
+    ngay_san_xuat: date | None = None
 
 
 @dataclass
