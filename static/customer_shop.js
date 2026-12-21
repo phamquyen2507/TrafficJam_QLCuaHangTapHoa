@@ -162,7 +162,7 @@ if($('place-order')){
   const error=$('order-error');error.hidden=true;
   if(!cart.size){error.hidden=false;error.textContent='Giỏ hàng trống.';return;}
   try{
-   const result=await req('/khach/api/gio-hang/tinh-tien',{method:'POST',body:JSON.stringify({items:[...cart.values()].map(r=>({ma_sp:r.id,so_luong:r.sl})),ma_km:$('promotion-number').value?Number($('promotion-number').value):null})});
+   const result=await req('/khach/api/gio-hang/tinh-tien',{method:'POST',body:JSON.stringify({items:[...cart.values()].map(r=>({ma_sp:r.id,so_luong:r.sl})),ma_km:$('promotion-number').value?Number($('promotion-number').value):null,ma_nhom_mua:$('group-buy-code')?.value.trim()||null})});
    if($('promotion-number').value && !result.khuyen_mai?.hop_le)throw Error(result.khuyen_mai?.ly_do||'Khuyến mãi không hợp lệ.');
    $('cart-discount').textContent=fmt(result.tien_giam);$('cart-payable').textContent=fmt(result.tong_thanh_toan);
   }catch(e){error.hidden=false;error.textContent=e.message;}
@@ -174,7 +174,7 @@ if($('place-order')){
     ten_nguoi_nhan:$('receiver-name').value,so_dien_thoai:$('receiver-phone').value,
     dia_chi:$('order-fulfillment').value==='nhan_tai_cua_hang'?'':$('receiver-address').value,
     hinh_thuc_nhan:$('order-fulfillment').value, phuong_thuc:$('order-payment').value,
-    ma_km:$('promotion-number').value?Number($('promotion-number').value):null};
+    ma_km:$('promotion-number').value?Number($('promotion-number').value):null,ma_nhom_mua:$('group-buy-code')?.value.trim()||null};
   const btn=$('place-order');btn.disabled=true;
   try{
    const data=await req('/khach/api/dat-hang',{method:'POST',body:JSON.stringify(payload)});

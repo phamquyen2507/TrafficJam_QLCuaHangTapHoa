@@ -78,6 +78,10 @@ def init_db():
         connection.executescript(schema_script)
         connection.execute("BEGIN IMMEDIATE")
         migrate_product_schema(connection)
+        from services.import_schema import initialize_import_schema
+        from services.batch_stock import migrate
+        initialize_import_schema(connection)
+        migrate(connection)
         connection.commit()
     except Exception:
         connection.rollback()

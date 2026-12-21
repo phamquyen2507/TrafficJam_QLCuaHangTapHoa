@@ -68,6 +68,7 @@ CREATE TABLE IF NOT EXISTS SAN_PHAM (
 
     mo_ta_chi_tiet TEXT,
     quy_cach_dong_goi TEXT,
+    yeu_cau_hsd INTEGER NOT NULL DEFAULT 0 CHECK(yeu_cau_hsd IN (0,1)),
     huong_dan_bao_quan TEXT,
     thuong_hieu TEXT,
     thanh_phan TEXT,
@@ -128,6 +129,8 @@ CREATE TABLE IF NOT EXISTS CT_PHIEU_NHAP (
     ma_sp INTEGER NOT NULL,
     so_luong INTEGER NOT NULL CHECK (so_luong > 0),
     don_gia_nhap DECIMAL(12,2) NOT NULL CHECK (don_gia_nhap >= 0),
+    ngay_san_xuat TEXT,
+    han_su_dung TEXT,
     PRIMARY KEY (ma_phieu_nhap, ma_sp),
     FOREIGN KEY (ma_phieu_nhap) REFERENCES PHIEU_NHAP(ma_phieu_nhap)
         ON UPDATE CASCADE ON DELETE CASCADE,
@@ -139,6 +142,7 @@ CREATE TABLE IF NOT EXISTS PHIEU_KIEM_KHO (
     ma_phieu_kiem INTEGER PRIMARY KEY AUTOINCREMENT,
     ma_nv INTEGER NOT NULL,
     ngay_kiem DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    trang_thai TEXT NOT NULL DEFAULT 'nhap',
     ghi_chu TEXT,
     FOREIGN KEY (ma_nv) REFERENCES NHAN_VIEN(ma_nv)
         ON UPDATE CASCADE ON DELETE RESTRICT
@@ -248,3 +252,50 @@ CREATE TABLE IF NOT EXISTS GOP_Y (
     ngay_cap_nhat TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_gop_y_khach ON GOP_Y(ma_kh, ma_gop_y);
+
+-- NGOC: batch stock, allocation, disposal and audit.
+CREATE TABLE IF NOT EXISTS LO_HANG (
+ ma_lo INTEGER PRIMARY KEY AUTOINCREMENT,
+ ma_sp INTEGER NOT NULL REFERENCES SAN_PHAM(ma_sp) ON DELETE CASCADE,
+ ma_phieu_nhap INTEGER REFERENCES PHIEU_NHAP(ma_phieu_nhap),
+ ngay_san_xuat TEXT, han_su_dung TEXT,
+ nguon TEXT NOT NULL DEFAULT 'nhap',
+ so_luong_ton INTEGER NOT NULL CHECK(so_luong_ton>=0),
+ UNIQUE(ma_phieu_nhap,ma_sp)
+);
+CREATE INDEX IF NOT EXISTS idx_lo_sp ON LO_HANG(ma_sp,han_su_dung);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_lo_cu ON LO_HANG(ma_sp) WHERE nguon='ton_cu';
+CREATE TABLE IF NOT EXISTS XUAT_LO (
+ ma_don INTEGER NOT NULL REFERENCES DON_HANG(ma_don_hang),
+ ma_lo INTEGER NOT NULL REFERENCES LO_HANG(ma_lo),
+ so_luong INTEGER NOT NULL CHECK(so_luong>0),
+ da_hoan INTEGER NOT NULL DEFAULT 0 CHECK(da_hoan IN (0,1)),
+ PRIMARY KEY(ma_don,ma_lo)
+);
+CREATE TABLE IF NOT EXISTS HUY_HANG (
+ ma_huy INTEGER PRIMARY KEY AUTOINCREMENT,
+ ma_lo INTEGER NOT NULL REFERENCES LO_HANG(ma_lo),
+ so_luong INTEGER NOT NULL CHECK(so_luong>0),
+ ly_do TEXT NOT NULL,
+ trang_thai TEXT NOT NULL DEFAULT 'cho_huy',
+ ma_nv INTEGER NOT NULL REFERENCES NHAN_VIEN(ma_nv),
+ ngay_tao TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ ma_nv_xac_nhan INTEGER REFERENCES NHAN_VIEN(ma_nv),
+ ngay_huy TEXT
+);
+CREATE TABLE IF NOT EXISTS LICH_SU_DIEU_CHINH (
+ ma_lich_su INTEGER PRIMARY KEY AUTOINCREMENT,
+ ma_lo INTEGER NOT NULL REFERENCES LO_HANG(ma_lo),
+ ma_nv INTEGER REFERENCES NHAN_VIEN(ma_nv),
+ truoc INTEGER NOT NULL, sau INTEGER NOT NULL,
+ ly_do TEXT NOT NULL, tham_chieu TEXT NOT NULL,
+ thoi_diem TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS CT_KIEM_LO (
+ ma_phieu_kiem INTEGER NOT NULL REFERENCES PHIEU_KIEM_KHO(ma_phieu_kiem),
+ ma_lo INTEGER NOT NULL REFERENCES LO_HANG(ma_lo),
+ sl_he_thong INTEGER NOT NULL CHECK(sl_he_thong>=0),
+ sl_thuc_te INTEGER NOT NULL CHECK(sl_thuc_te>=0),
+ ly_do TEXT NOT NULL,
+ PRIMARY KEY(ma_phieu_kiem,ma_lo)
+);

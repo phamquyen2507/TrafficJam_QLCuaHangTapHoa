@@ -1,3 +1,5 @@
+from services.batch_stock import receive, allocate, available
+
 def _so_nguyen_duong(value, ten):
     if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
         raise ValueError(f"{ten} phai la so nguyen duong (> 0).")
@@ -43,15 +45,7 @@ def increase_stock(conn, ma_sp, so_luong, ma_phieu_nhap):
         conn, "CT_PHIEU_NHAP", "ma_phieu_nhap", ma_phieu_nhap, ma_sp, so_luong
     )
 
-    cursor = conn.execute(
-        """UPDATE TON_KHO
-           SET so_luong_ton = so_luong_ton + ?,
-               cap_nhat_luc = CURRENT_TIMESTAMP
-           WHERE ma_sp = ?""",
-        (so_luong, ma_sp),
-    )
-    if cursor.rowcount != 1:
-        raise LookupError(f"San pham {ma_sp} chua co ban ghi TON_KHO.")
+    receive(conn, ma_sp, so_luong, ma_phieu_nhap)
     return get_stock(conn, ma_sp)
 
 
@@ -75,15 +69,5 @@ def decrease_stock(conn, ma_sp, so_luong, ma_don_hang):
         conn, "CT_DON_HANG", "ma_don_hang", ma_don_hang, ma_sp, so_luong
     )
 
-    cursor = conn.execute(
-        """UPDATE TON_KHO
-           SET so_luong_ton = so_luong_ton - ?,
-               cap_nhat_luc = CURRENT_TIMESTAMP
-           WHERE ma_sp = ? AND so_luong_ton >= ?""",
-        (so_luong, ma_sp, so_luong),
-    )
-    if cursor.rowcount != 1:
-        # Phan biet san pham khong co ton voi khong du ton.
-        ton = get_stock(conn, ma_sp)
-        raise ValueError(f"Khong du hang: san pham {ma_sp} chi con {ton}.")
+    allocate(conn, ma_sp, so_luong, ma_don_hang)
     return get_stock(conn, ma_sp)

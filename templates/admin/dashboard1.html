@@ -1,6 +1,6 @@
 {% extends "admin/base.html" %}
 {% block title %}Tổng quan{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="/static/reports.css">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/reports.css"><link rel="stylesheet" href="/static/batch_inventory.css?v=21">{% endblock %}
 {% block content %}
 {% set la_chu = request.state.current_user['vai_tro'] in ['Quản trị viên', 'Chủ cửa hàng', 'admin'] %}
 <div class="n5-page">
@@ -14,6 +14,21 @@
     {% endif %}
     <div class="n5-card"><span>Tổng mặt hàng</span><strong>{{ dashboard.ton.tong_mat_hang }}</strong></div>
     <div class="n5-card"><span>Sắp hết / hết hàng</span><strong>{{ dashboard.ton.sap_het + dashboard.ton.het_hang }}</strong></div>
+  </div>
+  {% from "admin/batch_icons.html" import icon %}
+  <div class="n5-card wh-watch">
+    <header><h2>Hạn sử dụng và phiếu hủy</h2><a href="/admin/kho-lo">Xem tất cả lô →</a></header>
+    <div class="wh-cards">
+      {% for key,label,n in [('near','Cận hạn trong 7 ngày',dashboard.can_han|length),('expired','Hết hạn còn tồn',dashboard.het_han|length),('pending','Phiếu chờ hủy',dashboard.cho_huy)] %}
+      <a class="{{ key }}" href="/admin/kho-lo#{{ key }}"><i>{{ icon(key) }}</i><span>{{ label }}<b>{{ n }}</b></span>{{ icon('arrow') }}</a>
+      {% endfor %}
+    </div>
+    {% if not dashboard.can_han and not dashboard.het_han and not dashboard.cho_huy %}<p>Hiện không có cảnh báo hạn dùng hoặc phiếu chờ hủy.</p>{% endif %}
+    {% for key,label,rows in [('expired','Lô hết hạn',dashboard.het_han),('near','Lô cận hạn',dashboard.can_han)] if rows %}
+    <details><summary>{{ label }} · {{ rows|length }}</summary>
+    {% for l in rows[:5] %}<p>{{ l.ten_sp }} · Lô #{{ l.ma_lo }} · Hạn {{ l.han_su_dung.split('-')|reverse|join('/') }} · {{ l.so_luong_ton }} {{ l.don_vi_tinh }}</p>{% endfor %}
+    <a href="/admin/kho-lo#{{ key }}">Xem danh sách →</a></details>
+    {% endfor %}
   </div>
   {% if la_chu %}
   <div class="n5-card">

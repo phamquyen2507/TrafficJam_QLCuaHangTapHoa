@@ -1,5 +1,6 @@
 """Tra cứu danh mục sản phẩm dành riêng cho website khách hàng."""
 from services.product_service import _search_text
+from services.batch_stock import available
 from services.khach_hang_khuyen_mai import validate_promotion
 
 SORTS = {
@@ -87,5 +88,9 @@ def list_catalog_page(conn, *, keyword="", ma_danh_muc=None, gia_min=None,
     promos = product_promotions(conn, products)
     for product in products:
         product["khuyen_mai"] = promos[product["ma_sp"]]
+        try:
+            product["so_luong_ton"] = available(conn, product["ma_sp"])
+        except LookupError:
+            product["so_luong_ton"] = 0
     return {"items": products, "total": total, "page": page,
             "page_size": page_size, "total_pages": total_pages}

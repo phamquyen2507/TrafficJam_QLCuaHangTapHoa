@@ -188,7 +188,7 @@
     }
     function cartTotal() { return cart.reduce((total, line) => total + line.so_luong * Number(line.don_gia_nhap || 0), 0); }
     function renderCart() {
-        $('cart-rows').innerHTML = cart.map(line => `<tr data-product="${line.ma_sp}"><td>${escape(line.ten_sp)}<br><small>${escape(line.don_vi_tinh)}</small></td><td>${line.so_luong_ton}</td><td><input aria-label="Số lượng ${escape(line.ten_sp)}" type="number" data-field="so_luong" min="1" max="1000000" step="1" required value="${line.so_luong}"></td><td>${line.gia_nhap_gan_nhat == null ? '<span class="no-last-price">Chưa có phiếu đã xác nhận</span>' : `<output aria-label="Giá nhập gần nhất của ${escape(line.ten_sp)}">${money(line.gia_nhap_gan_nhat)} VND</output>`}</td><td><input aria-label="Giá nhập mới ${escape(line.ten_sp)}" type="number" data-field="don_gia_nhap" min="0" max="10000000000" step="0.01" required value="${escape(line.don_gia_nhap)}"></td><td class="line-total">${money(line.so_luong * Number(line.don_gia_nhap || 0))}</td><td><button type="button" data-remove="${line.ma_sp}">Xóa</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">Tìm và chọn sản phẩm để thêm vào phiếu.</td></tr>';
+        $('cart-rows').innerHTML = cart.map(line => `<tr data-product="${line.ma_sp}"><td>${escape(line.ten_sp)}<br><small>${escape(line.don_vi_tinh)}</small></td><td>${line.so_luong_ton}</td><td><input aria-label="Số lượng ${escape(line.ten_sp)}" type="number" data-field="so_luong" min="1" max="1000000" step="1" required value="${line.so_luong}"></td><td>${line.gia_nhap_gan_nhat == null ? '<span class="no-last-price">Chưa có phiếu đã xác nhận</span>' : `<output aria-label="Giá nhập gần nhất của ${escape(line.ten_sp)}">${money(line.gia_nhap_gan_nhat)} VND</output>`}</td><td><input aria-label="Giá nhập mới ${escape(line.ten_sp)}" type="number" data-field="don_gia_nhap" min="0" max="10000000000" step="0.01" required value="${escape(line.don_gia_nhap)}"></td><td><label>NSX<input type="date" data-field="ngay_san_xuat" value="${escape(line.ngay_san_xuat || '')}"></label><label>HSD<input type="date" data-field="han_su_dung" ${line.yeu_cau_hsd ? 'required' : ''} value="${escape(line.han_su_dung || '')}"></label></td><td class="line-total">${money(line.so_luong * Number(line.don_gia_nhap || 0))}</td><td><button type="button" data-remove="${line.ma_sp}">Xóa</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">Tìm và chọn sản phẩm để thêm vào phiếu.</td></tr>';
         $('cart-total').textContent = money(cartTotal()) + ' VND';
     }
     async function searchProducts() {
@@ -214,7 +214,9 @@
         const receipt = await api('imports/' + id);
         detailId = id;
         $('detail-title').textContent = 'Phiếu nhập #' + id;
-        $('receipt-detail').innerHTML = `<dl class="receipt-meta"><dt>Nhà cung cấp</dt><dd>${escape(receipt.ten_ncc)}</dd><dt>Ngày nhập</dt><dd>${escape(receipt.ngay_nhap)}</dd><dt>Người lập</dt><dd>${escape(receipt.ho_ten)}</dd><dt>Trạng thái</dt><dd>${status(receipt.trang_thai)}</dd><dt>Ghi chú</dt><dd>${escape(receipt.ghi_chu || '—')}</dd></dl><div class="import-table"><table><thead><tr><th>Sản phẩm</th><th>Số lượng</th><th>Đơn giá (VND)</th><th>Thành tiền (VND)</th></tr></thead><tbody>${receipt.san_pham.map(line => `<tr><td>${escape(line.ten_sp)}</td><td>${line.so_luong} ${escape(line.don_vi_tinh)}</td><td>${money(line.don_gia_nhap)}</td><td>${money(line.thanh_tien)}</td></tr>`).join('')}</tbody></table></div><p class="purchase-total">Tổng tiền <strong>${money(receipt.tong_tien)} VND</strong></p>`;
+        $('print-detail').href = '/admin/imports/' + id + '/print';
+        $('pdf-detail').href = '/admin/imports/' + id + '/pdf';
+        $('receipt-detail').innerHTML = `<dl class="receipt-meta"><dt>Nhà cung cấp</dt><dd>${escape(receipt.ten_ncc)}</dd><dt>Ngày nhập</dt><dd>${escape(receipt.ngay_nhap)}</dd><dt>Người lập</dt><dd>${escape(receipt.ho_ten)}</dd><dt>Trạng thái</dt><dd>${status(receipt.trang_thai)}</dd><dt>Ghi chú</dt><dd>${escape(receipt.ghi_chu || '—')}</dd></dl><div class="import-table"><table><thead><tr><th>Sản phẩm</th><th>Số lượng</th><th>Đơn giá (VND)</th><th>Thành tiền (VND)</th></tr></thead><tbody>${receipt.san_pham.map(line => `<tr><td>${escape(line.ten_sp)}<br>NSX: ${escape(line.ngay_san_xuat || '—')} · HSD: ${escape(line.han_su_dung || '—')}</td><td>${line.so_luong} ${escape(line.don_vi_tinh)}</td><td>${money(line.don_gia_nhap)}</td><td>${money(line.thanh_tien)}</td></tr>`).join('')}</tbody></table></div><p class="purchase-total">Tổng tiền <strong>${money(receipt.tong_tien)} VND</strong></p>`;
         $('confirm-detail').hidden = receipt.trang_thai !== 'nhap';
         $('detail-dialog').querySelector('.form-error').textContent = '';
         if (!$('detail-dialog').open) $('detail-dialog').showModal();
@@ -297,7 +299,7 @@
             const result = await api('imports', {method: 'POST', body: JSON.stringify({
                 ma_ncc: Number($('purchase-supplier').value), ngay_nhap: $('purchase-date').value,
                 ghi_chu: $('purchase-note').value,
-                san_pham: cart.map(line => ({ma_sp: line.ma_sp, so_luong: line.so_luong, don_gia_nhap: line.don_gia_nhap}))
+                san_pham: cart.map(line => ({ma_sp: line.ma_sp, so_luong: line.so_luong, don_gia_nhap: line.don_gia_nhap, ngay_san_xuat: line.ngay_san_xuat || null, han_su_dung: line.han_su_dung || null}))
             })});
             $('purchase-dialog').close();
             if (!suppliersPage) await renderReceipts();
