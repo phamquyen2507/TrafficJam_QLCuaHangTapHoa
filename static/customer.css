@@ -360,3 +360,11 @@ body { background: #faf9f6; }
 }
 
 .image-reference { display:block; color:#6c6259; font-size:11px; text-align:center; padding:2px 5px 5px; }
+.member-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:16px;margin:18px 0}
+.member-grid article{border:1px solid #e2e7df;border-radius:16px;padding:20px;background:#fffdf8;overflow-wrap:anywhere}
+.member-grid progress{display:block;width:100%;accent-color:#197655;margin:10px 0}
+.member-grid small,.member-grid b{font-weight:700;color:#21604b}
+.member h3{margin:14px 0;font-size:1.2rem}
+.member summary{cursor:pointer;padding:14px 0;border-bottom:1px solid #e5e5e5}
+#reward-message:not(:empty),#consent:not(:empty){padding:12px 16px;border-radius:12px;background:#edf7ef;color:#195639;margin:10px 0}
+#wallet{max-width:100%;width:100%}

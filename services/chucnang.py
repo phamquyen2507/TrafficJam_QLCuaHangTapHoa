@@ -166,7 +166,7 @@ def plan(items,budget,people,kind):
 
 def record_line(conn,order_id,product_id,returned,refund,rescued_kept):
     """Ghi đè số lũy kế đã xác nhận trong giao dịch của bên gọi. None = chưa rõ."""
-    row=conn.execute('SELECT so_luong,don_gia_ban,giam_gia FROM CT_DON_HANG WHERE ma_don_hang=? AND ma_sp=?',
+    row=conn.execute('SELECT so_luong,don_gia_ban,giam_gia FROM CT_DON_HANG WHERE ma_don_hang=? AND ma_sp=? AND tang=0',
                      (order_id,product_id)).fetchone()
     if not row:
         raise ValueError('Không tìm thấy dòng hàng')
@@ -176,11 +176,7 @@ def record_line(conn,order_id,product_id,returned,refund,rescued_kept):
         or (returned==qty and refund!=net) or (not returned and refund)
         or (rescued_kept is not None and (type(rescued_kept)!=int or not 0<=rescued_kept<=qty-returned))):
         raise ValueError('Số liệu đối soát không hợp lệ')
-    conn.execute("""CREATE TABLE IF NOT EXISTS TSA_WRAPPED_LINE(
-      ma_don_hang INTEGER,ma_sp INTEGER,tra INTEGER,hoan NUMERIC,giai_cuu INTEGER,
-      PRIMARY KEY(ma_don_hang,ma_sp),FOREIGN KEY(ma_don_hang,ma_sp)
-      REFERENCES CT_DON_HANG(ma_don_hang,ma_sp) ON DELETE CASCADE)""")
-    conn.execute('INSERT OR REPLACE INTO TSA_WRAPPED_LINE VALUES(?,?,?,?,?)',
+    conn.execute('INSERT OR REPLACE INTO TSA_WRAPPED_LINE(ma_don_hang,ma_sp,tra,hoan,giai_cuu) VALUES(?,?,?,?,?)',
                  (order_id,product_id,returned,refund,rescued_kept))
 
 def summary(conn,customer,period):
@@ -190,7 +186,7 @@ def summary(conn,customer,period):
     rows=conn.execute(f"""SELECT d.ma_don_hang,c.ma_sp,p.ten_sp,c.so_luong,c.don_gia_ban,c.giam_gia,{fields}
       FROM DON_HANG d JOIN CT_DON_HANG c USING(ma_don_hang) JOIN SAN_PHAM p USING(ma_sp)
       {extra}
-      WHERE d.ma_kh=? AND d.trang_thai IN ('da_thanh_toan','da_giao','da_nhan')
+      WHERE c.tang=0 AND d.ma_kh=? AND d.trang_thai IN ('da_thanh_toan','da_giao','da_nhan')
       AND substr(datetime(CASE WHEN d.loai_don='online' THEN coalesce(d.hoan_tat_luc,d.da_giao_luc,d.ngay_dat)
                          ELSE d.ngay_dat END,'+7 hours'),1,?)=?
       AND EXISTS (SELECT 1 FROM THANH_TOAN t WHERE t.ma_don_hang=d.ma_don_hang AND t.trang_thai='thanh_cong')

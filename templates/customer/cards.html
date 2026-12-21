@@ -1,0 +1,118 @@
+{% extends 'customer/base.html' %}
+{% block title %}Xin xăm mua sắm · Tạp hóa TSA{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/xin_xam.css?v=1">{% endblock %}
+{% block body %}
+<section class="xx">
+<header><div><p class="section-kicker">TẠP HÓA TSA · MINI GAME</p><h1>Xin xăm mua sắm</h1></div>
+<a href="/khach/tai-khoan">Điểm &amp; ví voucher →</a></header>
+<div class="xx-bar">
+<div role="group" aria-label="Chọn bộ xăm">
+{% for scene,key,name in [('chua',2,'Chùa An Lạc'),('mieu',1,'Miếu Tài Lộc'),('dinh',3,'Đình Quê Xưa')] %}
+<button data-scene="{{ scene }}" data-deck="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ name }}</button>
+{% endfor %}
+</div>
+<div><span>{% if limit == 2 %}Ngày đôi · {% endif %}Còn <strong id="remaining">{{ left }}</strong>/{{ limit }} lượt</span>
+<button id="sound" aria-pressed="false">Âm thanh tắt</button></div></div>
+<div class="xx-stage">
+<div id="scene" aria-hidden="true"></div>
+<span id="place">Chùa An Lạc</span>
+<button id="cup" aria-label="Lắc ống xin xăm" {% if not left %}disabled{% endif %}>
+            <svg id="bambooCylinder" viewBox="0 0 240 290" class="w-full h-full drop-shadow-[0_22px_28px_rgba(0,0,0,0.58)]">
+              <defs>
+                <linearGradient id="woodBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#3E1E0C"/>
+                  <stop offset="22%" stop-color="#7C441E"/>
+                  <stop offset="48%" stop-color="#B97A3D"/>
+                  <stop offset="72%" stop-color="#8A4B20"/>
+                  <stop offset="100%" stop-color="#351708"/>
+                </linearGradient>
+                <linearGradient id="goldBandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#8F631F"/>
+                  <stop offset="35%" stop-color="#F7D57A"/>
+                  <stop offset="65%" stop-color="#D4A24C"/>
+                  <stop offset="100%" stop-color="#785016"/>
+                </linearGradient>
+                <linearGradient id="stickBamboo" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#C99B5E"/>
+                  <stop offset="50%" stop-color="#F4D8A3"/>
+                  <stop offset="100%" stop-color="#B58447"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Bóng đổ mặt đất -->
+              <ellipse cx="120" cy="262" rx="76" ry="14" fill="rgba(0,0,0,0.48)" />
+
+              <!-- Các que xăm tre đầu đỏ/vàng nằm lệch tự nhiên -->
+              <g>
+                <g transform="rotate(-17 120 155)">
+                  <rect x="78" y="34" width="13" height="128" rx="3" fill="url(#stickBamboo)" stroke="#6B3B16" stroke-width="1"/>
+                  <rect x="78" y="34" width="13" height="26" rx="2" fill="#9E1B1E"/>
+                  <rect x="78" y="58" width="13" height="3" fill="#FFD166"/>
+                  <text x="84.5" y="88" font-size="8.5" font-weight="800" fill="#5B2A0C" text-anchor="middle">02</text>
+                </g>
+                <g transform="rotate(-10 120 155)">
+                  <rect x="92" y="20" width="14" height="142" rx="3" fill="url(#stickBamboo)" stroke="#6B3B16" stroke-width="1"/>
+                  <rect x="92" y="20" width="14" height="28" rx="2" fill="#B91C1C"/>
+                  <rect x="92" y="46" width="14" height="3" fill="#FFD166"/>
+                  <text x="99" y="76" font-size="8.5" font-weight="800" fill="#5B2A0C" text-anchor="middle">08</text>
+                </g>
+                <g transform="rotate(-2 120 155)">
+                  <rect x="108" y="14" width="14" height="146" rx="3" fill="url(#stickBamboo)" stroke="#6B3B16" stroke-width="1"/>
+                  <rect x="108" y="14" width="14" height="30" rx="2" fill="#D4A24C"/>
+                  <rect x="108" y="42" width="14" height="3" fill="#7F1517"/>
+                  <text x="115" y="70" font-size="8.5" font-weight="800" fill="#5B2A0C" text-anchor="middle">15</text>
+                </g>
+                <g transform="rotate(6 120 155)">
+                  <rect x="123" y="22" width="14" height="138" rx="3" fill="url(#stickBamboo)" stroke="#6B3B16" stroke-width="1"/>
+                  <rect x="123" y="22" width="14" height="27" rx="2" fill="#9E1B1E"/>
+                  <rect x="123" y="47" width="14" height="3" fill="#FFD166"/>
+                  <text x="130" y="78" font-size="8.5" font-weight="800" fill="#5B2A0C" text-anchor="middle">21</text>
+                </g>
+                <g transform="rotate(14 120 155)">
+                  <rect x="138" y="32" width="13" height="128" rx="3" fill="url(#stickBamboo)" stroke="#6B3B16" stroke-width="1"/>
+                  <rect x="138" y="32" width="13" height="25" rx="2" fill="#B91C1C"/>
+                  <rect x="138" y="55" width="13" height="3" fill="#FFD166"/>
+                  <text x="144.5" y="84" font-size="8.5" font-weight="800" fill="#5B2A0C" text-anchor="middle">29</text>
+                </g>
+                <g transform="rotate(21 120 155)">
+                  <rect x="150" y="46" width="12" height="114" rx="3" fill="url(#stickBamboo)" stroke="#6B3B16" stroke-width="1"/>
+                  <rect x="150" y="46" width="12" height="22" rx="2" fill="#D4A24C"/>
+                  <text x="156" y="92" font-size="8" font-weight="800" fill="#5B2A0C" text-anchor="middle">36</text>
+                </g>
+              </g>
+
+              <!-- Miệng ống tối bên trong -->
+              <ellipse cx="120" cy="118" rx="58" ry="17" fill="#291206" stroke="#1A0B03" stroke-width="2"/>
+
+              <!-- Thân ống xăm gỗ/tre chạm khắc -->
+              <path d="M62 118 L70 244 C70 258 170 258 170 244 L178 118 C178 134 62 134 62 118 Z" fill="url(#woodBodyGrad)" stroke="#2A1307" stroke-width="1.5"/>
+
+              <!-- Viền đai đồng trên & dưới -->
+              <path d="M62 132 C62 145 178 145 178 132" fill="none" stroke="url(#goldBandGrad)" stroke-width="6"/>
+              <path d="M69 226 C69 239 171 239 171 226" fill="none" stroke="url(#goldBandGrad)" stroke-width="6"/>
+
+              <!-- Họa tiết mây cổ khắc chìm hai bên -->
+              <path d="M84 185 Q94 176 98 185 Q102 194 90 194" fill="none" stroke="#D4A24C" stroke-width="1.5" opacity="0.5"/>
+              <path d="M156 185 Q146 176 142 185 Q138 194 150 194" fill="none" stroke="#D4A24C" stroke-width="1.5" opacity="0.5"/>
+
+              <!-- Ấn chữ Phúc đỏ viền vàng ở trung tâm -->
+              <rect x="94" y="160" width="52" height="52" rx="10" transform="rotate(45 120 186)" fill="#8E1619" stroke="#FFD166" stroke-width="2.5"/>
+              <text x="120" y="195" font-family="Noto Serif, serif" font-size="25" font-weight="700" fill="#FFE8A3" text-anchor="middle">福</text>
+
+              <!-- Vành miệng ống đồng sáng -->
+              <path d="M62 118 C62 135 178 135 178 118" fill="none" stroke="url(#goldBandGrad)" stroke-width="4.5"/>
+            </svg>
+
+</button>
+<button id="draw-card" data-day="{{ day }}" data-used="{{ used }}" {% if not left %}disabled{% endif %}>{{ 'Xin xăm' if left else 'Hết lượt hôm nay' }}</button>
+</div>
+<p id="draw-result" role="status">{{ 'Chọn một cảnh rồi nhấn Xin xăm hoặc chạm vào ống.' if left else 'Hẹn bạn ngày mai! Xem lại phần thưởng bên dưới.' }}</p>
+<details><summary>Lịch sử xin xăm</summary>
+<div id="draw-history">{% for item in history %}<p>{{ item.ngay_rut }} · {{ item.thuong }} · {{ item.cau_chuc }}</p>{% else %}<p id="never-drawn">Bạn chưa xin xăm.</p>{% endfor %}</div></details>
+<dialog id="fortune" class="scroll-paper" aria-labelledby="fortune-title">
+<p class="section-kicker" id="fortune-title"></p><h2></h2><p id="wish"></p>
+<form method="dialog"><button>Đóng</button> <a href="/khach/tai-khoan">Xem phần thưởng →</a></form>
+</dialog>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/draw_card.js?v=xam1" defer></script>{% endblock %}

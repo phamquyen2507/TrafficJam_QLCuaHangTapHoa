@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from services import sales_service
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 SCHEMA = ROOT / "database" / "schema.sql"
 SAMPLE = ROOT / "database" / "data_mau.sql"
 
@@ -20,15 +20,11 @@ class SalesServiceTests(unittest.TestCase):
         self.conn.execute("PRAGMA foreign_keys = ON")
         self.conn.executescript(SCHEMA.read_text(encoding="utf-8"))
         self.conn.executescript(SAMPLE.read_text(encoding="utf-8"))
-        # Gia lap khuyen mai 1 dang con hieu luc, khong phu thuoc ngay chay test.
-        from datetime import date, timedelta
-        today = date.today()
-        start = (today - timedelta(days=1)).isoformat() + " 00:00:00"
-        end = (today + timedelta(days=10)).isoformat() + " 23:59:59"
-        self.conn.execute(
-            "UPDATE KHUYEN_MAI SET ngay_bat_dau=?, ngay_ket_thuc=? WHERE ma_km=1",
-            (start, end),
-        )
+        # Freeze the campaign date (current rules allow Jan, Jun, Dec only).
+        from datetime import date
+        self.clock = patch("services.khach_hang_tich_diem.today", return_value=date(2026,12,15))
+        self.clock.start()
+        self.addCleanup(self.clock.stop)
         self.conn.commit()
 
     def tearDown(self):
@@ -48,9 +44,11 @@ class SalesServiceTests(unittest.TestCase):
             ma_km=1,
         )
         self.assertEqual(result["tong_tien_hang"], 82000)
-        self.assertEqual(result["tien_giam"], 6400)
-        self.assertEqual(result["tong_thanh_toan"], 75600)
-        self.assertEqual(result["items"][0]["giam_gia"], 6400)
+        self.assertEqual(result["tien_giam"], 0)
+        self.assertEqual(result["tong_thanh_toan"], 82000)
+        self.assertEqual(result["items"][0]["xuat"], 3)
+        self.assertEqual(result["items"][2]["tang"], 1)
+        self.assertEqual(result["items"][2]["don_gia"], 0)
         self.assertEqual(result["items"][1]["giam_gia"], 0)
 
     def test_checkout_success_and_stock_decrease(self):

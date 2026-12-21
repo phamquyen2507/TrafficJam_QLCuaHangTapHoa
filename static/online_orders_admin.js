@@ -41,7 +41,7 @@ function render(){
  return `<article class="online-order-card"><div class="online-order-head"><b>Đơn #${o.ma_don_hang}</b><strong>${esc(names[o.trang_thai]||o.trang_thai)}</strong></div>
  <p><b>${esc(o.ten_nguoi_nhan)}</b> · ${esc(o.so_dien_thoai_giao)}</p>
  <p><b>Hình thức:</b> ${o.hinh_thuc_nhan==='nhan_tai_cua_hang'?'Đến cửa hàng nhận':'Giao tận nơi'}${o.hinh_thuc_nhan==='nhan_tai_cua_hang'?'':' · Địa chỉ: '+esc(o.dia_chi_giao||'')}</p>
- <p>Sản phẩm: ${o.items.map(i=>esc(i.ten_sp)+' × '+i.so_luong).join(' · ')}</p>
+ <p>Sản phẩm: ${o.items.map(i=>(i.tang?'[Tặng 0đ] ':'')+esc(i.ten_sp)+' × '+i.so_luong).join(' · ')}</p>
  <p><b>Tổng: ${money(o.tong_tien)}</b> · ${o.phuong_thuc==='cod'?(o.hinh_thuc_nhan==='nhan_tai_cua_hang'?'Thanh toán khi đến nhận':'COD'):'Chuyển khoản'} · ${o.trang_thai_thanh_toan==='thanh_cong'?'Đã nhận tiền':'Chưa xác nhận tiền'}</p>
  <div class="online-order-actions">${buttons}</div></article>`;
  }).join(''):'<p class="sales-empty">Chưa có đơn hàng online.</p>';

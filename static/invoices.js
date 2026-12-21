@@ -106,7 +106,7 @@
         details.append(make('h4', 'Sản phẩm'));
         const list = make('ul');
         for (const line of items) {
-          list.append(make('li', `${line.ten_sp || line.ten_san_pham || ('Mã SP ' + (line.ma_sp ?? '?'))} × ${line.so_luong ?? 0} — ${money(line.thanh_tien ?? (Number(line.so_luong || 0) * Number(line.don_gia_ban ?? line.don_gia ?? line.gia_ban ?? 0)))}`));
+          list.append(make('li', `${line.tang?'[Tặng 0đ] ':''}${line.ten_sp || line.ten_san_pham || ('Mã SP ' + (line.ma_sp ?? '?'))} × ${line.so_luong ?? 0} — ${money(line.thanh_tien ?? (Number(line.so_luong || 0) * Number(line.don_gia_ban ?? line.don_gia ?? line.gia_ban ?? 0)))}`));
         }
         details.append(list);
       }

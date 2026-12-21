@@ -12,7 +12,7 @@ initialize_database()
 with get_connection() as c:
     role=c.execute("INSERT INTO VAI_TRO(ten_vai_tro) VALUES('Khách hàng')").lastrowid
     acc=c.execute("INSERT INTO TAI_KHOAN(ma_vai_tro,ten_dang_nhap,mat_khau_hash) VALUES(?,?,?)",(role,'testcustomer','test')).lastrowid
-    cust=c.execute("INSERT INTO KHACH_HANG(ma_tai_khoan,ho_ten) VALUES(?,'Test')",(acc,)).lastrowid
+    cust=c.execute("INSERT INTO KHACH_HANG(ma_tai_khoan,ho_ten,dong_y_chinh_sach) VALUES(?,'Test',1)",(acc,)).lastrowid
     seed(c)
     c.execute("INSERT INTO HINH_ANH_SP(ma_sp,duong_dan,la_anh_dai_dien) VALUES(1,'/media/products/test.webp',1),(1,'/media/products/test2.webp',0)")
 async def req(path,account=None,form=None,payload=None):

@@ -1,0 +1,17 @@
+{% extends 'customer/base.html' %}
+{% block title %}Tài khoản của tôi · Tạp hóa TSA{% endblock %}
+{% block body %}
+<section class="card panel member" id="member">
+  <p class="section-kicker">TÀI KHOẢN CỦA TÔI</p>
+  <h1>{{ profile.ho_ten }}</h1>
+  <details><summary>Thông tin cá nhân</summary>
+    <p>Số điện thoại · {{ profile.so_dien_thoai or 'Chưa cập nhật' }}</p>
+    <p>Email · {{ profile.email or 'Chưa cập nhật' }}</p>
+    <p>Địa chỉ · {{ profile.dia_chi or 'Chưa cập nhật' }}</p>
+  </details>
+  <div id="consent"></div>
+  <p><a href="/khach/don-hang">Xem đơn hàng</a> · <a href="/khach/mini-game">Chơi Mini game</a></p>
+  <p role="status" id="reward-message"></p>
+  <div id="benefits">Đang tải thông tin thành viên…</div>
+</section>
+{% endblock %}

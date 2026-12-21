@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from services.dang_nhap import (hash_password, login, get_current_user,
                                get_current_employee_id, check_permission, logout)
-from routers.khach_hang_khuyen_mai import get_customer_by_id, validate_promotion
+from services.khach_hang_khuyen_mai import get_customer_by_id, validate_promotion
 
 
 def test():
@@ -19,7 +19,7 @@ def test():
             CREATE TABLE TAI_KHOAN(ma_tai_khoan INTEGER PRIMARY KEY, ma_vai_tro INTEGER,
                 ten_dang_nhap TEXT, mat_khau_hash TEXT, trang_thai TEXT);
             CREATE TABLE NHAN_VIEN(ma_nv INTEGER PRIMARY KEY, ma_tai_khoan INTEGER);
-            CREATE TABLE KHACH_HANG(ma_kh INTEGER PRIMARY KEY, ho_ten TEXT, so_dien_thoai TEXT, dia_chi TEXT);
+            CREATE TABLE KHACH_HANG(ma_kh INTEGER PRIMARY KEY, ho_ten TEXT, so_dien_thoai TEXT, dia_chi TEXT, ma_tai_khoan INTEGER);
             CREATE TABLE DANH_MUC(ma_danh_muc INTEGER PRIMARY KEY, ten_danh_muc TEXT);
             CREATE TABLE SAN_PHAM(ma_sp INTEGER PRIMARY KEY, ma_danh_muc INTEGER, ten_sp TEXT,
                 gia_ban INTEGER, trang_thai TEXT);
@@ -36,7 +36,7 @@ def test():
             (4, 2, "khoa", hash_password("Demo12345!"), "tam_khoa"),
         ])
         conn.executemany("INSERT INTO NHAN_VIEN VALUES (?, ?)", [(101,1),(102,2),(103,3)])
-        conn.execute("INSERT INTO KHACH_HANG VALUES (1, 'Nguyễn An', '0900000000', 'Đồng Tháp')")
+        conn.execute("INSERT INTO KHACH_HANG VALUES (1, 'Nguyễn An', '0900000000', 'Đồng Tháp', NULL)")
         conn.execute("INSERT INTO DANH_MUC VALUES (1, 'Đồ uống')")
         conn.executemany("INSERT INTO SAN_PHAM VALUES (?, 1, ?, ?, ?)", [
             (1, "Sữa", 32000, "dang_ban"),
