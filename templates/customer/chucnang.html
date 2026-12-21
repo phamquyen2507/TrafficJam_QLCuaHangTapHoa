@@ -1,7 +1,7 @@
 {% extends 'customer/base.html' %}
 {% macro money(x) %}{{ '{:,.0f}'.format(x).replace(',', '.') }} đ{% endmacro %}
 {% block title %}{{ 'Hôm nay mua gì?' if mode=='buy' else 'TSA Wrapped' }} · TSA{% endblock %}
-{% block head %}<link rel="stylesheet" href="/static/chucnang.css?v=8"><script defer src="/static/chucnang.js?v=8"></script>{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/chucnang.css?v=layout21"><script defer src="/static/chucnang.js?v=8"></script>{% endblock %}
 {% block body %}
 <div class="q">
 {% if mode=='buy' %}
@@ -98,6 +98,7 @@
  <g><path d="M16 85L62 39 M30 70Q3 20 84 13Q85 89 30 70 M45 56V39 M45 56H63"/></g>
  <g><path d="M25 14H75V35Q75 59 50 63Q25 59 25 35Z M25 22H10Q10 52 28 46 M75 22H90Q90 52 72 46 M50 63V80 M32 83H68"/></g>
 </svg>
+<div class="tsa-story-decoration" aria-hidden="true"><span>TSA</span><strong>✦</strong><i></i><b>NHẬT KÝ MUA SẮM</b></div>
 <div class="slidebody" aria-live="polite">
 <div class="qslide"><small>01 / CÂU CHUYỆN CỦA BẠN</small><h2>Chiếc giỏ<br>biết kể chuyện.</h2><p>Bạn đã chọn {{ result.distinct }} loại sản phẩm. Cùng xem món nào xuất hiện nhiều nhất nhé!</p></div>
 <div class="qslide" hidden><small>02 / NHỮNG LẦN MUA SẮM</small><h2>{{ result.n }} đơn</h2><p>Gồm đơn tại quầy và trực tuyến đã hoàn tất, thanh toán thành công và còn hàng giữ lại.</p></div>
