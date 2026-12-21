@@ -1,6 +1,22 @@
 {% extends 'customer/base.html' %}
 {% block title %}Đơn hàng của tôi · Tạp Hóa TSA{% endblock %}
 {% block body %}
+<style>
+.order-history .tsa-order-total{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:12px 14px;background:#faf1e9;border-radius:10px;margin:10px 0;color:#46332c}
+.order-history .tsa-order-total strong{font-size:clamp(22px,3vw,30px);color:#a32625;margin-left:auto;font-weight:800;line-height:1.2}
+.order-history .tsa-order-total small{flex-basis:100%;text-align:right}
+.order-history .tsa-order-compact .tsa-order-row{grid-template-columns:minmax(0,1fr) minmax(85px,125px) 75px;gap:10px;padding:9px 12px;border-bottom:1px solid #eee6df}
+.order-history .tsa-order-compact .tsa-order-row a{overflow-wrap:anywhere}
+.order-history .tsa-order-compact .tsa-order-row span:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+.order-history .tsa-order-more{border-top:1px solid #eee6df}
+.order-history .tsa-order-more summary{cursor:pointer;color:#a32625;font-weight:700;padding:12px;text-align:center;list-style:none}
+.order-history .tsa-order-more summary::-webkit-details-marker{display:none}
+.order-history .tsa-order-more summary:focus-visible{outline:2px solid #a32625;outline-offset:-3px}
+.order-history .tsa-order-more .more-close,.order-history .tsa-order-more[open] .more-open{display:none}
+.order-history .tsa-order-more[open] .more-close{display:inline}
+.order-history .tsa-order-more[open]{display:flex;flex-direction:column-reverse}
+@media(max-width:540px){.order-history .tsa-order-compact .tsa-order-row{grid-template-columns:minmax(0,1fr) 78px 48px;gap:5px;padding:9px 7px;font-size:12px}.order-history .tsa-order-total strong{margin-left:0}}
+</style>
 <section class="hero slim">
   <div>
     <p class="eyebrow">TÀI KHOẢN KHÁCH HÀNG</p>
@@ -15,4 +31,4 @@
   <div id="my-orders" data-token="{{ csrf_token }}" aria-live="polite">Đang tải...</div>
 </section>
 {% endblock %}
-{% block scripts %}<script src="/static/customer_orders.js?v=layout21"></script>{% endblock %}
+{% block scripts %}<script src="/static/customer_orders.js?v=compact22"></script>{% endblock %}
