@@ -1,0 +1,9 @@
+{% extends 'customer/base.html' %}
+{% block title %}Mua theo nhóm · Tạp Hóa TSA{% endblock %}
+{% block body %}
+<section class="hero slim"><div><p class="eyebrow">ƯU ĐÃI CÙNG BẠN BÈ</p><h1>Mua theo nhóm</h1><p>Tạo nhóm, chia sẻ mã mời và cùng đạt số lượng thành viên để mở khóa ưu đãi.</p></div><span class="hero-emoji">👥</span></section>
+<section class="card panel"><h2>Tạo nhóm mua chung</h2><form id="create-group"><label for="group-product">Mã sản phẩm</label><input id="group-product" type="number" min="1" required placeholder="Nhập mã sản phẩm"><label for="group-size">Số thành viên tối thiểu</label><input id="group-size" type="number" min="2" max="50" value="3" required><label for="group-discount">Ưu đãi dự kiến (%)</label><input id="group-discount" type="number" min="0" max="50" step="0.5" value="5" required><label for="group-hours">Thời hạn tham gia (giờ)</label><input id="group-hours" type="number" min="1" max="168" value="24" required><button type="submit">Tạo nhóm</button></form><p id="group-message" class="muted" aria-live="polite"></p></section>
+<section class="card panel" style="margin-top:18px"><h2>Tham gia bằng mã mời</h2><form id="join-group"><label for="invite-code">Mã mời</label><input id="invite-code" required maxlength="20" placeholder="Nhập mã nhóm"><button type="submit">Tham gia nhóm</button></form></section>
+<section class="card panel" style="margin-top:18px"><div class="section-head"><h2>Nhóm đang hoạt động</h2><button id="reload-groups" type="button">Tải lại</button></div><div id="group-list" aria-live="polite">Đang tải...</div></section>
+{% endblock %}
+{% block scripts %}<script src="/static/customer_group_buy.js?v=1"></script>{% endblock %}

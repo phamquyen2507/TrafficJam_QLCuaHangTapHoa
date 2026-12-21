@@ -41,6 +41,11 @@ def detail_context(conn, ma_sp, customer):
     if not row:
         return None
     p = dict(row)
+    from services.batch_stock import available
+    try:
+        p["so_luong_ton"] = available(conn,ma_sp)
+    except LookupError:
+        p["so_luong_ton"] = 0
     images = sorted(list_product_images(conn, ma_sp), key=lambda i: (-i['la_anh_dai_dien'], i['thu_tu'], i['ma_hinh_anh']))
     reviews = conn.execute("""SELECT so_sao,binh_luan,ngay_tao FROM DANH_GIA_SP
         WHERE ma_sp=? AND trang_thai='hien_thi' ORDER BY ma_danh_gia DESC LIMIT 50""", (ma_sp,)).fetchall()

@@ -16,7 +16,7 @@ from database import get_connection
 from services.dang_nhap import hash_password, get_current_user
 from services.khach_hang_tich_diem import _phone, bat_dau_tham_gia, thong_tin_tich_diem
 from services.sales_service import get_pos_products, calculate_cart
-from services.online_order_service import dat_hang_online, lay_danh_sach_don
+from services.online_order_service import (dat_hang_online, lay_danh_sach_don, khach_huy_don, tao_nhom_mua, tham_gia_nhom_mua, danh_sach_nhom_mua)
 from services.product_image_service import cover_images
 from services.catalog_service import list_catalog_page
 
@@ -172,6 +172,16 @@ def customer_logout(request: Request, csrf_token: str = Form(...)):
     return RedirectResponse('/khach', status_code=303)
 
 
+@router.get('/khach/mua-chung')
+def group_buy_page(request: Request):
+    with closing(get_connection()) as conn:
+        user = get_current_user(conn, request.session.get('ma_tai_khoan'))
+        if not user or user['vai_tro'] != 'Khách hàng':
+            return RedirectResponse('/dang-nhap', status_code=303)
+    return templates.TemplateResponse(request=request, name='customer/group_buy.html',
+        context={'customer': user, 'csrf_token': _session_token(request)})
+
+
 @router.get('/khach/don-hang')
 def my_order_page(request: Request):
     with closing(get_connection()) as conn:
@@ -228,6 +238,7 @@ class CartLine(BaseModel):
 class OnlineCart(BaseModel):
     items: list[CartLine] = Field(min_length=1)
     ma_km: int | None = Field(default=None, gt=0)
+    ma_nhom_mua: str | None = Field(default=None, max_length=20)
 
 
 class OnlineOrderInput(OnlineCart):
@@ -248,7 +259,18 @@ def cart_preview(request: Request, data: OnlineCart):
     _check_ajax(request)
     with closing(get_connection()) as conn:
         try:
-            return calculate_cart(conn, [i.model_dump() for i in data.items], data.ma_km)
+            summary = calculate_cart(conn, [i.model_dump() for i in data.items], data.ma_km)
+            if data.ma_nhom_mua:
+                user = _current_customer(request, conn)
+                group = conn.execute("SELECT ma_nhom,ma_sp,giam_gia_pct,trang_thai FROM NHOM_MUA_CHUNG WHERE ma_moi=?", (data.ma_nhom_mua.strip().upper(),)).fetchone()
+                if not group or group['trang_thai'] != 'dat_dieu_kien' or not conn.execute('SELECT 1 FROM THANH_VIEN_NHOM_MUA WHERE ma_nhom=? AND ma_kh=?', (group['ma_nhom'], user['ma_kh'])).fetchone():
+                    raise ValueError('Mã nhóm chưa đủ điều kiện hoặc bạn chưa tham gia nhóm.')
+                target = next((x for x in summary['items'] if x['ma_sp'] == group['ma_sp']), None)
+                if not target: raise ValueError('Giỏ hàng cần có sản phẩm thuộc nhóm mua chung.')
+                discount = int(max(0, target['thanh_tien'] - target['giam_gia']) * float(group['giam_gia_pct']) / 100)
+                target['giam_gia'] += discount; summary['tien_giam'] += discount
+                summary['tong_thanh_toan'] = max(0, summary['tong_thanh_toan'] - discount)
+            return summary
         except (LookupError, ValueError) as exc:
             raise HTTPException(400, str(exc)) from exc
 
@@ -266,7 +288,7 @@ def place_order(request: Request, data: OnlineOrderInput):
                 so_dien_thoai=data.so_dien_thoai,
                 dia_chi=data.dia_chi, phuong_thuc=data.phuong_thuc,
                 hinh_thuc_nhan=data.hinh_thuc_nhan,
-                ma_km=data.ma_km)
+                ma_km=data.ma_km, ma_nhom_mua=data.ma_nhom_mua)
             conn.commit()
             return result
         except (ValueError, LookupError, sqlite3.IntegrityError) as exc:
@@ -282,3 +304,65 @@ def my_orders(request: Request):
     with closing(get_connection()) as conn:
         user = _current_customer(request, conn)
         return lay_danh_sach_don(conn, ma_kh=user['ma_kh'])
+
+
+class CancelOrderInput(BaseModel):
+    ly_do: str = Field(min_length=3, max_length=500)
+
+class CreateGroupInput(BaseModel):
+    ma_sp: int = Field(gt=0)
+    so_thanh_vien: int = Field(ge=2, le=50)
+    giam_gia_pct: float = Field(ge=0, le=50)
+    so_gio: int = Field(ge=1, le=168)
+
+class JoinGroupInput(BaseModel):
+    ma_moi: str = Field(min_length=4, max_length=20)
+
+@router.post('/khach/api/don-hang/{ma_don}/huy')
+def cancel_my_order(request: Request, ma_don: int, data: CancelOrderInput):
+    _check_ajax(request)
+    with closing(get_connection()) as conn:
+        user = _current_customer(request, conn)
+        try:
+            conn.execute('BEGIN IMMEDIATE')
+            result = khach_huy_don(conn, ma_don=ma_don, ma_kh=user['ma_kh'], ly_do=data.ly_do)
+            conn.commit()
+            return result
+        except (ValueError, LookupError, sqlite3.IntegrityError) as exc:
+            conn.rollback()
+            raise HTTPException(400, str(exc)) from exc
+
+@router.get('/khach/api/mua-chung')
+def get_group_buys(request: Request):
+    with closing(get_connection()) as conn:
+        user = _current_customer(request, conn)
+        return danh_sach_nhom_mua(conn, user['ma_kh'])
+
+@router.post('/khach/api/mua-chung')
+def create_group_buy(request: Request, data: CreateGroupInput):
+    _check_ajax(request)
+    with closing(get_connection()) as conn:
+        user = _current_customer(request, conn)
+        try:
+            conn.execute('BEGIN IMMEDIATE')
+            group_id, code = tao_nhom_mua(conn, ma_kh=user['ma_kh'], ma_sp=data.ma_sp,
+                so_thanh_vien=data.so_thanh_vien, giam_gia_pct=data.giam_gia_pct, so_gio=data.so_gio)
+            conn.commit()
+            return {'ma_nhom': group_id, 'ma_moi': code, 'thong_bao': 'Đã tạo nhóm mua chung.'}
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            conn.rollback()
+            raise HTTPException(400, str(exc)) from exc
+
+@router.post('/khach/api/mua-chung/tham-gia')
+def join_group_buy(request: Request, data: JoinGroupInput):
+    _check_ajax(request)
+    with closing(get_connection()) as conn:
+        user = _current_customer(request, conn)
+        try:
+            conn.execute('BEGIN IMMEDIATE')
+            result = tham_gia_nhom_mua(conn, ma_kh=user['ma_kh'], ma_moi=data.ma_moi)
+            conn.commit()
+            return result
+        except (ValueError, sqlite3.IntegrityError) as exc:
+            conn.rollback()
+            raise HTTPException(400, str(exc)) from exc

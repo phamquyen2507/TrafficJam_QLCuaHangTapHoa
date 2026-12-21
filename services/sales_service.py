@@ -3,7 +3,8 @@ from datetime import date
 import sqlite3
 
 from services.product_service import get_product_by_id, search_products
-from services.ton_kho import get_stock, decrease_stock
+from services.ton_kho import decrease_stock
+from services.batch_stock import available as get_stock
 from services.khach_hang_khuyen_mai import get_customer_by_id, validate_promotion
 
 

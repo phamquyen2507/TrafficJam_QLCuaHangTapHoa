@@ -13,6 +13,7 @@ from services.dang_nhap import get_current_user
 from services.khach_hang_tich_diem import khoi_tao_tich_diem
 from services.online_order_service import init_online_orders
 from services.reports import lay_dashboard
+from services.batch_stock import expiry_alerts, list_lots, today
 from services.product_image_service import PRODUCT_IMAGE_DIR
 
 from routers.auth import router as auth_router
@@ -27,6 +28,7 @@ from routers.customer_portal import router as customer_router
 from routers.online_orders import router as online_orders_router
 from routers.customer_feedback import router as feedback_router
 from routers.catalog_tools import router as catalog_tools_router
+from routers.batch_inventory import router as batch_inventory_router
 
 
 @asynccontextmanager
@@ -49,7 +51,7 @@ templates = Jinja2Templates(directory='templates')
 # Router cua khach KHONG nam duoi /admin.
 for router in (inventory_router, products_router, imports_router,
                auth_router, sales_router, reports_router, management_router,
-               chucnang_router, customer_router, online_orders_router, feedback_router, catalog_tools_router):
+               chucnang_router, customer_router, online_orders_router, feedback_router, catalog_tools_router, batch_inventory_router):
     app.include_router(router)
 
 
@@ -88,5 +90,22 @@ def home():
 def admin_dashboard(request: Request):
     with closing(get_connection()) as conn:
         dashboard = lay_dashboard(conn)
-    return templates.TemplateResponse(request=request,
-        name='admin/dashboard1.html', context={'dashboard': dashboard})
+
+        dashboard["can_han"] = expiry_alerts(conn)
+
+        dashboard["cho_huy"] = conn.execute(
+            "SELECT COUNT(*) FROM HUY_HANG WHERE trang_thai='cho_huy'"
+        ).fetchone()[0]
+
+        dashboard["het_han"] = [
+            r for r in list_lots(conn)
+            if r["so_luong_ton"]
+            and r["han_su_dung"]
+            and r["han_su_dung"] < today().isoformat()
+        ]
+
+    return templates.TemplateResponse(
+        request=request,
+        name='admin/dashboard1.html',
+        context={'dashboard': dashboard}
+    )

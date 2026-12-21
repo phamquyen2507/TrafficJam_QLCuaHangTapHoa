@@ -232,6 +232,10 @@ def edit_product(ma_sp: int, form: ProductInput):
         if existing is None:
             raise HTTPException(404, "Không tìm thấy sản phẩm.")
         name, cat, unit, price, barcode, status = product_values(form, conn, ma_sp)
+        details = product_detail_values(form, existing)
+        if (unit != existing['don_vi_tinh'] or (existing['quy_cach_dong_goi'] and details[1] != existing['quy_cach_dong_goi'])) and (
+            conn.execute('SELECT 1 FROM TON_KHO WHERE ma_sp=? AND so_luong_ton>0 UNION SELECT 1 FROM CT_DON_HANG WHERE ma_sp=? UNION SELECT 1 FROM CT_PHIEU_NHAP WHERE ma_sp=?',(ma_sp,ma_sp,ma_sp)).fetchone()):
+            raise HTTPException(422,'Không đổi đơn vị/quy cách của SKU có tồn hoặc chứng từ. Tạo SKU mới.')
         conn.execute(
             """UPDATE SAN_PHAM
                SET ten_sp = ?, ma_danh_muc = ?, don_vi_tinh = ?,
@@ -259,6 +263,7 @@ def delete_product(ma_sp: int):
         ).fetchone() for table in (
             "CT_PHIEU_NHAP", "CT_DON_HANG", "CT_KIEM_KHO", "SP_KHUYEN_MAI"
         ))
+        history = history or conn.execute("SELECT 1 FROM LO_HANG l JOIN LICH_SU_DIEU_CHINH h USING(ma_lo) WHERE l.ma_sp=? LIMIT 1",(ma_sp,)).fetchone() is not None
         if history or (stock is not None and stock[0] > 0):
             conn.execute(
                 "UPDATE SAN_PHAM SET trang_thai = 'ngung_ban' WHERE ma_sp = ?", (ma_sp,)

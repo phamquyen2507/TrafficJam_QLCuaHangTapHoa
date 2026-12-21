@@ -1,0 +1,76 @@
+{% extends "admin/base.html" %}
+{% block title %}Lô hàng và kiểm kho{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/batch_inventory.css?v=21">{% endblock %}
+{% macro datevn(d) %}{{ d[:10].split('-')|reverse|join('/') if d else 'Chưa ghi' }}{% endmacro %}
+{% from "admin/batch_icons.html" import icon %}
+{% block content %}
+{% set pending=disposal|selectattr('trang_thai','equalto','cho_huy')|list|length %}
+{% set drafts=counts|selectattr('trang_thai','equalto','nhap')|list|length %}
+{% set soon=near|map(attribute='ma_lo')|list %}
+{% set expired=lots|selectattr('so_luong_ton')|selectattr('han_su_dung')|selectattr('han_su_dung','lt',today)|list %}
+{% set haslot=lots|map(attribute='ma_sp')|list %}
+{% set legacy=products|rejectattr('ma_sp','in',haslot)|list %}
+<div class="wh">
+<div class="wh-head"><div><h1>Lô hàng và kiểm kho</h1>
+<p>Chọn lô để kiểm đếm{% if verify %}, xác minh hạn dùng{% endif %} hoặc báo hủy hàng.</p></div>
+<button class="primary" data-pick="kiem-kho">{{ icon('check') }} Lập phiếu kiểm kho</button></div>
+<div class="wh-cards">
+{% for key,label,n in [('lots','Tổng số lô',lots|length),('near','Cận hạn trong 7 ngày',near|length),('expired','Hết hạn còn tồn',expired|length),('pending','Phiếu chờ hủy',pending)] %}
+<a href="#{{ key }}" class="{{ key }}"><i>{{ icon(key) }}</i><span>{{ label }}<b>{{ n }}</b></span>{{ icon('arrow') }}</a>
+{% endfor %}
+</div>
+<div id="batch-message" hidden role="status"></div>
+<div class="wh-board">
+<nav aria-label="Nghiệp vụ kho">{% for key,label,n in [('lots','Lô hàng',0),('counts','Phiếu kiểm kho',drafts),('disposal','Phiếu hủy',pending),('reconcile','Đối soát',mismatch|length),('history','Lịch sử',0),('pack','Quy cách',0)] if key!='pack' or configure %}
+<a href="#{{ key }}">{{ label }}{% if n %} <b>{{ n }}</b>{% endif %}</a>{% endfor %}</nav>
+<section data-panel="lots">
+<div class="wh-bar"><label class="wh-search">{{ icon('search') }}<input id="lot-search" type="search" placeholder="Tìm sản phẩm, mã lô, phiếu nhập" aria-label="Tìm lô hàng"></label>
+<select id="lot-filter" aria-label="Trạng thái lô"><option value="lots">Tất cả trạng thái</option><option value="near">Cận hạn trong 7 ngày</option><option value="expired">Hết hạn còn tồn</option><option value="valid">Còn hạn trên 7 ngày</option><option value="unknown">Chưa ghi hạn dùng</option><option value="blocked">Thiếu hạn, khóa bán</option><option value="waiting">Có hàng chờ hủy</option><option value="empty">Hết hàng</option></select>
+<button data-pick="huy" class="red">{{ icon('pending') }} Báo hủy hàng</button></div>
+<div class="wh-scroll"><table id="lot-table"><thead><tr><th>Sản phẩm</th><th>Lô hàng</th><th>Hạn sử dụng</th><th>Tồn kho</th><th>Chờ hủy</th><th>Thao tác</th></tr></thead>
+<tbody>{% for l in lots %}
+{% set status='empty' if not l.so_luong_ton else 'expired' if l.han_su_dung and l.han_su_dung < today else 'near' if l.ma_lo in soon else 'valid' if l.han_su_dung else 'blocked' if l.yeu_cau_hsd else 'unknown' %}
+<tr data-id="{{ l.ma_lo }}" data-product="{{ l.ten_sp }}" data-unit="{{ l.don_vi_tinh or '' }}" data-stock="{{ l.so_luong_ton }}" data-held="{{ l.cho_huy }}" data-status="{{ status }}" data-receipt="{{ l.ma_phieu_nhap or '' }}" data-made="{{ datevn(l.ngay_san_xuat) }}" data-exp="{{ datevn(l.han_su_dung) }}" data-verify="{{ 1 if verify and not l.han_su_dung and l.nguon in ('ton_cu','hoan_cu') and l.so_luong_ton else 0 }}">
+<td><strong>{{ l.ten_sp }}</strong><small>{{ l.quy_cach_dong_goi or l.don_vi_tinh or 'Chưa ghi quy cách' }}</small></td>
+<td><strong>#{{ l.ma_lo }}</strong><small>{{ 'Phiếu nhập #' ~ l.ma_phieu_nhap if l.ma_phieu_nhap else 'Tồn cũ' }}</small></td>
+<td>{% if verify and not l.han_su_dung and l.nguon in ('ton_cu','hoan_cu') and l.so_luong_ton %}
+<button class="wh-badge {{ status }}" data-action="verify" aria-label="Xác minh hạn sử dụng lô #{{ l.ma_lo }}">{{ 'Khóa bán · ' if l.yeu_cau_hsd else '' }}+ Ghi hạn dùng</button>
+{% else %}<span class="wh-badge {{ status }}">{{ {'empty':'Hết hàng','expired':'Hết hạn','near':'Hết hạn hôm nay' if l.han_su_dung==today else 'Cận hạn','valid':'Còn hạn','blocked':'Thiếu hạn · Khóa bán','unknown':'Chưa ghi hạn'}[status] }}</span>{% endif %}{% if l.han_su_dung %}<small>{{ datevn(l.han_su_dung) }}</small>{% endif %}</td>
+<td><strong>{{ l.so_luong_ton }}</strong> {{ l.don_vi_tinh or '' }}</td>
+<td>{% if l.cho_huy %}<a href="#pending">{{ l.cho_huy }} {{ l.don_vi_tinh or '' }}</a>{% else %}0{% endif %}</td>
+<td><div class="wh-actions">{% if l.cho_huy %}<a href="#pending">Xem phiếu hủy</a>{% else %}<button data-action="kiem-kho">Kiểm kho</button>{% endif %}<button data-action="detail" aria-label="Chi tiết lô #{{ l.ma_lo }}">Chi tiết</button></div></td>
+</tr>{% endfor %}</tbody></table></div>
+<div class="wh-bottom">{% if legacy %}<button data-open="legacy">+ Tạo lô cho sản phẩm chưa có lô</button>{% endif %}
+<a href="/admin/api/kho-lo/can-han" target="_blank" rel="noopener">Dữ liệu cận hạn (JSON)</a></div>
+</section>
+<section data-panel="counts" hidden>
+<div class="wh-bar"><div><h2>Phiếu kiểm kho</h2><p>Nhập số đếm thực tế, kiểm tra chênh lệch rồi xác nhận để cập nhật tồn kho.</p></div><button class="primary" data-pick="kiem-kho">Lập phiếu kiểm kho</button></div>
+<div class="wh-bar filters"><input type="search" aria-label="Tìm trong Phiếu kiểm kho" placeholder="Tìm sản phẩm, lô hoặc mã phiếu"><select aria-label="Lọc phiếu"><option value="">Tất cả phiếu</option><option value="nhap">Chờ xác nhận</option><option value="done">Đã xác nhận</option></select></div>
+<div class="wh-scroll"><table><thead><tr><th>Phiếu</th><th>Sản phẩm / lô</th><th>Hệ thống</th><th>Thực tế</th><th>Chênh lệch</th><th>Lý do</th><th>Xác nhận</th></tr></thead><tbody>{% for c in counts %}<tr data-state="{{ c.trang_thai }}" data-info="{{ c.ten_sp }} · Lô #{{ c.ma_lo }}" data-effect="Tồn hệ thống {{ c.sl_he_thong }} → thực tế {{ c.sl_thuc_te }}."><td>#{{ c.ma_phieu_kiem }}</td><td>{{ c.ten_sp }} / #{{ c.ma_lo }}</td><td>{{ c.sl_he_thong }}</td><td>{{ c.sl_thuc_te }}</td><td>{{ '%+d'|format(c.sl_thuc_te-c.sl_he_thong) if c.sl_thuc_te!=c.sl_he_thong else 'Khớp' }}</td><td>{{ c.ly_do or '—' }}</td><td>{% if c.trang_thai=='nhap' %}<button data-confirm="kiem-kho/{{ c.ma_phieu_kiem }}/confirm">Xác nhận kiểm</button>{% else %}Đã xác nhận{% endif %}</td></tr>{% else %}<tr data-placeholder><td colspan="7">Chưa có phiếu kiểm kho.</td></tr>{% endfor %}</tbody></table></div></section>
+<section data-panel="disposal" hidden>
+<div class="wh-bar"><div><h2>Phiếu hủy hàng</h2><p>Báo hủy sẽ giữ hàng lại, không cho bán. Chỉ khi xác nhận hủy, hệ thống mới trừ tồn kho.</p></div><button class="primary" data-pick="huy">Báo hủy hàng</button></div>
+<div class="wh-bar filters"><input type="search" aria-label="Tìm trong Phiếu hủy hàng" placeholder="Tìm sản phẩm, lô hoặc mã phiếu"><select aria-label="Lọc phiếu"><option value="">Tất cả phiếu</option><option value="cho_huy">Chờ xác nhận</option><option value="done">Đã xác nhận</option></select></div>
+<div class="wh-scroll"><table><thead><tr><th>Phiếu</th><th>Sản phẩm / lô</th><th>Số lượng</th><th>Lý do</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>{% for h in disposal %}<tr data-state="{{ h.trang_thai }}" data-info="{{ h.ten_sp }} · Lô #{{ h.ma_lo }}" data-effect="Trừ {{ h.so_luong }} khỏi tồn kho. Lý do hủy: {{ h.ly_do }}."><td>#{{ h.ma_huy }}</td><td>{{ h.ten_sp }} / #{{ h.ma_lo }}</td><td>{{ h.so_luong }}</td><td>{{ h.ly_do }}</td><td>{{ 'Đã hủy' if h.trang_thai=='da_huy' else 'Chờ hủy' }}</td><td>{% if h.trang_thai=='cho_huy' %}<button class="red" data-confirm="huy/{{ h.ma_huy }}/confirm">Xác nhận hủy</button>{% else %}{{ h.ngay_huy }}{% endif %}</td></tr>{% else %}<tr data-placeholder><td colspan="6">Chưa có phiếu hủy.</td></tr>{% endfor %}</tbody></table></div></section>
+<section data-panel="history" hidden>
+<div class="wh-bar"><div><h2>Lịch sử biến động theo lô</h2><p>Tra cứu số lượng trước và sau mỗi lần thay đổi.</p></div></div>
+<div class="wh-bar filters"><input type="search" aria-label="Tìm trong Lịch sử biến động theo lô" placeholder="Tìm sản phẩm, lô hoặc mã phiếu"></div>
+<div class="wh-scroll"><table><thead><tr><th>Thời điểm (UTC)</th><th>Sản phẩm / lô</th><th>Trước</th><th>Sau</th><th>Lý do</th><th>Chứng từ</th><th>Nhân viên</th></tr></thead><tbody>{% for h in history %}<tr><td>{{ h.thoi_diem }}</td><td>{{ h.ten_sp }} / #{{ h.ma_lo }}</td><td>{{ h.truoc }}</td><td>{{ h.sau }}</td><td>{{ h.ly_do }}</td><td>{{ h.tham_chieu }}</td><td>{{ h.ho_ten or '—' }}</td></tr>{% else %}<tr><td colspan="7">Chưa có biến động.</td></tr>{% endfor %}</tbody></table></div></section>
+<section data-panel="reconcile" hidden>
+<h2>Đối soát tồn kho</h2><p>So sánh tồn của từng sản phẩm với tổng số lượng trong các lô của sản phẩm đó.</p>
+{% if mismatch %}<div class="wh-scroll"><table><thead><tr><th>Sản phẩm</th><th>Tồn tổng</th><th>Tổng các lô</th><th>Chênh lệch</th><th>Thao tác</th></tr></thead><tbody>
+{% for m in mismatch %}<tr><td>{{ m.ten_sp }}</td><td>{{ m.ton_tong }}</td><td>{{ m.ton_lo }}</td><td>{{ m.ton_tong-m.ton_lo }}</td><td><button data-lookup="{{ m.ten_sp }}">Tìm lô</button></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="wh-ok">✓ Tồn kho khớp với tổng số lượng theo lô.</p>{% endif %}</section>
+{% if configure %}<section data-panel="pack" hidden><h2>Đơn vị bán và quy cách đóng gói</h2>
+<p>Chọn sản phẩm để xem cấu hình hiện tại. Nếu sản phẩm đã có tồn hoặc chứng từ, hãy tạo mã sản phẩm mới khi đổi đơn vị bán.</p>
+<form id="pack-form"><label>Sản phẩm<select name="sp" id="pack-product">{% for p in products %}<option value="{{ p.ma_sp }}" data-unit="{{ p.don_vi_tinh or '' }}" data-pack="{{ p.quy_cach_dong_goi or '' }}" data-exp="{{ p.yeu_cau_hsd }}">{{ p.ten_sp }}</option>{% endfor %}</select></label><label>Đơn vị bán<input name="don_vi_tinh" required maxlength="30" placeholder="Khay"></label><label>Quy cách<input name="quy_cach_dong_goi" required maxlength="150" placeholder="500 g/khay"></label><label class="wh-tick"><input name="yeu_cau_hsd" type="checkbox"> Yêu cầu hạn sử dụng khi nhập hàng</label><button class="primary">Lưu cấu hình</button></form></section>{% endif %}
+</div>
+<dialog id="batch-dialog" aria-labelledby="batch-dialog-title">
+<form id="batch-form">
+<div class="wh-bar"><h2 id="batch-dialog-title"></h2><button type="button" id="batch-close" aria-label="Đóng">×</button></div>
+<div id="wh-body"></div><p id="dialog-error" role="alert"></p>
+<div class="wh-foot"><button id="wh-cancel" type="button">Đóng</button><button class="primary" id="wh-save">Lưu phiếu</button></div>
+</form></dialog>
+<template id="legacy-options">{% for p in legacy %}<option value="{{ p.ma_sp }}">{{ p.ten_sp }}</option>{% endfor %}</template>
+</div>
+<script src="/static/batch_inventory.js?v=21" defer></script>
+{% endblock %}

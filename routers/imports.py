@@ -58,6 +58,8 @@ class ImportLine(BaseModel):
     ma_sp: int = Field(gt=0, strict=True)
     so_luong: int = Field(gt=0, le=1000000, strict=True)
     don_gia_nhap: str = Field(min_length=1, max_length=30)
+    ngay_san_xuat: date | None = None
+    han_su_dung: date | None = None
 
 
 class ImportInput(BaseModel):
@@ -162,3 +164,23 @@ def confirm_import(receipt_id: int, request: Request):
         return {'ok': True, 'da_cap_nhat': changed,
                 'message': 'Đã xác nhận phiếu và cập nhật tồn kho.' if changed
                 else 'Phiếu đã được xác nhận trước đó, tồn kho đã được ghi nhận.'}
+
+@router.get('/imports/{receipt_id}/print')
+def print_import(receipt_id: int, request: Request):
+    with authorized_connection(request) as (conn, _):
+        receipt = chi_tiet_phieu_nhap(conn, receipt_id)
+        if receipt is None:
+            raise HTTPException(404, 'Không tìm thấy phiếu nhập.')
+    return templates.TemplateResponse(request=request, name='admin/import_print.html', context={'receipt':receipt})
+
+
+@router.get('/imports/{receipt_id}/pdf')
+def pdf_import(receipt_id: int, request: Request):
+    from fastapi.responses import Response
+    from services.purchase_pdf import render_purchase_pdf
+    with authorized_connection(request) as (conn, _):
+        receipt = chi_tiet_phieu_nhap(conn, receipt_id)
+        if receipt is None:
+            raise HTTPException(404, 'Không tìm thấy phiếu nhập.')
+    return Response(render_purchase_pdf(receipt),media_type='application/pdf',
+                    headers={'Content-Disposition':f'attachment; filename="phieu-nhap-{receipt_id}.pdf"'})
