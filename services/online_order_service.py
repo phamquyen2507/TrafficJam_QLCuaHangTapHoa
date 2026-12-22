@@ -2,6 +2,7 @@ from services.khach_hang_tich_diem import _phone
 from services.sales_service import calculate_cart, credit_order, save_lines, today
 from services.ton_kho import export_lots, return_lots
 from services.batch_stock import check_order_expiry
+from services.customer_notifications import notify
 
 TRANG_THAI = {
     "cho_xac_nhan": "Chờ xác nhận",
@@ -97,7 +98,7 @@ def dat_hang_online(
 def lay_danh_sach_don(conn, ma_kh=None):
     sql = """SELECT d.ma_don_hang, d.ma_kh, k.ho_ten AS ten_khach,
         d.ten_nguoi_nhan, d.so_dien_thoai_giao, d.dia_chi_giao, d.hinh_thuc_nhan,
-        d.so_tien_giam_voucher,d.ma_nhom_mua,d.ngay_dat, d.trang_thai, d.tong_tien, t.phuong_thuc,
+        d.so_tien_giam_voucher,d.ma_nhom_mua,d.ly_do_huy,d.ngay_dat, d.trang_thai, d.tong_tien, t.phuong_thuc,
         t.trang_thai AS trang_thai_thanh_toan, d.xac_nhan_luc, d.da_giao_luc
         FROM DON_HANG d JOIN KHACH_HANG k ON k.ma_kh=d.ma_kh
         JOIN THANH_TOAN t ON t.ma_don_hang=d.ma_don_hang
@@ -238,10 +239,15 @@ def xu_ly_don_online(conn, *, ma_don, ma_nv, hanh_dong):
         credit_order(conn, ma_don)
     return {"ma_don_hang": ma_don, "hanh_dong": hanh_dong, "thanh_cong": True}
 
-def customer_cancel(conn,ma_don,ma_kh):
+def customer_cancel(conn,ma_don,ma_kh,ly_do="Khách hàng hủy đơn"):
     row=conn.execute("""SELECT d.trang_thai,t.trang_thai FROM DON_HANG d JOIN THANH_TOAN t USING(ma_don_hang)
       WHERE d.ma_don_hang=? AND d.ma_kh=? AND d.loai_don='online'""",(ma_don,ma_kh)).fetchone()
     if not row or row[0]!='cho_xac_nhan' or row[1]!='cho_xac_nhan':
         raise ValueError("Chỉ được hủy đơn của bạn đang chờ xác nhận và chưa thanh toán.")
-    conn.execute("UPDATE DON_HANG SET ly_do_huy='Khách hàng hủy đơn' WHERE ma_don_hang=?",(ma_don,))
-    return xu_ly_don_online(conn,ma_don=ma_don,ma_nv=None,hanh_dong='huy')
+    ly_do=ly_do.strip()
+    if not ly_do or len(ly_do)>300:
+        raise ValueError("Nhập lý do hủy từ 1 đến 300 ký tự.")
+    conn.execute("UPDATE DON_HANG SET ly_do_huy=? WHERE ma_don_hang=?",(ly_do,ma_don))
+    result=xu_ly_don_online(conn,ma_don=ma_don,ma_nv=None,hanh_dong='huy')
+    notify(conn,ma_kh,"huy_don","Đơn hàng đã được hủy",f"Đơn #{ma_don} đã được hủy theo yêu cầu của bạn.",order=ma_don)
+    return result

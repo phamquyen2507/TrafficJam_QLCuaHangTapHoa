@@ -1,0 +1,16 @@
+{% extends 'admin/base.html' %}
+{% block title %}Quản lý mua chung{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/admin_group_campaigns.css?v=1">{% endblock %}
+{% block content %}
+<div id="gc-admin" data-token="{{ csrf_token }}">
+<header class="gc-head"><div><h1>Quản lý mua chung</h1><p>Tạo chương trình ưu đãi và theo dõi tiến độ các nhóm.</p></div><a class="gc-link" href="#gc-create">+ Tạo chương trình</a></header>
+<div class="gc-stats"><div><span>Đang hoạt động</span><strong id="gc-active">—</strong></div><div><span>Nhóm đang mở (200 gần nhất)</span><strong id="gc-open">—</strong></div><div><span>Đủ thành viên (200 gần nhất)</span><strong id="gc-completed">—</strong></div><div><span>Hết hạn / đã hủy (200 gần nhất)</span><strong id="gc-ended">—</strong></div></div>
+<p id="gc-message" role="status"></p>
+<div class="gc-layout">
+<section id="gc-create" class="gc-panel"><h2>Tạo chương trình</h2><form id="gc-form"><label>Tên chương trình <input id="gc-name" required maxlength="100" placeholder="Ví dụ: Mua chung cuối tuần"></label><label>Mô tả <textarea id="gc-description" maxlength="500" rows="2"></textarea></label><div class="gc-fields"><label>Giảm giá (%)<input id="gc-rate" type="number" min="1" max="50" value="10" required></label><label>Số người tối thiểu<input id="gc-min" type="number" min="2" max="10" value="2" required></label></div><div class="gc-fields"><label>Bắt đầu<input id="gc-start" type="datetime-local" required></label><label>Kết thúc<input id="gc-end" type="datetime-local" required></label></div><p class="gc-muted">Thời gian Việt Nam (UTC+7).</p><label>Chọn sản phẩm<input id="gc-search" type="search" placeholder="Tìm sản phẩm"></label><div class="gc-selection-bar"><span id="gc-selected">0 sản phẩm đã chọn</span><button type="button" class="gc-secondary" id="gc-select-visible">Chọn kết quả tìm</button><button type="button" class="gc-secondary" id="gc-clear">Bỏ chọn</button></div><div id="gc-products" class="gc-products">Đang tải...</div><button type="submit">Tạo chương trình</button></form></section>
+<section class="gc-panel"><h2>Chương trình đã tạo</h2><div id="gc-campaigns">Đang tải...</div><p class="gc-muted">Đóng chương trình sẽ hủy các nhóm chưa đủ người và giải phóng giữ hàng; không hủy đơn đã tạo.</p></section>
+</div>
+<section class="gc-panel gc-groups"><div class="gc-head"><h2>Theo dõi 200 nhóm gần nhất</h2><button id="gc-reload" type="button" class="gc-secondary">Tải lại</button></div><div class="gc-fields"><input id="gc-group-search" type="search" placeholder="Tìm theo mã mời, chương trình, sản phẩm" aria-label="Tìm nhóm"><select id="gc-filter" aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option><option value="dang_mo">Đang mở</option><option value="dat_dieu_kien">Đủ người</option><option value="het_han">Hết hạn</option><option value="da_huy">Đã hủy</option></select></div><div class="gc-table-wrap"><table><thead><tr><th>Mã nhóm</th><th>Chương trình / giỏ hàng</th><th>Thành viên</th><th>Trạng thái</th><th>Số đơn</th><th>Hạn</th></tr></thead><tbody id="gc-group-table"></tbody></table></div></section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/admin_group_campaigns.js?v=1"></script>{% endblock %}
