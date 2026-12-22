@@ -50,10 +50,19 @@ def available(conn, sp, *, exclude_order=None, exclude_group=None):
       WHERE c.ma_sp=? AND d.loai_don='online' AND d.trang_thai='cho_xac_nhan'
       AND d.ma_don_hang<>COALESCE(?,-1)""",(sp,exclude_order)).fetchone()[0]
     # New groups reserve the target quantity; legacy records lack a committed price.
-    groups = conn.execute("""SELECT COALESCE(SUM(so_thanh_vien_toi_thieu),0)
-      FROM NHOM_MUA_CHUNG WHERE ma_sp=? AND trang_thai='dang_mo' AND gia_chot IS NOT NULL
-      AND julianday(han_tham_gia)>julianday('now') AND ma_nhom<>COALESCE(?,-1)""",
-      (sp,exclude_group)).fetchone()[0]
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='TSA_GROUP_BASKET'").fetchone():
+        # A basket reserves one unit of each distinct product per target member.
+        groups = conn.execute("""SELECT COALESCE(SUM(g.so_thanh_vien_toi_thieu),0)
+            FROM NHOM_MUA_CHUNG g WHERE g.trang_thai='dang_mo' AND g.gia_chot IS NOT NULL
+            AND julianday(g.han_tham_gia)>julianday('now') AND g.ma_nhom<>COALESCE(?,-1)
+            AND (EXISTS(SELECT 1 FROM TSA_GROUP_BASKET b WHERE b.ma_nhom=g.ma_nhom AND b.ma_sp=?)
+            OR (g.ma_sp=? AND NOT EXISTS(SELECT 1 FROM TSA_GROUP_BASKET b WHERE b.ma_nhom=g.ma_nhom)))""",
+            (exclude_group,sp,sp)).fetchone()[0]
+    else:
+        groups = conn.execute("""SELECT COALESCE(SUM(so_thanh_vien_toi_thieu),0)
+            FROM NHOM_MUA_CHUNG WHERE ma_sp=? AND trang_thai='dang_mo' AND gia_chot IS NOT NULL
+            AND julianday(han_tham_gia)>julianday('now') AND ma_nhom<>COALESCE(?,-1)""",
+            (sp,exclude_group)).fetchone()[0]
     return max(0,sellable-pending-groups)
 
 def change(conn, lot, delta, reason, ref, employee=None):

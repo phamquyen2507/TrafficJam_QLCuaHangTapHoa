@@ -9,10 +9,10 @@ from typing import Literal
 from fastapi import APIRouter, Form, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StrictInt
 
 from database import get_connection
-from services import khach_hang_tich_diem as rewards, group_buy
+from services import khach_hang_tich_diem as rewards, group_buy, customer_notifications, group_campaigns
 from services.catalog_service import list_catalog_page
 from services.dang_nhap import get_current_user, hash_password
 from services.khach_hang_tich_diem import _phone, bat_dau_tham_gia
@@ -434,7 +434,9 @@ def reward_action(request: Request, action: str, data: dict):
 
 # Mua chung: same customer session/CSRF conventions as regular online orders.
 class GroupCreate(BaseModel):
-    ma_sp: int = Field(gt=0, strict=True)
+    ma_sp: int | None = Field(default=None,gt=0, strict=True)
+    campaign_id: int | None = Field(default=None,gt=0,strict=True)
+    product_ids: list[StrictInt] | None = Field(default=None,max_length=20)
     so_thanh_vien: int = Field(ge=2, le=10, strict=True)
     so_gio: int = Field(ge=1, le=24, strict=True)
     gia_xac_nhan: int = Field(ge=0, strict=True)
@@ -463,6 +465,13 @@ def group_list(request: Request, ma_moi: str | None = Query(None,max_length=32))
         k=_current_customer(request,c)["ma_kh"]
         return group_buy.list_groups(c,k,ma_moi.strip().upper() if ma_moi else None)
 
+@router.get("/khach/api/mua-chung/chuong-trinh")
+def group_campaign_list(request: Request):
+    with closing(get_connection()) as c:
+        _current_customer(request,c)
+        return group_campaigns.list_campaigns(c,public=True)
+
+
 @router.get("/khach/api/mua-chung/san-pham")
 def group_products(request: Request):
     with closing(get_connection()) as c:
@@ -485,7 +494,7 @@ def _group_write(request,action):
 
 @router.post("/khach/api/mua-chung",status_code=201)
 def group_create(request: Request,data: GroupCreate):
-    return _group_write(request,lambda c,k: group_buy.create(c,k,data.ma_sp,data.so_thanh_vien,data.so_gio,data.gia_xac_nhan))
+    return _group_write(request,lambda c,k: group_buy.create(c,k,data.ma_sp,data.so_thanh_vien,data.so_gio,data.gia_xac_nhan,data.campaign_id,data.product_ids))
 
 @router.post("/khach/api/mua-chung/tham-gia")
 def group_join(request: Request,data: GroupJoin):
@@ -495,6 +504,26 @@ def group_join(request: Request,data: GroupJoin):
 def group_leave(request: Request,data: GroupCode):
     return _group_write(request,lambda c,k: group_buy.leave(c,k,data.ma_moi.strip().upper()))
 
+class CancelReason(BaseModel):
+    ly_do: str = Field(default="Khách hàng hủy đơn",min_length=1,max_length=300)
+
+
 @router.post("/khach/api/don-hang/{ma_don}/huy")
-def cancel_customer_order(request: Request,ma_don: int):
-    return _group_write(request,lambda c,k: customer_cancel(c,ma_don,k))
+def cancel_customer_order(request: Request,ma_don: int,data: CancelReason | None = None):
+    reason=data.ly_do if data else "Khách hàng hủy đơn"
+    return _group_write(request,lambda c,k: customer_cancel(c,ma_don,k,reason))
+
+
+@router.get("/khach/api/thong-bao")
+def customer_notifications_list(request: Request):
+    with closing(get_connection()) as c:
+        k=_current_customer(request,c)["ma_kh"]
+        with c:
+            c.execute("BEGIN IMMEDIATE")
+            group_buy.expire(c)
+            return customer_notifications.list_notifications(c,k)
+
+
+@router.post("/khach/api/thong-bao/{ma_tb}/da-doc")
+def customer_notification_read(request: Request,ma_tb: int):
+    return _group_write(request,lambda c,k: customer_notifications.mark_read(c,k,ma_tb))

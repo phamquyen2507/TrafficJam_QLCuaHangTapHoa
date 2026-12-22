@@ -1,41 +1,33 @@
 {% extends 'customer/base.html' %}
 {% block title %}Mua chung · Tạp Hóa TSA{% endblock %}
-{% block head %}
-<style>
-.group-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin:22px 0}
-#group-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.group-layout form{display:grid;gap:10px}
-.group-layout label{font-weight:600}
-.group-layout select,.group-layout input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px}
-.group-layout input[type=checkbox]{width:auto}
-.group-layout .check{font-weight:normal;display:flex;align-items:flex-start;gap:8px}
-#group-price{background:#fbf0e6;padding:14px;border-radius:10px}
-#group-list .order-item{padding:18px;border:1px solid #e2ddd8;border-radius:12px;margin:0}
-.group-progress{height:8px;width:100%;accent-color:#a72926}
-.group-actions{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:700px){.group-layout{grid-template-columns:1fr}}
-</style>
-{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/group_campaigns.css?v=1">{% endblock %}
 {% block body %}
-<section class="hero slim"><div><h1>Mua chung, tiết kiệm hơn</h1><p>Mỗi người mua 1 sản phẩm, giảm 5% khi đủ thành viên. Nhận và thanh toán tại cửa hàng.</p></div><span class="hero-emoji" aria-hidden="true">👥</span></section>
-<div class="group-layout" id="group-root" data-token="{{ csrf_token }}">
-  <section class="card panel"><h2>Tạo nhóm</h2>
-    <form id="create-group">
-      <label for="group-product">Sản phẩm</label><select id="group-product" required><option value="">Đang tải...</option></select>
-      <div id="group-price" aria-live="polite">Chọn sản phẩm để xem giá.</div>
-      <label for="group-size">Số thành viên (gồm bạn)</label><input id="group-size" type="number" min="2" max="10" value="2" required>
-      <label for="group-hours">Thời hạn tham gia (giờ)</label><input id="group-hours" type="number" min="1" max="24" value="24" required>
-      <label class="check"><input type="checkbox" id="group-consent" required> Tôi đồng ý đặt 1 sản phẩm theo giá nhóm khi đủ thành viên.</label>
-      <button type="submit">Tạo nhóm</button>
-    </form>
-  </section>
-  <section class="card panel"><h2>Tham gia bằng mã mời</h2>
-    <form id="join-group"><label for="invite-code">Mã mời</label><input id="invite-code" required maxlength="32" placeholder="Nhập mã nhóm"><button type="submit">Xem nhóm</button></form>
-    <div id="invite-preview" aria-live="polite"></div>
-    <p class="muted">Không đủ người đúng hạn: nhóm kết thúc, không tạo đơn và không thu tiền.</p>
-    <p id="group-message" role="status" aria-live="polite"></p>
-  </section>
+<div class="gb-page" id="group-root" data-token="{{ csrf_token }}">
+  <section class="gb-hero"><div><h1>Mua chung, tiết kiệm hơn</h1><p>Chọn ưu đãi, rủ bạn bè. Đủ người thì mỗi thành viên có một đơn riêng với giá đã chốt.</p><a class="pill" href="#gb-create">Tạo nhóm ngay</a></div><div class="gb-hero-side"><b>Giá nhóm</b><strong>Tiết kiệm cùng nhau</strong><span>Nhận hàng và thanh toán tại cửa hàng</span></div></section>
+  <nav class="gb-jumps" aria-label="Đi đến"><a href="#gb-campaigns">Ưu đãi mua chung</a><a href="#gb-create">Tạo nhóm</a><a href="#gb-groups">Nhóm mua chung</a><a href="#gb-notice">Thông báo <span id="gb-unread" hidden></span></a></nav>
+  <section id="gb-campaigns" class="gb-section"><div class="gb-head"><h2>Chương trình đang mở</h2></div><div id="campaign-list" class="gb-campaigns" aria-live="polite">Đang tải...</div></section>
+  <p id="group-message" class="gb-message" role="status" aria-live="polite"></p>
+  <div class="gb-workspace" id="gb-create">
+    <section class="gb-panel">
+      <h2>Tạo nhóm mua chung</h2>
+      <form id="create-group">
+        <label for="group-campaign">Chương trình</label><select id="group-campaign"><option value="">Mua chung thường – giảm 5%</option></select>
+        <div class="gb-search-line"><label for="group-search">Chọn sản phẩm</label><input id="group-search" type="search" placeholder="Tìm tên sản phẩm"></div>
+        <div id="group-product-grid" class="gb-products" aria-label="Sản phẩm có thể mua chung"></div>
+        <p id="group-product-count" class="muted"></p>
+        <div class="gb-form-row"><div><label for="group-size">Số thành viên (gồm bạn)</label><input id="group-size" type="number" min="2" max="10" value="2" required></div><div><label for="group-hours">Thời hạn (giờ)</label><input id="group-hours" type="number" min="1" max="24" value="24" required></div></div>
+        <div id="group-price" class="gb-price" aria-live="polite">Chọn sản phẩm để xem giá nhóm.</div>
+        <label class="gb-consent"><input id="group-consent" type="checkbox" required> Tôi đồng ý đặt giỏ hàng đã chọn theo giá nhóm khi đủ thành viên.</label>
+        <button type="submit" id="group-submit" disabled>Tạo nhóm và lấy mã mời</button>
+      </form>
+    </section>
+    <aside class="gb-side">
+      <section class="gb-panel"><h2>Đã có mã mời?</h2><form id="join-group"><label for="invite-code">Mã mời từ bạn bè</label><input id="invite-code" required maxlength="32" placeholder="Nhập mã nhóm"><button type="submit">Xem nhóm</button></form><div id="invite-preview" aria-live="polite"></div></section>
+      <section class="gb-panel gb-steps"><h2>Mua chung như thế nào?</h2><ol><li><b>Chọn giỏ hàng</b><span>Xem giá đã giảm trước khi tạo nhóm.</span></li><li><b>Chia sẻ mã mời</b><span>Mỗi thành viên chấp nhận cùng một giỏ hàng.</span></li><li><b>Đủ thành viên</b><span>Hệ thống tạo đơn riêng, chờ cửa hàng xác nhận.</span></li></ol><p>Không đủ người đúng hạn: không tạo đơn, không thu tiền. Ưu đãi nhóm không cộng voucher hoặc khuyến mãi khác.</p></section>
+    </aside>
+  </div>
+  <section id="gb-groups" class="gb-section"><div class="gb-head"><h2>Nhóm mua chung</h2><button type="button" class="gb-secondary" id="reload-groups">Tải lại</button></div><div class="gb-filters" aria-label="Lọc nhóm"><button type="button" data-filter="all" aria-pressed="true">Tất cả</button><button type="button" data-filter="mine" aria-pressed="false">Nhóm của tôi</button><button type="button" data-filter="open" aria-pressed="false">Đang mở</button></div><div id="group-list" class="gb-groups" aria-live="polite">Đang tải...</div></section>
+  <section id="gb-notice" class="gb-section"><div class="gb-head"><h2>Thông báo của tôi</h2><button type="button" class="gb-secondary" id="reload-notifications">Tải lại</button></div><div id="gb-notifications" class="gb-groups" aria-live="polite">Đang tải...</div></section>
 </div>
-<section class="card panel"><div class="section-head"><h2>Nhóm mua chung</h2><button id="reload-groups" type="button">Tải lại</button></div><div id="group-list" aria-live="polite">Đang tải...</div></section>
 {% endblock %}
-{% block scripts %}<script src="/static/customer_group_buy.js?v=2"></script>{% endblock %}
+{% block scripts %}<script src="/static/customer_group_buy.js?v=4"></script>{% endblock %}
